@@ -1,75 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376596;
-	b=Tw6Q0oJLI1mwZSDkFffdLdDXFLLZdSKS+kHVbjSw0L1hZO/fvTLQEMh4PtYUM5x0KLg+
-	 ScdVkDrwnLEH3PrdTR8dCtFj7kNdyvxtt8VQTgEf00gRxXJep67TzaLywYLheZn+Tgu9u
-	 1HtWpi5PssgpHU0aTl65qmEz0KUIq6QF8pNbWlWbiscW7aSbhfoLI0ljxrw2Ut1TWPQCo
-	 Dux21ob6GKgimi7W/B71KOSsDmjt5xzm/l57oxKS99qHWRpwXvn46femAGasSBnNYyhOs
-	 Qyq+9IcwqNhHY5jNglmQmR+HnYUC9Q9sOxVk6ok0Egpf+QidgHEAjCA4ndAcjZ5EgJg==
+	t=1797379181;
+	b=aiHqONxhCq9HzXUiweYZFNu1zhsQbQAjtjpr4g7epS7Hypu5qnLJ6UYgA2ydsRLdKTtQ
+	 a5aaP9GsjQuzfHKx1kA8fDRPusbz5WAhkaB41r6ty4uA1vSY8Uhy4INVxoLMSMkGkM5X/
+	 eHadLXQzTcpnMa3e5hXHzRWSgtw+6RWfJc/knzaCFBZHXxhMSNkESguLhhBpATrUecbNb
+	 a+/8WtcqJ8t2WA8R9aHCYVxSA4oAmJFQ62lxdZSTmCn0eX+giLC2jXANBmQZeFr0raAz7
+	 3vBPof9seAc1x1SP3GyTu2u3GlTxr6D4tADe53OOcI1PzP94pKaK2+Hpn+CuxwBaHxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=allT+cXub1u/cs4GkIfzQgRLRnEIgZOMIgSHEVosm7c=;
-	b=pyBjyEhv2CgjwgNifAKZtASSNoNVtpfvqXaF9kMC5xXVIEy13OqkRuQ93SwyI0SA7MCC
-	 8ZrQ79sZWgUV4ThY7Xd1Rn2PNgu5akom0UPHpbv86NfjciMtbulJC2mcT4edb/dQL5sup
-	 G+MX1gwbfPywSB2CiNKQqfRdegvKJ0RU5XxbB0UweKSHqR/q6UPZAtvLl6o7l7+i9HtWc
-	 GS1KWLweuBRu83SwLwOvfxhczqxyXorhJ6kXzD91KiqrtDlQLczPHUfDoWtZ7XnxuHnql
-	 wPl0kVM6Q6XhMYyFlmoE9Z7fzVfzX7lJYpGPYuJ24IHQdzdGqJkDVs6hICnpiKRdJRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379181;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=o7alN0IxsuuY988OpzarXv8z1FbsqmxfMmeXxruy/O8=;
+	b=qigsak1GahKiPqb3tpS4giP7NiH9qqD0B+o/z6P+GQfa7EmLgg8MXMyIlAj4lWIprIvB
+	 NvfTBeiX0t0R4CiCFRg7Ay7xU71YZizXX9ZWAlp/z3KCm1AINqK34s2fJUuk2edugk5f+
+	 Jwtlzw2a5EM791Yn3qa7Km2GwOUdzo+V3pazy6gMQuJGhG0T+x7G8nVdTcNbEsLseL3RJ
+	 rcqqlguuBEHkM3Xl9Nh9StY4hzEfSw1V3g4P8aWqGYQVyW+tFhwbF9b4tCi1RIgdziDTS
+	 nNd3G3AOADdUvCUAxhpAvR5hOd/iaXSo8nkajxU9FPfiO0VM2ai4ajR+pmEHUhXvW6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=byepslED;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjTS6jjm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FF5606A69D
-	for <liveupdate@lists.linux.dev>; Tue, 15 Dec 2026 23:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78FF5606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A676A606A31D;
+	Tue, 15 Dec 2026 23:59:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=byepslED
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so1051391a91.3
-        for <liveupdate@lists.linux.dev>; Tue, 15 Dec 2026 15:16:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797376596; x=1797981396; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=allT+cXub1u/cs4GkIfzQgRLRnEIgZOMIgSHEVosm7c=;
-        b=byepslEDx4Xz6WiZzBPf8F0GPcRdbgLKD0HXncR1DL/eN9lk7IpTHNHl++Zs1oQMhX
-         +Ean4dKOqdvPulnLCa0j+XASlQA/wgx63k+X4WPB++60igaEh3yO3LIMC2i6n3knRaBs
-         c36CfAz8IyVHS/Xa86qdlu/hqHEkk07+yWYPq2ZlFKrDLA7H5dKcTTSXpgocQEnfh1Y4
-         5trA1ZNunG79owP25Px5v+Qg0bNiKyTvjcZ8jyE20bc3PXV8t1yawrpCjd3lOkOF40VZ
-         jxGQh8vqY9gJtiI1/wRcGqWbC5khJD8R9Fqh8IB4IQLNkrk2epykPSxE80FbUF3a6rE8
-         CWBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376596; x=1797981396;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=allT+cXub1u/cs4GkIfzQgRLRnEIgZOMIgSHEVosm7c=;
-        b=n1QDlgjkkXvAgd3q7d+oWu5hpaZ2UZWQutT/mXyLEdm10+9iL4NlZvNHgrlnYb1txU
-         TDYWmgSgDOVXeiynEeKX7SjoKgXyLf/dtgDvMxUKgGKI+3fBK/3kRz9pesbswcOGdG0+
-         ttwrqfWi4wumwKfKCbc2tQ3lo2dcminaa+RyNzdQoAIDa28m4X6bl5Y4Fl95MbRtHJau
-         6aFeMd10ofsLdeWL91ya67l/SQe6VZH1oqOYcCRwZ8yhOlorqIoo8QR5+jIMoSblh6xs
-         VtVKTdp20u7OWWeVYg5loJRaDep5lZZnKGmpqXSSQ3mqtTazc+4MrjZaxxwB0SftI1LB
-         tlJg==
-X-Forwarded-Encrypted: i=1; AL+hErHuDCgkBVbA7LWGVpOXFPV39GL/YNerZfwNhBZS45z3KHLIK17IaOF02Cs+IkG8ykq7vg4fG1v++3iW@lists.linux.dev
-X-Gm-Message-State: AB4q+uGBpslv1XREOQrOtS1bC+7eFF4dTkoxNHyAvS3ov7OF3vh4N1vQ
-	kWT8+MdHCpiClyAzmj/FM06kNuIcUDK3zOZMbAnzmw6mddufDEcASFydSvmIKzPLBpxHXeMrRcr
-	Un33Q43wnRU5JzPddeCLT2itAUZlcjHICpA==
-X-Received: from pjbcx12.prod.google.com ([2002:a17:90a:fd8c:b0:3b3:f7b5:a10a])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:390e:b0:3b4:f648:c41a with SMTP id 98e67ed59e1d1-3b94603617emr773152a91.46.1797376595624;
- Tue, 15 Dec 2026 15:16:35 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:16:33 +0000
-In-Reply-To: <20261215215406.985352-12-dmatlack@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjTS6jjm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA0261F00936;
+	Tue, 15 Dec 2026 23:59:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797379181;
+	bh=o7alN0IxsuuY988OpzarXv8z1FbsqmxfMmeXxruy/O8=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=ZjTS6jjmcwZehK/RgnFfog731+BAxHKRcvJRoV8oE8wYt4YrH0qoENEYMUZczfroq
+	 A0Io9sopzWGrwtCa6h47HlHIHc5JmTfS5cYhehCdYf8ecKjHMWsWAMKpUuzauljgXL
+	 aOUKo4R84JgwnHdcvl0iXg9Qd/ximVc7jkEGQafWMSWgfvUElk8CXG840qtHzuqcl3
+	 ATXTY3Ioyp+q+Vf8crlMynEtspH+ItZJcNSTuRPh/WEdHsP3nN1AfE3Lcg2fFjR4S8
+	 METlndM1yRcRyyQXaOJaQHQp5zKmEmAT3IQV1by2m1WAoRIppxDpVWUo4UpUDGaCKh
+	 iYhG5MC37zOxQ==
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -78,23 +48,56 @@ List-Subscribe: <mailto:liveupdate+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261215215406.985352-1-dmatlack@google.com> <20261215215406.985352-12-dmatlack@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215231633.143333-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v3 11/20] PCI/AER: Save AER state in the saved config store
-From: Priyank Rathod <rathodpriyank@google.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 01/18] liveupdate: Export symbols needed by modules
+From: Pasha Tatashin <tatashin@kernel.org>
 To: David Matlack <dmatlack@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
-	linux-pci@vger.kernel.org, liveupdate@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ liveupdate@lists.linux.dev, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@nvidia.com>, 
+ Jordan Richards <jordanrichards@google.com>, 
+ Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>, 
+ Mike Rapoport <rppt@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Parav Pandit <parav@nvidia.com>, Pasha Tatashin <tatashin@kernel.org>, 
+ Paul Walmsley <pjw@kernel.org>, Pranjal Shrivastava <praan@google.com>, 
+ Pratyush Yadav <pratyush@kernel.org>, 
+ Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <shuah@kernel.org>, 
+ Vipin Sharma <vipinsh@google.com>
+In-Reply-To: <20261214182938.3188494-2-dmatlack@google.com>
+References: <20261214182938.3188494-1-dmatlack@google.com>
+ <20261214182938.3188494-2-dmatlack@google.com>
+Date: Tue, 15 Dec 2026 18:59:32 -0500
+Message-Id: <179737917280.3358903.16972352049890677986.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=312; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=ASWbGWTTYdL03ubBMp2buvaP48Dp9c8QHzlE+zAdwac=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrIdRpAZZLVi8BWV3OmsFGy6uI1VrnSCWxlLFim
+ +kuHGpYACGJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCayHUaQAKCRC7dyhM23N6
+ 3pi0D/9v8Tdy7FMOpudCYwRGx1DMBLJjWb9To4chB7gnF/Wc9P5u3AGSTOJJCgR3meef4clAyWB
+ z6cw2cE927c5TSfFHx14BDS8cI9mrL3GBc5Elg6kNo5wUuu7cCzMXj/jzVpHKMCcU80G6xUpOA0
+ VmMNOcnr2xXz4hxkrWmlt3vKwmRecVdgN5xkaQhN7MOjjE5GCdctXjINlBCwG3GVkFr6q2LPQaZ
+ dm+UEALkeAMmPT9cOIwOvG2vCVGlhJFMDJy6HLXYdDu2OreMnCgCkVIsn6Wl9AYsHEhckUSWDyD
+ xsVbK1MVl2IcsJprjDYsrOTtsZwrxToN+lUJjjLm38Qddbakl2eR8lJiJORjyUqxR+khbQys/s5
+ NijOKp8B9HQyQmiofMJnA7tsF0yRxuMY/oSzNtt7Z/c3XgGXWep6q9hcX8hcnjjqy0W58uw/J8r
+ eHoqX1COecbOO9jAVJja68CMu3zc1DJYrng5RAQwNbMLBkq01KpmbXcwcXBTLfMKjkL6RJ8ZzHR
+ 6ZbMLpaQPVK8Oy76vTojZ70SRAuVxj2L9rv2uofqwO+sxCN4zc68S6bXauygGVAUzGLsqll3Xf/
+ Kd4d78CDig9a0MLGJUA3ZQHzXNf5A8emeGPFDR3UlbZ49F4Myj0T8aFN8uqDhqMeB5MMugmN7Sb
+ q631D/scqjuyDPQ==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-Hi David,
+On Mon, 14 Dec 2026 18:29:20 +0000, David Matlack <dmatlack@google.com> wrote:
+> Export liveupdate_register_file_handler() and
+> liveupdate_unregister_file_handler() so that drivers built as modules
+> can register Live Update file handlers.
 
-I looked through this along with patches 5 and 18 -- the saved register
-set and OOM / truncated-cfg_size no-op behavior match the existing
-save/restore path cleanly.
+Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+-- 
+Pasha
+
