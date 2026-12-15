@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797369222;
-	b=ao+5hu8lbV0tOmrIHohKRQ6SOHacXlqI4BFEvjlRE8tc6be5TnuRZOOAQ7bHIZRwCJBQ
-	 3HapaoNbyiRq4UgIPYTOhlUb5cG6VXsoesRRelfU3Z1W4oipCKEqUT2VH3keWpSANkluA
-	 jBSbfdawTzDTiT0ogwh++JdhZ0AlLtwmX9+oWca1W4TCQF/JVy2CKjgMLyDWGsfM/NGXW
-	 2dRIjWvSWzn1R7GA2JDiyzrO2Ou1Re7hSUUTphQrRmlKgmLg72ewAHyVIrPoiik8+S+rK
-	 wqgXV62EY204w8Q2dpdZZHt1SRaWdbNHQ2kaPct5tWmfE3MHu8jm3Y1AoNTevnc7AuQ==
+	t=1797370145;
+	b=OcjYHvciRUplbeSiiw9Fe7qp1ay+5QBo42ir6rdGzqgArbAQ7n8DoUaoScBmg9YoB7w6
+	 nr4yLZ/VhI311hPPvIvuMQsx1qrAsUfs6rkVP5VMVy71/vJQ810km4NHnqO/J032dpSbb
+	 08C7LPVNRegQv6LpUZPN0YCATlDX/MvBatJ3EOQgVgjI8A4XCVfZemN5K3nBxhbGNTGEL
+	 dTIQLnnsDcfSzBh2l1V8P0TfiGDBeWZ2RoRRLiUWhhhHmLE4WpwUMYAZEQU/UwEDx7W4p
+	 YvSBHiJaEsf7LihuaEfeiX1wzcAXHSnPCyuOxkLp4CasYKX2WwEl1EsbRyQgkMV+Bbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Subject:From:Cc:X-Mailer:References:In-Reply-To;
-	bh=hL0eXJVhF5Nw/TVp3APe3kvMsMfOXCi6o5aebWk/mrk=;
-	b=tZ8pK1e4x/ALKezlYbMpTwdtmjzILk4/EtT9AK26BLak0du4JUHQtERvjxKRUGMAnUDe
-	 KZGJIrE+DAUyn7CWu6tsraL0XMK3Q+CAmDge5VlJAEzUZwQCf2lPv4O8XLgV0oXWcF1iv
-	 KSSNJi0RmTKEJ5S4SKoVWGEDUMAKKbJNy0cudcGXC0Fa7Q541jvfz+MVM4cFDV6H6SNAJ
-	 nneo0W6v2VKaxRiMaKGF/t0lXePYI+QDcAgTpfHjdnDFsqxozMMA0pEz8dBaKl0tbRe1A
-	 pf5tTJW0/k+iZJBawUV6kvh1Hd+dODF0PMdRMiB6Dg1Ss5H20OeVD18bUZGBFUu6fLQ==
+	 Subject:From:Cc:To:X-Mailer:References:In-Reply-To;
+	bh=ZP/7VKMkqZ5L3BvFPM0uE/ZTbI1PmnVBzbpBGZldMw0=;
+	b=FGjPsC4LgAV+1tDJR3C9PEumPd7JWd4DDPE6OCFRIOsVNOu4/A8ygeM2SauriWIaMoIQ
+	 3y0+H3/GTi4wS/al+Gy0i9nrKW6D0cY/czM95/b9LIXd/yRPtbZFEtAllJ+Mw6ykJVi7u
+	 s/zRxW5JjjtKbqEVYnXd2paxcRTuNZIS+T+a7XDup2cl+lUqHJaPUTPc/s+Eu6ZxfY/jA
+	 Wy4+RDbFCVRsL0nFJAQQ7sCq0vKz5wDU93ObOSr2/2qYFg+Y9Ko0mNktCx4CjQw/57Qqq
+	 0wnmrr+Ok94dz8cXdxx6sbSKMociLcLw4DTu1EkVMunZ7sIpCFmwRcpy/nLzLAvKSEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QmgkgzDy;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jUpHv0+X;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E2F606A68F
-	for <liveupdate@lists.linux.dev>; Tue, 15 Dec 2026 21:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E2F606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC935606A31D
+	for <liveupdate@lists.linux.dev>; Tue, 15 Dec 2026 21:29:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC935606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QmgkgzDy
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce13249fff8so828388a12.0
-        for <liveupdate@lists.linux.dev>; Tue, 15 Dec 2026 13:13:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jUpHv0+X
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so539769a12.1
+        for <liveupdate@lists.linux.dev>; Tue, 15 Dec 2026 13:29:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797369221; x=1797974021; darn=lists.linux.dev;
-        h=in-reply-to:references:cc:from:subject:to:message-id:date
+        d=google.com; s=20260707; t=1797370144; x=1797974944; darn=lists.linux.dev;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=hL0eXJVhF5Nw/TVp3APe3kvMsMfOXCi6o5aebWk/mrk=;
-        b=QmgkgzDysMeuND2v/B8utqYK07zYMm5pDDxEmq0n5YhE1WXuMEA5sbTGKVSbsVkXaY
-         X2bd6lo7N1f1WwSaijIHI2ef+A1u68l/I+H8FOn2NeiJtJ8mlW5kQh9+JEp2eZYxCwUd
-         ekFQBgI/eQQ+AyC6QkuBvqmy6bUoEdTNx/dpUVDAwESLzLIy+cRIfOtbANPhR4KgbRSN
-         D7GGHmGxV8Qa4mMEDXGKnMs5JpKsoLmSid8aKqkorofm7USgmC1s1+9NT5sC8FLkJtOx
-         iu0DtS+s0V65YNiOoliB/CcXOkzj/5VScZxgkQ/ZgrrpwGOav1dOAnrRDJmSOnc0Y7dU
-         zTNQ==
+        bh=ZP/7VKMkqZ5L3BvFPM0uE/ZTbI1PmnVBzbpBGZldMw0=;
+        b=jUpHv0+XmMnYG3WtW7ZyM7wkF5r52EsyXQ4J9IUnFaNjAmO0dFcV7NM1Cpybw9N0vn
+         WrSh0VrKDh/pMOI3sK62xSL3237HXcCL5KFdcbaoWA5D3gTfC4R9rCcH586AM6hqT7X/
+         5pEeuf/OQJoc4U7ZPp5Zdo+yN/YU8j1ZlrBwjthpBrBQxRco1kSlB68dGYq+8mrEu2v0
+         m9rdS2vYZ0I5YQ+LZTnZ4PaphTr+RUv9KH0mFTtZ7A8xv6xSxKWjWdkJO7umeBqK7JFq
+         wnbmW+CUEULCpCSqWJlYLgTV8wpCQTNTIT+0siHpIOdTHBfvpxDHHZd5dZotc0fllKD4
+         A1mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797369221; x=1797974021;
-        h=in-reply-to:references:cc:from:subject:to:message-id:date
+        d=1e100.net; s=20260707; t=1797370144; x=1797974944;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hL0eXJVhF5Nw/TVp3APe3kvMsMfOXCi6o5aebWk/mrk=;
-        b=F0Oh8EoHo55+UoTN05GNS/MzTzkGP5Z3idPsJa13ZKqkjpJX8hjBqXBqU81g8LEesf
-         u9ZGJdwStpbo9jtcEIaOMOp0nsZity843v5DTcj/NwJV7AUR5GXiiAk1fPU0BNuaGYyg
-         VFkL4GuBhZW8R5+mk9hbGytFJSFJY6WY3PT8J9VK+F2QHQpKvqi7v61UvJNixrV7aAVD
-         qBRscQWglHD8+U1jZbi1QsorWUHPlWXjE7O8OmcS5dtF9wszt94dtnWV7gCJVgkVaxhs
-         59t+NfNEZRFO5epVVZKK4odQQe9HqXxtmn0R5yw2x49FHaE8pQ2lIuJ22rgUEQBXDfhP
-         OWUA==
-X-Forwarded-Encrypted: i=1; AL+hErHYJvxxn9rfoZCn10+6XYPOPmqp6XIIAW5eMycCwkxphEP1C38aTcvgfGcLt79Q8bt4+GIe6Inv4PDj@lists.linux.dev
-X-Gm-Message-State: AB4q+uEkhS56C83sdwdpk8+molRdnDprYn2JusxtGsIhpthEIC0tuYHu
-	ClSxjp9M48XmZvTrzIG/jaF0AXFlL04viahZ1lhbeaDWjy6SQJxojBkQqlVzh6Zr+A==
-X-Gm-Gg: AZFdTZffPvwIMnnwd8ZDvcqaxTuW93yjlZBnDLuClh6h7y3q6EbEL0Dn8XV7Kmu+VGu
-	6TyVMSe+Zfwpn38d8sqBJi6EDr6ZPHukSyCjSEplZLe1eIqmOtRUDC8SpKm2wmh8782bQ7dQR6B
-	radmKyWAeA+3s6PHr15SnAUyS64uOS3PvwiFnbU3tqUCln7nSNOVfq719YgcYz6zPHqp+cAcVDy
-	bqrcR1TZEWCb8VX3dEmVpodpbEdzWTj6xI3iIxOQj5/djvvMwUh0ac+PRD3yEtXl/t40VlrbZD5
-	q3LcGzgY0HYbrmnYpcJ664H/5WAVnU28RRjNUd+p1SNI10qfLzNGhq1yWhM1ISn3OKKpeQ6KL61
-	uCPSRlV6X404W+89UF+Fj7TU2mJFdPFxw2ZIwzAPTnHzQCpB1te9rWrle7kHtVD0nXGeN+h8Wnx
-	3c7yXaxNxxWD1ruuWYAZvPMA4WWdhT4w7UbK1+/08cg9abKd0jlRbmNCoMqySt33+2FTgEf0eSi
-	41BVYf+kj5w2CWDhDCRE7+gJxjbbm1D0LjXZbMz9vp6eMd66QsZcKBd00A/fbFrEA0Fn2k7/zHL
-	nJrQhWLsvRcfSc1Uy0GXag7vjw77rackczwmg/V/9kbfBgJobQ9HzmVpG6WDKjXjQaa6P97NP4v
-	1rxgsTvoWAw==
-X-Received: by 2002:a05:6a21:398c:b0:424:6b15:6a74 with SMTP id adf61e73a8af0-4285fd9d209mr59896637.39.1797369218587;
-        Tue, 15 Dec 2026 13:13:38 -0800 (PST)
+        bh=ZP/7VKMkqZ5L3BvFPM0uE/ZTbI1PmnVBzbpBGZldMw0=;
+        b=I9hPyd+XOorJsc4HZs/eVPEJYxjceHfWG1AI66PJRbfgvRLk1tCjqqLVwg5PrBLQJQ
+         4yy06bRqMN41AN+XgyWPueLA5dLF6DtXnRCY9eQRyEDKVl/X/Q9bqJTqqUkNJ41eGoRs
+         Z+SaYgDBJ3W7wksK4kte9lOtVassJjLzIBllvQppkhOLGZzkqT/9x4aint7wl1LpSpDM
+         3GKeK/2Mwj2G7fpAqMMoN4WKb2wLcMSOGd1eUvEiXLLpJIIjnurRZl7NMEHsAI/WeSQx
+         gDrZjb9bRWFDMMSFxgcnjHJ/1IopHGN5v3Gj4S2EMWIYLhIUA1xHIv54E90Xx8xddC+L
+         uJIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEb5/ZHaIYTrbZ2W062CqhmQwX46/JelGq6hSjxfDNhwBgOig8Ej3LTtv5J2Z6OIIYGRZyq87ZWAtkx@lists.linux.dev
+X-Gm-Message-State: AB4q+uEhelpjIw0Zmg3LzFZsXTxkLmiEjcjjUh4w48sZZ9OwfRFcyKD2
+	0gbV7AaHybB6b0TwS2EeMFG35sNpLdXvg3Jvz3mX5+psdyTdgjzXQknYNU0wB0cBqw==
+X-Gm-Gg: AZFdTZfviAxuOABomvKl+Yvr7MyLmWCaAFZsjfvGDnCiuDl6v2uIsB627YC1gQIBw66
+	G6Qcchh+zl9wo9YsiD/4yUjd5oLHBByZJLmOCYeLCQZT+G5piMW5CFfdDlV8hjbILu71ntqtAfS
+	kiEyPE9RyFHfLgQ+WEQeEniOjxkEY32VOIwDSOV+2nV1mR7up34ZJjeQSKc1n7Ja5WENsY19PCY
+	gla9jP7K0vCwLW+h2YZ3ccrbECmSm/gFFqz0addektqbL/dwVSswgXEYCaQ6yFd/FhCyVafLzZ6
+	gBwd3yPkYyx4BPrVFtZf1DYINiiZfYqdMHm0Ke8vVdoY4BmuiLA3i2eC5zzp5EiweaSUfsRhKdo
+	NbFOTuJTGFe06t1H0q8j+JU23X/2zJK83UWszMDDY2j/u3+Mzr3OekW0OfOO/PWwtx+1UpnFFEj
+	OmdbSqArcOl1XGgJGZHd5Pa6Fg/LTuS9HzfneUv2sHM5lZAuNsfJFPWGBr6+GlYGSIr8ZX6TN0x
+	+corDJLloCwk4pK4goMVEwy2M1uBBHWcv4qa6L7p5YwnRj5MSKtXNZh2e75p6eJ3vk5XLwAnw8t
+	Hy7AB7grkSJcK5Q2E9O+HeWvDhe7aNpwqFRH2B9XMkcFmYHBOum0aME5stHPvOh2/klGnMP9TuO
+	F3D7HtTBzjw==
+X-Received: by 2002:a05:6a21:3282:b0:3eb:818f:619a with SMTP id adf61e73a8af0-4285fb960e8mr117516637.33.1797370143557;
+        Tue, 15 Dec 2026 13:29:03 -0800 (PST)
 Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80e873sm342497a12.2.2026.12.15.13.13.37
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf6aa5csm333563a12.13.2026.12.15.13.29.02
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 13:13:37 -0800 (PST)
+        Tue, 15 Dec 2026 13:29:02 -0800 (PST)
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -91,63 +91,99 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 13:13:37 -0800
-Message-Id: <DNLM7NDCMQ4M.1EBKWQ5GYVPOV@google.com>
-To: <sashiko-reviews@lists.linux.dev>, "David Matlack"
- <dmatlack@google.com>, <linux-pci@vger.kernel.org>
-Subject: Re: [PATCH v2 01/18] liveupdate: Export symbols needed by modules
+Date: Tue, 15 Dec 2026 13:29:01 -0800
+Message-Id: <DNLMJG3N00Z0.1M65T61SSGZK@google.com>
+Subject: Re: [PATCH v2 00/18] selftests/liveupdate: Add PCI Live Update
+ selftests
 From: "David Matlack" <dmatlack@google.com>
 Cc: "Pasha Tatashin" <tatashin@kernel.org>, "Mike Rapoport"
  <rppt@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>,
  <liveupdate@lists.linux.dev>
+To: <sashiko-reviews@lists.linux.dev>, "David Matlack"
+ <dmatlack@google.com>, <linux-pci@vger.kernel.org>
 X-Mailer: aerc 0.21.0
 References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-2-dmatlack@google.com>
- <sashiko-outbox-269285@kernel.org>
-In-Reply-To: <sashiko-outbox-269285@kernel.org>
+ <sashiko-outbox-269421@kernel.org>
+In-Reply-To: <sashiko-outbox-269421@kernel.org>
 
-On Mon Dec 14, 2026 at 10:45 AM PST, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] liveupdate: module UAF and FLB leak on
->   liveupdate_unregister_file_handler()
-> - [Medium] liveupdate: FLB refcount underflow race in
->   liveupdate_register_file_handler()
+On Mon Dec 14, 2026 at 12:19 PM PST, sashiko-bot wrote:
+> Sashiko has finished reviewing this 18-patch series:
+>
+> - Patches 2, 5, 8, 9, 13-16, and 18: no issues found.
+> - Patch 1 ("liveupdate: Export symbols needed by modules"): 2 potential
+>   issues (2 Medium)
+> - Patch 3 ("selftests/liveupdate: Build objects in $(OUTPUT)"): 1
+>   potential issue (1 Low)
+> - Patch 4 ("selftests/liveupdate: Support building the kexec tes..."): 2
+>   potential issues (2 Low)
+> - Patch 6 ("selftests/liveupdate: Support test definitions in vm..."): 4
+>   potential issues (4 Low)
+> - Patch 7 ("selftests/liveupdate: Support kernel modules in vmte..."): 2
+>   potential issues (2 Low)
+> - Patch 10 ("selftests/liveupdate: Add a test driver for PCI Live..."):
+>   7 potential issues (6 Medium, 1 Low)
+> - Patch 11 ("selftests/liveupdate: pci: Add a test with an endpoi..."):
+>   1 potential issue (1 Low)
+> - Patch 12 ("selftests/liveupdate: pci: Check PCI config writes w..."):
+>   1 potential issue (1 Low)
+> - Patch 17 ("selftests/liveupdate: pci: Test ARI Forwarding with..."): 1
+>   potential issue (1 Low)
+>
+> Detailed reviews have been sent as separate replies to patches 1, 3, 4,
+> 6, 7, 10-12, and 17.
 
-The first one is not introduced by this patch, but the second one is, at
-least in practice.
+Here is a summary of how v3 addresses these findings. I'll hold off on
+sending for now to avoid spamming the lists.
 
-> Can exporting liveupdate_register_file_handler() to modules cause an FLB
-> refcount underflow while a module is attaching its FLBs?
+Patch 1:
+ - No changes. See my reply to patch 1.
 
-The file handler should not expose files that it can preserve to
-userspace until it has registered its FLBs.
+Patch 3:
+ - Added the suggested Fixes tag.
 
-In v3, the test driver in this series will register the misc device that
-hands out device files last in its init function.
+Patch 4:
+ - Build init with its own rule, which creates its output directory,
+   and include init.d in the dependency files.
+ - No change for switching NOLIBC in the same OUTPUT without make
+   clean. Like switching CC or ARCH, that needs a clean build, and
+   vmtest.sh builds in its own OUTPUT, which it removes first.
 
-> Can calling liveupdate_unregister_file_handler() on a failing module_init=
-()
-> path leave dangling luo_file->fh pointers to a freed module?
+Patch 6:
+ - Fail rather than truncate test arguments that don't fit in init's
+   buffer.
+ - Avoid expanding empty arrays, which fails with set -u before bash
+   4.4.
+ - No change for TEST_ARGS being split on spaces. Test definitions
+   only pass simple options.
+ - No change for test_check() running on the left of ||. The only
+   test_check() is a single command.
 
-A file handler should not unregister while files still reference it;
-that would be a bug in the file handler. For modules, the reference
-that luo_preserve_file() and luo_file_deserialize_one() take on the
-owner already prevents rmmod while there are files.
+Patch 7:
+ - Avoid expanding an empty TEST_MODULES array.
 
-But there is one gap, and exporting these functions does open it up: a
-failing module init racing with incoming deserialization.
+Patch 10:
+ - Register the misc device last, after the PCI driver.
+ - Check that the device is bound to the driver under the device lock
+   when getting a device file, retrieving, and preserving.
+ - Don't allow unbinding devices through sysfs (suppress_bind_attrs).
+   The tests bind devices with driver_override and drivers_probe,
+   which still works.
+ - No change to KDIR. It defaults to the running kernel like the other
+   selftests modules, and vmtest.sh passes the test kernel's build
+   directory.
+ - No change to ->can_finish(). The test binds the device before
+   retrieving it, and LUO caching a failed retrieve is how LUO works
+   for any file handler.
+ - The session leak in luo_session_release() when finishing fails is
+   in the LUO core, not this series. I've Cc'd the LUO maintainers.
 
-liveupdate_register_flb() requires the handler to be registered and can
-fail, and if userspace opens /dev/liveupdate for the first time in that
-window, LUO can link an incoming file to the handler without the handler
-knowing. The same window also lets an incoming file be linked to the
-handler before its FLBs are registered. Built-in handlers cannot hit
-this, since they register before userspace starts.
+Patch 11:
+ - Treat a PCIe capability older than version 2, or a truncated one,
+   as having no Device Control 2 register.
 
-This requires userspace to open /dev/liveupdate for the first time while
-a handler module is still loading, and vfio-pci and iommufd need these
-exports anyway, so I don't think it is a reason to drop this patch. I
-think it is best fixed in the LUO core, e.g. by letting a handler attach
-its FLBs before it becomes visible to LUO, and by WARNing if a handler
-is unregistered while files still reference it.
+Patch 12:
+ - Write the marker in little-endian byte order.
+
+Patch 17:
+ - Fail if -x is given more than once, names an unknown register, or
+   there is no bridge above the control endpoint to check.
