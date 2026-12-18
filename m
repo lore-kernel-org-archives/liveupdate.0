@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573268;
-	b=LdAxQt9qt+lC7kLwDw02oOX815n01HivxUu8RtYkgcNh1zkbol8Qg2EUVday97QwzOXs
-	 2Z2w9mS6Qp1BpaOkllHqf7lrgL9hyRtwhgBijCyFnxeded4fI5W/8n/ihSmYiXVjeGCgt
-	 z4PESTNmO1yuIlwP/7B+MWV7pxTG4X/osrHUxLoHZB8pPhFR7IcvrUeG9jQY2CVUj8W65
-	 xRr0m/cVaF2qlphmBxZZLc5hHAI1OpOwebsM9txN8uWo+wZiKaRvsyWHmD/nh+I5tliJk
-	 Y6CT2yASGHNTuW8TfKizJB6oRP3Vn3y4OXAPcsUFBgBbAePf4X16HngmLJlLAgSne+g==
+	t=1797573631;
+	b=FqKthCKDPLKFAlmtrYixVdtbSgK2duQHCvcaCiIn+RahjVQoEQEKq3ITpKKiPHni6zsG
+	 Tx9wQXq1AUJeuqZOuvjEeDDKH7OiI5IrWDCbWosXUQpOL9Des+KKT9U4gh+EUjOjzWH4k
+	 zKYPZtaHZFOxLPl27USzRQZfjcXNhMc2uosXGh4SZ00a74VCQ2ua1VutFAUFcYWaKeNCA
+	 64CftNlN6mNqDkOWunMu3i1YRxdEJZ0uINXwDkigZPq3u1fJHFcHBmhQuZik42BTf1Q4R
+	 P0xe+DiOouTOR+4iVRX6cq2ksvcAqcbeqmtZnCaxfgnu1Kvq51ZMqc/akXP2EvWAzJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797573631;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JYUbuu1eb2X7tSFl/+HXqp+i4Eoyp3iHIO0EiygUXbE=;
-	b=3xzstlKAUBNZahDzc5A+msj6NiOn5B8mU8xBZTpO9ddVRzstEkzFDmFSRz5XUuhVRJ+u
-	 3/vrzr4ikruJ303Gf3orcl2fpea5+b2tfo7eCf79GmtadiEvgdRJO6PkkxeRglP8eMY9B
-	 C3cWnYTx2kNI1mHSAC1LnDbZnKTnqdqUUq+P+R63oY1tHaYLJ27vk05yqmTOMmftP383O
-	 bWbQN7FGP1e12JCSiJd6+LeMtzDMbfF7pCFckKHAOIFw9IZ87RuEyDKLGPCklEMP9j09Q
-	 NhiZfKLUxEu+AABv17+O2dy9mxiZTAyJCQ7oBfFhS7Mp9+EHee7SIemBwU/htFoM6UA==
+	bh=J4zSVJxnc6lX3PPCxziKynUG6lK7pRBLv8JuAHz8lxo=;
+	b=G2zWvtv5bRnQWEHRpx0rtxBzassT+WSvU+tiRvNCgrW3Atyxw/XK3zxDDXOPQmTC74Hl
+	 v+0jo2xSvXz6mw5S10ofictUgowBDOCdfDIi6aNLv8psNd4kWhSR/1IgpOqd/3UjNzHfw
+	 e905nvYwO6oqN2buU/XrpyNzCSuwkyBq1GjmM09ugwJXxRnSgPRW4bDEAM7KXGGytp3YJ
+	 GSSMiZjXmsaVl5G7KIWjJLNiDMdnMerCwL7UVRUkhQneuRRgSET2/WA5ShzD6yFmXq7z8
+	 emZJj0VHtTkkPPU5SCTWGw3aFmYc445loRPZ/9sHeAuqJTovLpwE6M8OOqp6Y0dbxvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kOIdweB7;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f43S5V3v;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D268606A339
-	for <liveupdate@lists.linux.dev>; Fri, 18 Dec 2026 05:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D268606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7F0606A31D
+	for <liveupdate@lists.linux.dev>; Fri, 18 Dec 2026 06:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7F0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kOIdweB7
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f048bc09d7so45135ad.0
-        for <liveupdate@lists.linux.dev>; Thu, 17 Dec 2026 21:54:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f43S5V3v
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f048bc09d7so45315ad.0
+        for <liveupdate@lists.linux.dev>; Thu, 17 Dec 2026 22:00:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797573267; x=1798178067; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797573630; x=1798178430; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=JYUbuu1eb2X7tSFl/+HXqp+i4Eoyp3iHIO0EiygUXbE=;
-        b=kOIdweB7k7S16EDhIZz74X/E3gOEfbsb+ISvwNDyOHF4d47tdTBhmeAXASQPeHycfm
-         N98poI3QAfmoCgiViD6YVs/m3BPoyC/1aISG3W2KnrHz8/XdwwdsT799+ku/aPWTfE9M
-         2rSsTM8H/Dp0ZfS0bbYB3vquONFwACg98HtsGQO3x97rZ2cqkNusRmu3BzzEjMavcMBW
-         L4fTi49ujIUOP8rpBOJzbMzavPD7/+xsRXafIH2cC5PC9OAiu38SMhDLicFFq59hL3XI
-         BKhtMSu+BUgw86DX+uj0l2BzbawkM2yLNCANEHy3H2bSvhTaovV8fG3cEb98v/+xAhHj
-         aw1A==
+        bh=J4zSVJxnc6lX3PPCxziKynUG6lK7pRBLv8JuAHz8lxo=;
+        b=f43S5V3vnnHEfmz70C5vm5jklh8h2z5/Mvn2d7WIUyjQ5TO9RS7j0K2914KPijZXf+
+         XwxRfvUdnB3yksA5IibtgP/ED5tQsjN+FUsy3pfDWCe/R7Gb1SgXrcS1YrLV2soTV32N
+         pGEOHWrMyGICEnmYy1/NOHZjXSsRsM1Q9XuUe7H8S0OJqUrWEUmuxZ2atwDYnwLJZKKH
+         IEwKePtuBOBRMcapRwWqigJsrB2+d9ktFQj23o2dugrH61KqW7sO8rIdnkHFCDemfk/K
+         IQHR8xyq4bKYhSkyPnaRU+JmPyUSE3B/9cloFrkdtAnE0a3dmyH4SDvtrERlVqdKZ5KN
+         8BnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797573267; x=1798178067;
+        d=1e100.net; s=20260707; t=1797573630; x=1798178430;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JYUbuu1eb2X7tSFl/+HXqp+i4Eoyp3iHIO0EiygUXbE=;
-        b=k1t8Gpf4T7OhB0JDovdLRAAQy+SjYg1wdojbCT7QWL2a+tTbcuUKtk7xwaGHoIpvfp
-         ys7fvfih+v3BfU54E92Pe+bDyVmWp2UWPCB5Q/HPKk+WbDHdcs3i3aqD6y6nlWAgtcsg
-         NCd194FRirXmDwoWf2SLtdrHhwMgCIA0xLFezyIjJOR6rere1EyX9i0Vfr6B1Sh2hAWR
-         FJ7A+aNao+nvr+TW+L/MMq6cBjSk2VeEzCsaigkoDJuJnfLH5l/H9raju6d23z6/JPEw
-         Fdfc2YmAN1BamaFWgQEBbz9+JYh+ICpLkr7QYrgqt0MuujXzdIQUXkjUtDeRA4wK8Z+J
-         yTcg==
-X-Forwarded-Encrypted: i=1; AL+hErEEKjD+oxpWDwKDJm49U/dSe2z4bpINZELpnvovR++AIB4CjIywEp1amJO07YJKHoSTEIrWEZldAHmP@lists.linux.dev
-X-Gm-Message-State: AB4q+uF9Zjzq+KjqDYIMdYheRtbaS9eeQzAGG7Mss+lV1/DGv8RK1JyX
-	JTXIiGnCzwZoOxCRspSmuJjUB/r6TNNmz6k6W5prlmzjlZtOqAixPdvkcIa01bMYuw==
-X-Gm-Gg: AZFdTZf+5z8IXcGP3DHkCpsY4JK/wzuO8Am8AaoJgD1jL/NN//JgHmoSZ2yT9eGkst4
-	pC/i9iLm9NuvBAOhpKT5o6v7CarnzPeOObceEJFj6Y2XowQ4R2q1C65L9W+zgKvyUtQ97dGFFSi
-	x0In8341Y/HKYQUzrx1AiaHdnTo9srmiT+BOBSyB3RkDe0Ns9MmG722y8ul59JHRXP2Av9P+J1B
-	snNLdq5ZWDYlQRuMXjamFor/cgRqJ7y4IFrHkYgLLgGMbrB15jXDa+tKqvW4PfNkEPJeyLAPxaT
-	SKi5LW0w7Lo+SmHIgcJPjksW0VVZg/YaS6E+4dkuv4DB3WeCcaJEN4pz/t7vGGzzbgLQwLDp+aY
-	ycDEexaOyTpMbgEl7UQDR1mx2x5DzC0NSVUa1uPjz5H+lTYaA+vKqWInTBDy9a80gFqQ3rHOXOy
-	Dw5vPfmyW34v/zRf3FdUba+7GoNzYC51ao32qOL9Wf49aVwqAW6TZZUmaaBwNYkRNUA4YtnpTry
-	VZeSUJ7hQGDWPDFw3MOgQnWv0iWhwdqHeAS5RmuD97A5+g4lCMd1alNGWx0HHTbsAABrti0+L/5
-	waVbmv/+EIzmZHIp5dEHDARp16jBhUJxghm3s36p+cf0EM01roEcIwBadfNhkgmbX/GCDVI8IAG
-	oi2ud6o4PuJCK
-X-Received: by 2002:a17:903:19ec:b0:2f5:3ac7:deca with SMTP id d9443c01a7336-2f567620a46mr1980525ad.13.1797573266831;
-        Thu, 17 Dec 2026 21:54:26 -0800 (PST)
+        bh=J4zSVJxnc6lX3PPCxziKynUG6lK7pRBLv8JuAHz8lxo=;
+        b=nf7/EbEF5APsDmm9GxT5cte3O9kszQ3cLgkY2PNy8WQsJVqIZFx2x4CUisSwSEi66N
+         7qPpVD+2c5NnTYoVFwfa4Wa9mONVJibLbj4LsKqskyiaeiQXhd08GGibbfOI2J/Wez3M
+         mG/5tX/N4LR+RJ4q/YGmw72BFBZjAGbgbyB4v89DGbcfIRYwsaclxav31xK2bwyiFfWb
+         2ji7t2YGbrFCGKHvwE8TCln+ckP0T2SWDsyod64zxyBa/xuJAXaisyUR0TkGSAoO2m8V
+         O9seJQSPRl8njlYBsX0Qwg85zn2HLhZ037AC7N4v3r7gQ0aNYINHFp8A9tzaxjG1tKJZ
+         fq1Q==
+X-Forwarded-Encrypted: i=1; AL+hErFZ+lkR7ytCfp6unP8C3ic11CJdQrKkx+2Zukths+yq1hNVnlzt2Psrjjw48f8KuF2C1b8NQUA0DCpM@lists.linux.dev
+X-Gm-Message-State: AB4q+uHRIAvaGZRitpCqHK86DdyNr92xm9IkmW5g+ww7nV4DwRapR0fu
+	hbm07l8JCqDELy4R/UxNfupdCTs+hDcNpW2c2DYdhVLBwGo8l02/9zDWg80dXwhv4WJLBBIm3Oh
+	NUeE19A==
+X-Gm-Gg: AZFdTZc6dtcbd7VDsz7r5IvzvjWUkuhI4oZEsXhaMn2pKulauAo9E0jYxB6I/7HGOOt
+	0VN8rZBmjczZWHhAPngY4L1fNj3d0BcRAc2itRveuujGvf2U0ESc9Dp2m4QNmxuLe+JlzMyBsPL
+	J2mzoqseq5/ox05vUbPu36zLqMRDMZESm6URw6+j+U055/7O9klsfYHpbknqnXdUxDRLeuJ7UfS
+	ZKuZm9IXirv2k0xj9xTENGxkodYFt3q81/aYx9lqq7zdB//yhykfFeeMVvDoCdtQz8Du4bzElN0
+	XDpV6p/hphXLXI42xpdfQ0sGlPdmP7t2kxz+hPub26n/QpU8AgRQB0aWH3LOKsj2TrvKAca5T+N
+	EYiQwp5f6Z8SOpnSgY0EDNmXeNkC/sNODvmDcG9UDbtPp7TPJHRMqtlxWkPhSfflT7x9n9mrQ+3
+	sQM1Okt1w3K0xEwgAAal6zCIcpVohRrul8o1OAJ5Dus9FPUHBvxlqhfUQ6r3vlVymEipLiximbJ
+	7cB4xOW1pWCZnrxH44MPw/mMEvT4VwfzlXh3KkBlCcxEZDHFKkVTZ8fkYmn2maeJ6EmEbRYxeDU
+	Nc+ipQ3FlFjHfhy07hXwH8+fiocN64sa/vbYp27ntg8MyZgx3O98HJ5yehoGIXD+Sw+O3Ud2iGb
+	ts+/s9SjMkpnd
+X-Received: by 2002:a17:903:120b:b0:2f1:b846:7bf with SMTP id d9443c01a7336-2f568a45fb5mr1679455ad.25.1797573629638;
+        Thu, 17 Dec 2026 22:00:29 -0800 (PST)
 Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm90515155ad.9.2026.12.17.21.54.21
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm86569635ad.16.2026.12.17.22.00.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:54:26 -0800 (PST)
-Date: Fri, 18 Dec 2026 05:54:18 +0000
+        Thu, 17 Dec 2026 22:00:29 -0800 (PST)
+Date: Fri, 18 Dec 2026 06:00:21 +0000
 From: Pranjal Shrivastava <praan@google.com>
 To: David Matlack <dmatlack@google.com>
 Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
@@ -100,11 +101,11 @@ Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	Pratyush Yadav <pratyush@kernel.org>,
 	Samiullah Khawaja <skhawaja@google.com>,
 	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
-Subject: Re: [PATCH v2 06/18] selftests/liveupdate: Support test definitions
- in vmtest.sh
-Message-ID: <ayTKiqFnLVqoKygA@google.com>
+Subject: Re: [PATCH v2 07/18] selftests/liveupdate: Support kernel modules in
+ vmtest.sh
+Message-ID: <ayTL9dJHjI2yjp4f@google.com>
 References: <20261214182938.3188494-1-dmatlack@google.com>
- <20261214182938.3188494-7-dmatlack@google.com>
+ <20261214182938.3188494-8-dmatlack@google.com>
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -116,22 +117,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214182938.3188494-7-dmatlack@google.com>
+In-Reply-To: <20261214182938.3188494-8-dmatlack@google.com>
 
-On Mon, Dec 14, 2026 at 06:29:25PM +0000, David Matlack wrote:
-> Allow a test to be described by a <test>.vmtest.sh file, which
-> vmtest.sh sources. A test definition can set the test binary to run and
-> the arguments to pass to it, extra QEMU arguments, the QEMU timeout, and
-> a host-side check to run after the test passes in the VM. vmtest.sh
-> writes the arguments to /test_args in the initrds, and init passes them
-> to the test binary in both stages.
+On Mon, Dec 14, 2026 at 06:29:26PM +0000, David Matlack wrote:
+> Add TEST_MODULES to vmtest.sh test definitions. vmtest.sh builds the
+> modules in the Makefile's TEST_GEN_MODS_DIR against the test kernel,
+> and places the listed modules at the root of both kernels' initrds,
+> where the test binary can load them.
 > 
-> This lets tests that need more than the default VM, e.g. a specific PCI
-> topology, keep their setup out of vmtest.sh. Test definitions can also
-> live in subdirectories, e.g. "vmtest.sh -T pci/root_port".
+> The modules are built with MO= so that their build output goes into the
+> workspace rather than the source tree. The kernel's own modules are
+> built too, since external modules need Module.symvers.
 > 
 > Signed-off-by: David Matlack <dmatlack@google.com>
-> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
 Reviewed-by: Pranjal Shrivastava <praan@google.com>
 
