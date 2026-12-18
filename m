@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608186;
-	b=kRixNTFoPVG8rbgG/TlRK7EzWYU014bFc2dtRJIBLFCbqquoxthB7Ef238xMiZTZJXjv
-	 Bfn8FRPAZ6Jif/LxY/DaV/l2kIq/Eg4GBbJ/E65qcatZabr2tvdM8ssN7tXUD3EzHTNha
-	 hS/cyZIO1zQPhs6R0wwdWub3rFfD29/B0mS8w/9g9paUk/h4GAmBE0ninHoTZza9YmlnD
-	 1bqkTl2MNwFfJ5r9T/tuXb5odp44ijqPfgPdvDYTCoJjemmyMrafMvqNpNuzczQxU+NKS
-	 gJWzAT1LAiPxzs/PWjtZD6MWqRv9gasXqsKHQZwJ1f9CyVVU6Rl5PjeUfG1jvdQ/SUA==
+	t=1797609992;
+	b=c3nLPSaMlEAnI9El1LO3fSK5n9uSHJLD+o9/CDS8BvjyV+HeVNdMlnh51gcjfWTPIkYP
+	 BB7zsCPXRzHHepDt0C4BfTVgwyZ+lU0/1OXkcwZ2NTFro9hEidXoaTniMhQzSMqSxhNBA
+	 FfVJR9NVNl87V7gY67sX2zM+wbosGs8eJx+eknctGHLoYbIjkZR5BHe1Gh7ZEsixs0uxE
+	 wEtXLHHIBQO9UFugnENFzw5gLaYegW9WKfdv2QeDZFooGyC2DXjKEdqdf2YdAYb7HqRP6
+	 LFw4aAASd3CvUrJcOAHSty1Kcb2Zde4VmlSM8r2Il+0MKUsF/VMrWjaOgSB5IzTEtRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608186;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
-	b=mdecEN/3uuw1dcwNPeYF6CO561OFkMi4AzGfL7/0pjNBp76jujIzUIyUjsNUh406Xab1
-	 h/6se59IbX3HCsJfkNchLTyPKR+lrkmA1Do5zIVEECvhq3J8JL6yppQcVt1QgVNim+oQ5
-	 ajNCI7OVrdXtxWCjDVa5uL04zfSDUjJ3bCUjImIoTRwHpkGnsaRQtR3kS7BS4L1olX7dF
-	 cGaGra9giscTSm+MewIdB7XtKr+i6ugnTrxPBIFyn0IsLtaQMLIP1wtbs7Ccdx8BxIqC3
-	 vxx/DhBrDyccuXgYCMd6A4H7AKm4uk2BKY604I5+c8cPf+Cg8rytgJMhCBdV5QCBN4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609992;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=A4dw/Dy8STxkQkuEEA9HfrnBUsfLP8aXzpnJd4NdLw0=;
+	b=GOH2vJg6vXgALt8HaiORZu07SE1Vf+oC0eNZ7yxHkLx9RE7ct5wRtO+FCW+u2HrVHvKn
+	 FBi39oFCnNuJRHCB4iAVgbwBRjV/0OT3J+68NkOq7E+xJK7iah5vk8txkgEsgodUvQ8h4
+	 yQyCRCuVZKIL+M+mBkTRXtfPpWrQ3AFASH8D6voJVxK7c/VYEUWbqKLSzq45re+jQpn7F
+	 8f8B65vM3CpzZRMkEvwjLumPg6X4KPWSGihfTkYmdxQWChm6N39h7+bm3NkeyHxJJHva1
+	 X4/ORAy8CBSCgzT1+zSaPDchiFHTzTaUJYPci6SWYW5jeDZQZwyrXAFhHQZIsYimCWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hAwX6jZ6;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IUYMQdkz;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E434606A32F;
-	Fri, 18 Dec 2026 15:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E434606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B75A606A334
+	for <liveupdate@lists.linux.dev>; Fri, 18 Dec 2026 16:06:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B75A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hAwX6jZ6
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IUYMQdkz
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f146d5607aso3295ad.0
+        for <liveupdate@lists.linux.dev>; Fri, 18 Dec 2026 08:06:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797608185; x=1829144185;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
-  b=hAwX6jZ6P6C+Asou8jixnJ1xVVmb1Zhj5g0kXjIoLr+aqQwlrSzhjrkH
-   qlMl1S1l/yS6ROkVzxBCAyu5obmVbsgyyoNP+Sti/OBWzkrnLAEOLsmDl
-   IHcd+xGdUpR4wes5cUWLpbHtOAFl1UH36Djc4aCWCTBAJxP+M1eD7cgH5
-   xLO/MKsGBjdRSOnMQOJPYUoVenDsbe+Lcu6JSvnP/tdRPkco1Mql/x0b6
-   dSFQdbG2yNGZuBT0hmkVbh/1S7QXiSlXdWRM7fjH4gYZKMxu4cjxm+aJ0
-   NtbHlJVQnPH8jM1r2ns3Yfnwv4ERv7N4zw6aSsnn3VKRMNQA+WY1CHZVp
-   Q==;
-X-CSE-ConnectionGUID: S2XWzOrXQgqLlfZAVmybyQ==
-X-CSE-MsgGUID: 9VNhpa3TTW6HxfiAUnfK+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6654810"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6654810"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 07:36:08 -0800
-X-CSE-ConnectionGUID: DF6tt19fSwKgMT41v22b1w==
-X-CSE-MsgGUID: c5DVpK+LQQ6KadPJZjOAfQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="20002046"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 07:36:03 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xea00-000000004dt-1QHO;
-	Fri, 18 Dec 2026 15:36:00 +0000
-Date: Fri, 18 Dec 2026 16:35:27 +0100
-From: kernel test robot <lkp@intel.com>
-To: David Matlack <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	David Matlack <dmatlack@google.com>,
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Josh Hilke <jrhilke@google.com>,
-	Kenneth Feng <kenneth.feng@amd.com>, Lukas Wunner <lukas@wunner.de>,
-	"Martin K. Petersen" <mkp@kernel.org>,
+        d=google.com; s=20260707; t=1797609991; x=1798214791; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A4dw/Dy8STxkQkuEEA9HfrnBUsfLP8aXzpnJd4NdLw0=;
+        b=IUYMQdkz3rW5KRidj8/bwlL4yzn1cLKWVOEnEBNS0cZYBtpMqJxF6I+adYajs9EVYR
+         eT4Vstk/fvFQ4QDiD0EVFfRL23VAEJq8o0R1Uu0lSmyVhtEdSpI1HUYfuU8DafJ274Pp
+         GfYs1BVLWbQbTt6BBKqyVyuTYaVQx1ZyyOCKbrz8WhBO3gogfSQOIbUgBQ2YV6UO4U+Q
+         3C0TflqhIXWJioidu7m8kwzyhqgC7243wHp/+smW/1jjKFwEPNwPK4/AuDQ4oUxSOtrG
+         WFstFCDZa22Pv0wZ9hDiLsregaB8ShmtfpcmPD5dBQ+ZTgJnEdC1SotGluQ80/xpCwzv
+         yC5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797609991; x=1798214791;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=A4dw/Dy8STxkQkuEEA9HfrnBUsfLP8aXzpnJd4NdLw0=;
+        b=WWjRgmhKEq0rBsrgs2oPJKLmvcfeNPjDjIIt77p4Tj9dvF/Y+oevv7BEz9pYh8ZlB6
+         Df87PBDW5mFNeltSSrH++ZNjcZZPThvd07NeO3ng7+N3B7NjO6169LLyVsr63b7IFFO/
+         OB0pjXnwdKfUWCjnJ5nB1gIzlA072yzDxK+Pe/Vfzb3dvJOiUgL+Ba2IryMkLOrfTbod
+         +jq1EjO+h1ZGoUE/twkV45v6bvh+QDKAhFM/hMgZbsOfvdrL7NJdRNHVouLARJbaoRIY
+         Kj9HnmkVmzUbM7KtiOn44VjVoC3hdam/h15T0x/donakAbahYCljNeucfTkmE0g4KIep
+         OPaw==
+X-Forwarded-Encrypted: i=1; AL+hErEx0FVgIqdSjRqMJlgLEF0F210tDoFNIPMR1W+Psn4hb+R9Rlriy7kRFkdvweAtILfm6JjKlNVZm/Jq@lists.linux.dev
+X-Gm-Message-State: AB4q+uGY23Kf4JtPpBr9W4LwOocntSumbZmSg23N8+ATigH4trqruYt+
+	DcsNpfwtgtcX8tx7tixrtXG3rBXP2EnHLBOprJ1jB5x8HGx1WnYX3mspfeUfBHmtMA==
+X-Gm-Gg: AZFdTZe6TF+MlYWVBOSLeYgb75JXlby+yoeXMcshCw4hwKbySO/NmRZSClWKu/MH2FI
+	ZYl15HPc6cTy5kxSx35P8VhFEOhlI+fXYChWMnFPJJDgoNX5tvHvNxq7wsuEiz4GjtRpBaIslMc
+	b0Jg9f8GtP5JE9h/sC7hezTyxawJgDcqDlIO+h245t2Fx9kYo5uYR8luTGmrVCl/7oCjTLJiF6k
+	FBwc/hxCPdteqOh4NpQ/kbkYJV1Wbr3TKHlynBqo45VWyPSDYzjOhWT2II7I1awbdh8QceGsQH4
+	sl/2r9ypnRC5qofQdDJqyHd8Dzp3XS6iCi614QtIhsIFYFEQLO0QLr6OOlTKiTNEQNfUxeqhi7F
+	9FZZyf1dNiqTI97fc/qM75aJo2IuiBsQg2cRZ0ERiJ5ziLYEjj8Kua4lRTuYa9GjBU5NOYyESSn
+	zM//QPskA114QxaUaqit9Fyy4yD2lp4VIjT+2woA/RzavqweoGYyebL21hFNeQIJMff0N8f8nvZ
+	LgsT4D42eoeG1JA4uQIEzpn+rfYsV3QtLNJn209UfsR6oXfNqcog7O0DEc9BJaxLIu0UuubiIbq
+	mW4gVaJfvl+xRZezjVsdHJvY0VxEem/h8sAbPbnZeHXP8/UplXy+NrRXiTRar0LOqV4xccYBFmQ
+	tTllm5OWrRXextd+oLHkX+BLZ23etEsP7IQ==
+X-Received: by 2002:a17:903:22ce:b0:2f1:b8a0:2234 with SMTP id d9443c01a7336-2f56d05242fmr1658915ad.32.1797609989893;
+        Fri, 18 Dec 2026 08:06:29 -0800 (PST)
+Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a4b1ccsm212381a91.2.2026.12.18.08.06.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:06:29 -0800 (PST)
+Date: Fri, 18 Dec 2026 16:06:21 +0000
+From: Pranjal Shrivastava <praan@google.com>
+To: David Matlack <dmatlack@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org,
+	liveupdate@lists.linux.dev, Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>, Alex Williamson <alex@shazbot.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Jordan Richards <jordanrichards@google.com>,
+	Josh Hilke <jrhilke@google.com>, Lukas Wunner <lukas@wunner.de>,
 	Mike Rapoport <rppt@kernel.org>,
-	Oliver O'Halloran <oohall@gmail.com>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Parav Pandit <parav@nvidia.com>,
+	Pasha Tatashin <tatashin@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
 	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
 	Samiullah Khawaja <skhawaja@google.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct
- pci_saved_state
-Message-ID: <20261218163314.WGNCRBMm-lkp@intel.com>
-References: <20261215215406.985352-21-dmatlack@google.com>
+	Shuah Khan <shuah@kernel.org>, Vipin Sharma <vipinsh@google.com>
+Subject: Re: [PATCH v2 10/18] selftests/liveupdate: Add a test driver for PCI
+ Live Update
+Message-ID: <ayVZ_dbknx19fCwd@google.com>
+References: <20261214182938.3188494-1-dmatlack@google.com>
+ <20261214182938.3188494-11-dmatlack@google.com>
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -104,44 +115,335 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-21-dmatlack@google.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214182938.3188494-11-dmatlack@google.com>
 
-Hi David,
+On Mon, Dec 14, 2026 at 06:29:29PM +0000, David Matlack wrote:
+> Add luo_pci_test_driver.ko, a test-only PCI driver that the PCI Live
+> Update selftests use to preserve PCI devices. The driver has no ID
+> table, so it only binds to devices whose driver_override is set to
+> luo_pci_test_driver, and hands out a file for each of its devices
+> through /dev/luo_pci_test_driver. Userspace can preserve these files in
+> a Live Update session, and the driver's Live Update file handler then
+> preserves, unpreserves, retrieves and finishes the device with the PCI
+> Live Update APIs. Other than enabling the device and bus mastering, the
+> driver leaves the device alone, so that tests can check how the PCI core
+> treats it.
+> 
+> The driver lives in modules/, a directory for the kernel modules used
+> by the Live Update selftests, which the selftests build through
+> TEST_GEN_MODS_DIR.
+> 
+> Add the driver, and tools/testing/selftests/liveupdate/pci/ where its
+> interface header lives, to the PCI LIVE UPDATE entry in MAINTAINERS.
+> 
+> Signed-off-by: David Matlack <dmatlack@google.com>
+> Acked-by: Pasha Tatashin <tatashin@kernel.org>
+> ---
+>  MAINTAINERS                                   |   2 +
+>  tools/testing/selftests/liveupdate/.gitignore |   3 +
+>  tools/testing/selftests/liveupdate/Makefile   |   2 +
+>  .../selftests/liveupdate/modules/Makefile     |  20 ++
+>  .../liveupdate/modules/luo_pci_test_driver.c  | 278 ++++++++++++++++++
+>  .../liveupdate/pci/luo_pci_test_driver.h      |  53 ++++
+>  6 files changed, 358 insertions(+)
+>  create mode 100644 tools/testing/selftests/liveupdate/modules/Makefile
+>  create mode 100644 tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
+>  create mode 100644 tools/testing/selftests/liveupdate/pci/luo_pci_test_driver.h
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index bbd8d7748bd7..6d4a175d1571 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -21643,6 +21643,8 @@ F:	drivers/pci/liveupdate.c
+>  F:	drivers/pci/liveupdate.h
+>  F:	include/linux/kho/abi/pci.h
+>  F:	include/linux/pci_liveupdate.h
+> +F:	tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
+> +F:	tools/testing/selftests/liveupdate/pci/
+>  
+>  PCI MSI DRIVER FOR ALTERA MSI IP
+>  L:	linux-pci@vger.kernel.org
+> diff --git a/tools/testing/selftests/liveupdate/.gitignore b/tools/testing/selftests/liveupdate/.gitignore
+> index 47c670bf532b..9bf744e4f138 100644
+> --- a/tools/testing/selftests/liveupdate/.gitignore
+> +++ b/tools/testing/selftests/liveupdate/.gitignore
+> @@ -9,3 +9,6 @@
+>  !config
+>  !config.*
+>  !Makefile
+> +
+> +# Generated by kbuild when building modules/ in place
+> +*.mod.c
+> diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
+> index 98982cd236a4..82e7ea3f9314 100644
+> --- a/tools/testing/selftests/liveupdate/Makefile
+> +++ b/tools/testing/selftests/liveupdate/Makefile
+> @@ -16,6 +16,8 @@ TEST_GEN_PROGS_EXTENDED += luo_stress_files
+>  
+>  TEST_FILES += do_kexec.sh
+>  
+> +TEST_GEN_MODS_DIR := modules
+> +
+>  include ../lib.mk
+>  include lib/libliveupdate.mk
+>  
+> diff --git a/tools/testing/selftests/liveupdate/modules/Makefile b/tools/testing/selftests/liveupdate/modules/Makefile
+> new file mode 100644
+> index 000000000000..6efbbd21ecc5
+> --- /dev/null
+> +++ b/tools/testing/selftests/liveupdate/modules/Makefile
+> @@ -0,0 +1,20 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +#
+> +# Kernel modules used by the Live Update selftests.
+> +
+> +TESTMODS_DIR := $(realpath $(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+> +KDIR ?= /lib/modules/$(shell uname -r)/build
+> +
 
-kernel test robot noticed the following build warnings:
+I tend to agree with Sashiko here. 
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+Dev machines and CI builders usually run an older host distro kernel 
+while building a newer kernel tree and its selftests. Because KDIR
+defaults to /lib/modules/$(shell uname -r)/build & TEST_GEN_MODS_DIR is
+set unconditionally, running `make -C tools/testing/selftests/liveupdate`
+(or `make kselftest-all`) compiles against the host's booted kernel and
+can fail because the host kernel doesn't have linux/pci_liveupdate.h.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Matlack/scsi-stex-Don-t-use-pci_dev-saved_config_space-as-a-scratch-buffer/20261215-215347
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/20261215215406.985352-21-dmatlack%40google.com
-patch subject: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct pci_saved_state
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218163314.WGNCRBMm-lkp@intel.com/reproduce)
+It also leaves build artifacts in the source tree when OUTPUT= is set,
+and picks up the host's KDIR on cross builds.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218163314.WGNCRBMm-lkp@intel.com/
+Could we rather default KDIR to the tree being built
+($(if $(O),$(O),$(realpath ../../../..))) and gate TEST_GEN_MODS_DIR on
+$(wildcard $(KDIR)/Module.symvers), similar to
+tools/testing/selftests/mm/Makefile? vmtest.sh already passes KDIR= and
+MO= explicitly?
 
-All warnings (new ones prefixed by >>):
 
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Using alabaster theme
->> Documentation/PCI/liveupdate:31: ./include/linux/kho/abi/pci.h:118: WARNING: Inline strong start-string without end-string. [docutils]
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+> +obj-m += luo_pci_test_driver.o
+> +
+> +# Ensure that KDIR exists, otherwise skip the compilation
+> +modules:
+> +ifneq ("$(wildcard $(KDIR))", "")
+> +	$(Q)$(MAKE) -C $(KDIR) modules M=$(TESTMODS_DIR)
+> +endif
+> +
+> +# Ensure that KDIR exists, otherwise skip the clean target
+> +clean:
+> +ifneq ("$(wildcard $(KDIR))", "")
+> +	$(Q)$(MAKE) -C $(KDIR) clean M=$(TESTMODS_DIR)
+> +endif
+> diff --git a/tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c b/tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
+> new file mode 100644
+> index 000000000000..6a7f57853598
+> --- /dev/null
+> +++ b/tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
+> @@ -0,0 +1,278 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Test-only PCI driver for the PCI Live Update selftests.
+> + *
+> + * Binds to the devices that userspace points at it with driver_override, and
+> + * lets userspace preserve them across a Live Update. It has no ID table, so it
+> + * never claims a device by itself. Userspace gets a file for a bound device
+> + * from the /dev/luo_pci_test_driver misc device, and preserves that file in a
+> + * Live Update session. Other than enabling the device and bus mastering, the
+> + * driver leaves the device alone so that the selftests can check how the PCI
+> + * core treats it.
+> + *
+> + * Copyright (c) 2026, Google LLC.
+> + * David Matlack <dmatlack@google.com>
+> + */
+> +#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+> +
+> +#include <linux/anon_inodes.h>
+> +#include <linux/fs.h>
+> +#include <linux/liveupdate.h>
+> +#include <linux/miscdevice.h>
+> +#include <linux/module.h>
+> +#include <linux/pci.h>
+> +#include <linux/pci_liveupdate.h>
+> +#include <linux/uaccess.h>
+> +
+> +#include "../pci/luo_pci_test_driver.h"
+> +
+> +#define LUPT_FILE_NAME "[luo_pci_test_driver]"
+> +
+> +struct lupt_device {
+> +	bool incoming_at_probe;
+> +};
+> +
+> +static struct pci_driver lupt_driver;
+> +
+> +/* Returns a reference to a device bound to this driver, or NULL. */
+> +static struct pci_dev *lupt_get_bound_device(u32 domain, u16 bdf)
+> +{
+> +	struct pci_dev *pdev;
+> +
+> +	pdev = pci_get_domain_bus_and_slot(domain, PCI_BUS_NUM(bdf),
+> +					   bdf & 0xff);
+> +	if (!pdev)
+> +		return NULL;
+> +
+> +	if (READ_ONCE(pdev->driver) != &lupt_driver) {
+> +		pci_dev_put(pdev);
+> +		return NULL;
+> +	}
+> +
+> +	return pdev;
+> +}
+> +
+> +static long lupt_device_ioctl(struct file *file, unsigned int cmd,
+> +			      unsigned long arg)
+> +{
+> +	struct luo_pci_test_device dev = {};
+> +	struct pci_dev *pdev = file->private_data;
+> +	struct lupt_device *ldev;
+> +
+> +	if (cmd != LUO_PCI_TEST_GET_STATUS)
+> +		return -ENOTTY;
+> +
+> +	dev.domain = pci_domain_nr(pdev->bus);
+> +	dev.bdf = pci_dev_id(pdev);
+> +
+> +	device_lock(&pdev->dev);
+> +	if (pdev->driver == &lupt_driver) {
+> +		ldev = pci_get_drvdata(pdev);
+> +		if (ldev->incoming_at_probe)
+> +			dev.flags |= LUO_PCI_TEST_INCOMING_AT_PROBE;
+> +	}
+> +	device_unlock(&pdev->dev);
+> +
+> +	if (pci_liveupdate_is_incoming(pdev))
+> +		dev.flags |= LUO_PCI_TEST_INCOMING;
+> +
+> +	if (copy_to_user((void __user *)arg, &dev, sizeof(dev)))
+> +		return -EFAULT;
+> +
+> +	return 0;
+> +}
+> +
+> +static int lupt_device_release(struct inode *inode, struct file *file)
+> +{
+> +	pci_dev_put(file->private_data);
+> +	return 0;
+> +}
+> +
+> +static const struct file_operations lupt_device_fops = {
+> +	.owner = THIS_MODULE,
+> +	.unlocked_ioctl = lupt_device_ioctl,
+> +	.release = lupt_device_release,
+> +};
+> +
+> +static long lupt_ctl_ioctl(struct file *file, unsigned int cmd,
+> +			   unsigned long arg)
+> +{
+> +	struct luo_pci_test_device dev;
+> +	struct pci_dev *pdev;
+> +	int fd;
+> +
+> +	if (cmd != LUO_PCI_TEST_GET_DEVICE_FD)
+> +		return -ENOTTY;
+> +
+> +	if (copy_from_user(&dev, (void __user *)arg, sizeof(dev)))
+> +		return -EFAULT;
+> +
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Should we reject non-zero dev.flags with -EINVAL here? That way
+flags stays usable as an input if we ever need it later.
+
+> +	pdev = lupt_get_bound_device(dev.domain, dev.bdf);
+> +	if (!pdev)
+> +		return -ENODEV;
+> +
+> +	/* On success, releasing the file drops the reference to pdev. */
+> +	fd = anon_inode_getfd(LUPT_FILE_NAME, &lupt_device_fops, pdev,
+> +			      O_RDWR | O_CLOEXEC);
+> +	if (fd < 0)
+> +		pci_dev_put(pdev);
+> +
+> +	return fd;
+> +}
+> +
+> +static const struct file_operations lupt_ctl_fops = {
+> +	.owner = THIS_MODULE,
+> +	.unlocked_ioctl = lupt_ctl_ioctl,
+> +};
+> +
+> +static struct miscdevice lupt_miscdev = {
+> +	.minor = MISC_DYNAMIC_MINOR,
+> +	.name = "luo_pci_test_driver",
+> +	.fops = &lupt_ctl_fops,
+> +};
+> +
+> +static bool lupt_can_preserve(struct liveupdate_file_handler *handler,
+> +			      struct file *file)
+> +{
+> +	return file->f_op == &lupt_device_fops;
+> +}
+> +
+> +static int lupt_preserve(struct liveupdate_file_op_args *args)
+> +{
+> +	struct pci_dev *pdev = args->file->private_data;
+> +	int ret;
+> +
+> +	ret = pci_liveupdate_preserve(pdev);
+
+Should we hold the device_lock(&pdev->dev) across 
+pci_liveupdate_preserve() as well to avoid any races with remove/unbind?
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	args->serialized_data = (u64)pci_domain_nr(pdev->bus) << 16 |
+> +				pci_dev_id(pdev);
+> +	return 0;
+> +}
+> +
+> +static void lupt_unpreserve(struct liveupdate_file_op_args *args)
+> +{
+> +	pci_liveupdate_unpreserve(args->file->private_data);
+> +}
+> +
+> +static int lupt_retrieve(struct liveupdate_file_op_args *args)
+> +{
+> +	u32 domain = args->serialized_data >> 16;
+> +	u16 bdf = args->serialized_data & 0xffff;
+> +	struct pci_dev *pdev;
+> +	struct file *file;
+> +
+> +	/* The device must be bound to this driver before it is retrieved. */
+> +	pdev = lupt_get_bound_device(domain, bdf);
+
+Should lupt_retrieve() also check pci_liveupdate_is_incoming(pdev) (under
+device_lock)? Otherwise, if a PCI core bug leaves the device unmatched as
+incoming, retrieve would still succeed, and finishing/closing the session
+would call pci_liveupdate_finish() on a non-incoming device — which warns
+and then panics in pci_check_all_devices_released() when the FLB refcount
+drops to 0. Failing retrieve with -EINVAL could avoid that panic?
+
+If this is intentional to allow stage 2 to inspect LUO_PCI_TEST_INCOMING 
+via GET_STATUS, a short comment explaining that would be helpful
+
+> +	if (!pdev)
+> +		return -ENODEV;
+> +
+> +	file = anon_inode_getfile(LUPT_FILE_NAME, &lupt_device_fops, pdev,
+> +				  O_RDWR);
+> +	if (IS_ERR(file)) {
+> +		pci_dev_put(pdev);
+> +		return PTR_ERR(file);
+> +	}
+> +
+> +	args->file = file;
+> +	return 0;
+> +}
+> +
+
+[...]
+
+Thanks,
+Praan
