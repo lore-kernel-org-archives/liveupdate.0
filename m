@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865341;
-	b=pjAsQCzWp8Cv2y/y8kguR5tM6bLlccqgk4NhmRDie1rqInCYZxCbuox+ek3TWF0jcdwB
-	 NnGMygc419OZlE8rft5/MX8WCw5RB/S9F1qp2CqmCzaGQ2XIMSQ/TxnBxgD4uQxR/yovU
-	 t9KovfYIhc6O36l+xfAdLrFp+dwP4piZtUhmj9ylQSozWRw5SqXi8KQPzbnGE1tcDFvW5
-	 GlcQzMp8wChgmdOZE+kqM4wm/z/eHA2O/4B/4lhHDQibs3RkVUhWpMTc/8Mt944/G9uKk
-	 opkQQNYS19ecQ/ra/4YeT8GdglpFFrKQ0kekO3VDov0hhQCOh0qP1c2NYCX5hMV567g==
+	t=1797873733;
+	b=BSTBG0Aa1wn5DSJyJ92G2qpKKj5/V5+Z6IYHdRucat3awC7U4XE1L1PoZKHu+GAjlzb/
+	 R1nYq4VwIa2e/5QrFd8mW2bcWW7pQRhGIjAohrfv0Xf2b9BxxgxTtEPgX62Mhgi1LI+G5
+	 UA5E0uj1pdSnMagHyUW6Gclani/V6UXU6+110IPOiMprf4ky09NabPb+L6MWf4QymXi4e
+	 7uzm+6/m1/zpzrkl4zbKzapocwSumCzwdIU/iiz+eLCgKCC+l8cTAvSl3tW5va+P670zD
+	 8MxwcTGJpbYJ9uJHgCrmDFZmqoxrHNmgxDwYhiW8fEGbcLhI1WEygxwyEubCjpXYlNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-	b=uw1wiHJDAqRDiVkyhCb/IwKDrxNzSPiemBhse/NXzRomA/uM4LtIfdtSH1qUv3FlSUhk
-	 +s2HPSEVub2S+SZ77e0Q/gDWAHcg+XmwmzLjjKfAkl0M3Xc/J0KZKCLYNCga/z4XLCUVM
-	 yIqeUgHjLDIRJq7pTi4s3pOF1psszstuLwH+EnfKkIdD8ICqjBmgAZrVjpie4Ex3c7pIW
-	 WdAX6lIkCQdOUDZvArr5U2UWsAPYo2drWB8ELcQ0Uu88YTtEBVTT1hL5Ev+0odeXoeTsW
-	 86di4Gd4O/r4Fz/kLHNIiKv5l7o9JfugncDkjAw3/DFAzGpsqUZa3SMsTgY2STKD2wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873733;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=nFJzOB5jajKEjp2iDxEY9mGbo2m0gPtV8Rz20MThK7U=;
+	b=hCy0jyYu8ZckUZQD04mHR85mTCaqHBkqjJQhSdrtnfMU7Qs+3GzguyYMKAfG1lM4aMXA
+	 xJdkvsePABJSTwYhNyl0JoxTI5YP6idsUovnoAdBw31HOzZKmPKxbi9FGfEYV/uBNKYjb
+	 IAnZDQkh+xWwL3xq3zO24hvarq+84zHaa/LLpt8+pH4Bk7BY8/l5Nc+a/6PC6RGzxi11L
+	 DRbDGJi2u7nsviqSYkGw9YgXNTmlY03cz6j7PDXE/DFiB+hLE2VrLRFUKbPdptTOusPKF
+	 1X3zjW3J7anze2rmCNQbcVCkGbp1goluKr9F1FAkS7Mu2pK6u+Fq4SLjSIJJ7JpTaUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fwlfq3w1;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ij7VweVm;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F072606A336
-	for <liveupdate@lists.linux.dev>; Mon, 21 Dec 2026 15:02:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F072606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE5860AE6FA;
+	Mon, 21 Dec 2026 17:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE5860AE6FA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=fwlfq3w1
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so419933f8f.2
-        for <liveupdate@lists.linux.dev>; Mon, 21 Dec 2026 07:02:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ij7VweVm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797865340; x=1798470140; darn=lists.linux.dev;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-        b=fwlfq3w1yDCVsJdZgmaQivzJgSykwhN0YBKUwpbd6n1Fc0Dm81czxy0XQU8emdIYm2
-         zlRbt6fD06qtBKb2fl7DyPR5dC1Q3xNE+bFMwP4nokq4kGiTnu4yFXljPxXKwSqhzUAm
-         eLWNxNmk2jKxZ2x/6ZU2crKMGFykTmyuOvVOc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865340; x=1798470140;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9c2HiNddAqetaqsZMJRKcL4AdMZQWVHy0VYU0n0S808=;
-        b=vsWISYfQ+wqRSY/Bua37ftC6jo8ksOJ+g6Upl8sE9j+tQgBV2iLloz567zAOZ5kIyF
-         1g+bacZbBiLike0WLq2CdP9n2aLY5vlg0LFpwxn1Q9kjJ1EHcVijqW+mD6Pod4b5Yfeq
-         9vJxbw1J3P/98Ul82R5SNnxJg/ykGVxYhyp7y0pW6qmxP7O1GNe17G3RtYWv1IkgHSDL
-         ld/thpEzoviyraJD9ImimQpBbYv+QnLT5EZybkcLA5f3Q9pAl4H1MbP4+tQDdK7Lvt41
-         TXScfP0MRke3tSvomDftsXNWFfSNqDcwnO+hvOEvi2k/ftkBWQ5lYSawmttNrpOwxxeN
-         xS9w==
-X-Forwarded-Encrypted: i=1; AL+hErGuqjqTglVJfZ36RBlSaixxuddvgGTi7NLbau/Sst3GoMZ5B4tRwliwWfJbfZ7jU5HHZf9kcF/KuL8C@lists.linux.dev
-X-Gm-Message-State: AB4q+uE94gZSu+7S1N87jT6W2htsa5TMtw0EVxhxKbPzbTUIh7zrBJ/H
-	boGsfk/pGj+TBDJFcmIVBw+MvZ5j1yHBONOFSrGQJ0XKYzMuoDTGLxjioelKG9qLBkM=
-X-Gm-Gg: AZFdTZd/JjNsXL/SAqp18AG6hy4QN/7tK81rd5BxRAg9WBPjrkz8Tn69J3v/xhACHOY
-	LyG1PGKxtFu0D2A+5g5EgLqx19gvQtRwvK4g12FaprHWZ3oi+90miW8Yl+hpaRkGg+qbwFisx5g
-	+xFcrNTs3atKLfg+3bcXWIoSXC2kXZ/mfXR+bCTuQY/oVFcIOGtsgV60LCWdOeFp6KlGkuidRJc
-	xJ+e9yVCs1yXWkiDQOMwTVT5vbXMhjVHBHmys6a/r1tR/rZHYFG62AoPhi3B9CWD636ISSUvaNX
-	+v9gsoVRSEPoBNlIgGC1DGl90sPSKkCRGl/WbxGz9FbuqRMUZ8wosJaZS5O0Id/g1/WXkG7C7lY
-	S4gXvgfw1E9RkN4nJmkal6MizFniuKJODKscdgtJuo1gDvqkLI2/6diwkT+Q2VwmrRxh4HjM+U3
-	XgYP3Mx1LrPfCBxzwEVeAdbSvR74Oc5VvmvNWqqpknzEYDKHPQYD9qdslfuJMPish0eKFFAVodT
-	4sMmRZsSvGKShf2++s34IFOOdSerPkVWaHsJrYWnxMuy9O5Rerm/NZ7uzPnFdWaorJSisEB/3HD
-	6DpYbrV91zCB7ygYiJ0+lPGTR8Zd50bdepT/fL1JypQ2HlTB03QWv4i4+l0150otFRvfQ7TO8sj
-	3QR8IYedFmGu66sBImREnGw4XcNSGnpNhKHgYVRYaQAXsV2RRkBOVWn8G5M22LX4Bt9mgR5vGH7
-	ST9mUeZikV35m5wDYrdLNoMW/u6Y1MUEJf1VVigNyNwSkVKUwO1/UBhZeEAg9j1QmbbTC1Rbirl
-	AXBHaVS8g==
-X-Received: by 2002:a05:6000:184b:b0:4ef:da14:d2a4 with SMTP id ffacd0b85a97d-4efda14d551mr5609080f8f.11.1797865339869;
-        Mon, 21 Dec 2026 07:02:19 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f46147sm17848209f8f.11.2026.12.21.07.02.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:02:18 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:02:15 +0000
-From: Chris Down <chris@chrisdown.name>
-To: kernel test robot <lkp@intel.com>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, oe-kbuild-all@lists.linux.dev,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797873733; x=1829409733;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nFJzOB5jajKEjp2iDxEY9mGbo2m0gPtV8Rz20MThK7U=;
+  b=Ij7VweVm8m2fMlnZrth5PkyjyCAAfM6ILniwbQYlFpO7TuPm8/iVqpzD
+   o9hU/UkJWQHpvHBVs3NETf7Q0k16C8m8nEo7bgh99h+jiZzUlKuNtXF0A
+   3oaQkTtMW/UUYDjaATUyFEEyidEWehDwj1lPyh23lUCwGrmm1dBqc2qw9
+   Dild1pofLV5iyO4E5N+MkLzdvDqt5m8kqznVVKp5orwiOZ/RMYMXqqsgn
+   1p5xgNaQqGrMWV1+Zwj6SPYQJ492F0osGqtZCJ9Avu9Ot1HYeX3TJadyv
+   n0xwQKCZznIbozgRcI/ekadLYW7jfxGqkoWAFknhvIIeIs/SX4Dgk83IK
+   A==;
+X-CSE-ConnectionGUID: A1Qhp62FQ4Gib0JlHvgzLw==
+X-CSE-MsgGUID: KAGKTfwPTfSx5bmFDPMivA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7033080"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="7033080"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:13 -0800
+X-CSE-ConnectionGUID: O1UuAISNSg6iH+1hcwVfJQ==
+X-CSE-MsgGUID: eqU6SiV3QvWHlrdEHdYDFw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19090300"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa007.fm.intel.com with ESMTP; 21 Dec 2026 09:22:09 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfh5L-000000000SN-0Pfh;
+	Mon, 21 Dec 2026 17:22:07 +0000
+Date: Mon, 21 Dec 2026 18:21:49 +0100
+From: kernel test robot <lkp@intel.com>
+To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
+	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
 	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <ayk_dwokAfDX6Mvf@chrisdown.name>
-References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
- <20261221121842.6RpCe6Ib-lkp@intel.com>
+Subject: Re: [PATCH v3 5/8] kho: expose handover status in sysfs
+Message-ID: <20261221181722.OAJ9bHlb-lkp@intel.com>
+References: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -106,12 +91,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221121842.6RpCe6Ib-lkp@intel.com>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+In-Reply-To: <de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris@chrisdown.name>
 
-kernel test robot writes:
->   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
->>> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+Hi Chris,
 
-Whoops, the list in sysfs-kernel-kho from patch 5 also has the same
-problem, so I'll fix both in v4.
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
+base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+patch link:    https://lore.kernel.org/r/de00cdeb8932174206b803cdffffc7f0ca536696.1797802756.git.chris%40chrisdown.name
+patch subject: [PATCH v3 5/8] kho: expose handover status in sysfs
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
+sphinx: sphinx-build 9.2.0
+reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221181722.OAJ9bHlb-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221181722.OAJ9bHlb-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
+   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
+   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-kho:1: ERROR: Unexpected indentation. [docutils]
+>> Documentation/ABI/testing/sysfs-kernel-kho:1: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
+   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
+   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
+   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
+
+
+vim +1 Documentation/ABI/testing/sysfs-kernel-kho
+
+   > 1	What:		/sys/kernel/kho/incoming/state
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
