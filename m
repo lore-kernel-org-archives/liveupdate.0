@@ -1,85 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797852158;
-	b=MmF29Pu+3Xki8fUpKoGwN5wWrNlC/bH2yxXmI540mqQXhQPdV+TCjaWRk1vpCxn7tLpN
-	 Mex9GoQ4YpdH3EWlKY5HrsAkhnXJYG3EH1sQ7zWvHRF7Lj7rJxRcVwharE1KXFU6XwVWI
-	 Lpv3i+Lf7we2mWVo2yIuYGE+BhO2hwz+9dq4MBSzCYmM4qRLuJqALr8Y7LGqozKD/HLfv
-	 Rch4w7Pgxoka7UrJ2dzudyXuDfHhfGkLzXfivAbXfeO79qx8Z3XvsqF7esijjhr5fkTGo
-	 T5YshlIXp7qPZbQiIZDxqyh3axkf7yglenO8BOm02tZUxe8qTitvf7Td1NoXjCzXy2Q==
+	t=1797858652;
+	b=FfT6KxVpx2za0dVpvsAR9YPWQwr2mQkYipujvtSnHODL65sYzkngtzDGAfx1dJ56SLdX
+	 AwphAA+ZqqOlAbj3rJnEgwrEPFM3wgq6T0Aik54YeZcFG1YDvthJWnGNEa/md4Cgbecwz
+	 UpvJd0oPMvuFuSBZLJYCHFNBUctMqye/urLu0lKzo1WQwSq6GnBwI8cpsCvXzZP3P8VZq
+	 CEXF+JLvQ7H0BziGC60kICtfXClVcbFAzzjDc+LIAA2wi2u1QED4Jy6W8qSU7iuhWIXBk
+	 kf8SbWDQg+nPjB5gNADYgDlP3sG6MpFnwfKpHkgv6oIrruEvUBs59Vs3YuaPXqW0kEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797852158;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
-	b=IZnULYfkri/8bSgi1inGQrKIvpou/s2PFzigMR6uXe/wIYqwTgVztSfjC86lO4VB9I8w
-	 3hRo8oFi2aUMoISGAp/mGuBJHJNI3vclfWKX+gpbpN6WuzH+3TFP+8/ZegCMMCP0S3u/s
-	 IOqYMPTyqW7WssnjHlVht+O0wjXdAZh2/yzbANNadENDqy6Aca+1yWcs9O//KlHtEP+Cr
-	 VWCqItJDRoTrRtSFcVcLUIzy/daDakXBpld/xR2EmzT1EDj727XUV9CUn3k99TJJ1pLdX
-	 RKnqMEeAajENg1QKbxUW0atLE9+OktHz7toslyAy4x2nxnujKX975SQob8STzMyC90g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858652;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=0QiaDzrEut4NbnXFGj/wIX93BLdfHyrncHdkfGS5ZJ4=;
+	b=3E2qt7D0p/2x+/IifmTDOP/E9IVAXPBm48/3ZwE/j5psBC+rKjv6tbydBcRjWsDx1UT/
+	 woy/OMuH5x84iWA4OOl/5rleCMbzfM4ZxrP4mpj28Gv/tAV3NgUhZg/Ythf7mWVyyTlb8
+	 r014hBdY2ojSpxcB8ngoRwViZynnEd3yfOvWbnQ9ZvxBaVTsEgQATRa5adbQos8JOdmh1
+	 S2zbQuvH0Az9o4/SAG9/87F0PF4Aasq9omQWRWARpQ1Q08LXZqLnWwja2WZmpeD5MEYpW
+	 O0IrbpH+2Q+7iQsZ+sREpXdnzXVreuberA5Xo8t0Wa30HdzxsOmU96EQU08T7LT30ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giDBRCuD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663C5606A336;
-	Mon, 21 Dec 2026 11:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 663C5606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EDD606A333;
+	Mon, 21 Dec 2026 13:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=avZ7SrsO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797852158; x=1829388158;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Kq2gykbi0/Xlb3n8kqQbXv79Bqc4i71R+KSYVkG8ne8=;
-  b=avZ7SrsOu4ZY497SNgKoeyeq77BK7nfQYE8nr8EzUj10HRReYYkhDWa+
-   DnZohhZv8oSuxAyvfuVWOVy/mCoh/pTaZ31P6O1yOAeQLrjMrf43pAgEo
-   Y7tBrkJCFpvXAPwnxG9qRswzvwhyUX9tP0NDvsQTR4wisO4BrD0oxo2JD
-   3ctTABwhFlXLX6VbXB6OuhExFESyOGtD89wLSmpCwLhdTXcHrqiVCjXdi
-   CkvpDxtkvYtbhSZz1n3/x/0Zjlfik+i3e8XNgNPVT1+4Xb1bu2Mbfbe6A
-   HmLNYVHczgh8Ni9tZmNw6Us/lEsqRHigVQeFvjngTc4jYUuiQvjxJGg2o
-   Q==;
-X-CSE-ConnectionGUID: tblIkwQlR96mqdZ7S9sBAw==
-X-CSE-MsgGUID: muG7ANFmTnO7KPOI9JcOpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6817579"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6817579"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 03:22:37 -0800
-X-CSE-ConnectionGUID: nvoWnDAuQse0IU9Elnv65w==
-X-CSE-MsgGUID: /mTJgE1eT/CLvbkfKqXxhw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20361773"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa012.fm.intel.com with ESMTP; 21 Dec 2026 03:22:33 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfbTH-000000000Nv-0Sl8;
-	Mon, 21 Dec 2026 11:22:27 +0000
-Date: Mon, 21 Dec 2026 12:21:58 +0100
-From: kernel test robot <lkp@intel.com>
-To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
-	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, liveupdate@lists.linux.dev,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <20261221121842.6RpCe6Ib-lkp@intel.com>
-References: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giDBRCuD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261411F000D9;
+	Mon, 21 Dec 2026 13:10:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797858652;
+	bh=0QiaDzrEut4NbnXFGj/wIX93BLdfHyrncHdkfGS5ZJ4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=giDBRCuD6mFYjcyEmcxSsWh4sJjfPTMxsEYb4O8YPz4f7+xiajO+jk0KqrqZSX44n
+	 X+fgggvN3O/Yw4lg135CL6DgIC+YzHfHt0NJdhY3HTx3xqeGtW3FiGUxRFIyVEdgX5
+	 jZcGnlY6UqUvn19cwqVlyPVoB4+9KrbMQGHr37VNpoNxn2b6jNvETgB8bJoQkSSzhN
+	 u5geFCFx4GXKZ+a4XZ26TvIzd6Zu39Q2TTNbyeG7ECw/ItquMlahsHBKxjs3FTbFNj
+	 Sfx+aSzxhcUVCMUXiWmtCXku9+HpmxOZHp6QymtEsHWTAPPZ2ui0cIwTGrFcycW9zY
+	 hTPtkPY2xoH4Q==
+From: Pratyush Yadav <pratyush@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <tatashin@kernel.org>,  Mike Rapoport <rppt@kernel.org>,
+  Pratyush Yadav <pratyush@kernel.org>,  Alexander Graf <graf@amazon.com>,
+  Baoquan He <baoquan.he@linux.dev>,  Jonathan Corbet <corbet@lwn.net>,
+  Shuah Khan <skhan@linuxfoundation.org>,  liveupdate@lists.linux.dev,
+  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,
+  linux-doc@vger.kernel.org,  linux-kselftest@vger.kernel.org,
+  kernel-team@meta.com,  Breno Leitao <leitao@debian.org>,
+  sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/8] kho: reclaim the metadata page left reserved
+ after kexec
+In-Reply-To: <305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
+	(Chris Down's message of "Sun, 20 Dec 2026 13:41:16 -0800")
+References: <cover.1797802756.git.chris@chrisdown.name>
+	<305c0baf2b275db438dd4193136b03b3863094e2.1797802756.git.chris@chrisdown.name>
+Date: Mon, 21 Dec 2026 13:10:47 +0000
+Message-ID: <2vxzbj6e6ap4.fsf@kernel.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -89,50 +67,25 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris@chrisdown.name>
+Content-Type: text/plain
 
-Hi Chris,
+On Sun, Dec 20 2026, Chris Down wrote:
 
-kernel test robot noticed the following build warnings:
+> After a KHO kexec, the new kernel keeps the page holding the previous
+> kernel's kexec metadata reserved for as long as it runs. It only needs
+> the page once, since kho_in_kexec_metadata() copies the previous release
+> and the kexec count out of it at boot, and nothing reads it again.
+>
+> Free it with kho_restore_free() once copying is complete.
+>
+> Tested-by: Breno Leitao <leitao@debian.org>
+> Reviewed-by: Pasha Tatashin <pasha.tatashin@soleen.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+Reviewed-by: Pratyush Yadav (Google) <pratyush@kernel.org>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Chris-Down/kho-reclaim-the-metadata-page-left-reserved-after-kexec/20261220-134116
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/5f91ff4300bb8c7edacabcd5e19ae727aef5896f.1797802756.git.chris%40chrisdown.name
-patch subject: [PATCH v3 2/8] liveupdate: expose incoming session state in sysfs
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.2, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261221/20261221121842.6RpCe6Ib-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221121842.6RpCe6Ib-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-class-power-rt9471:1: WARNING: Inline emphasis start-string without end-string. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
->> Documentation/ABI/testing/sysfs-kernel-liveupdate:10: WARNING: Block quote ends without a blank line; unexpected unindent. [docutils]
-   Documentation/ABI/testing/sysfs-kernel-liveupdate:10: ERROR: Unexpected indentation. [docutils]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:387: WARNING: Duplicate C declaration, also defined at driver-api/basics:436.
-   Declaration is '.. c:function:: unsigned int jiffies_to_msecs (const unsigned long j)'. [duplicate_declaration.c]
-   Documentation/driver-api/basics:42: ./kernel/time/time.c:410: WARNING: Duplicate C declaration, also defined at driver-api/basics:453.
-   Declaration is '.. c:function:: unsigned int jiffies_to_usecs (const unsigned long j)'. [duplicate_declaration.c]
-
-
-vim +10 Documentation/ABI/testing/sysfs-kernel-liveupdate
-
-     9	
-  > 10	What:		/sys/kernel/liveupdate/incoming/state
+[...]
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
+Pratyush Yadav
