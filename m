@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039833;
-	b=Ojsuk/KoNr88ruocgqyXgEkmXUzqzHNFWBvpS028KyTrKczGs2jDNLbYBP8Os7BmR+rX
-	 Q/zFUmTGrEsHPjXsB0PYpb5KcwAYwazMk9NcZBQH6KOx9WFXnGGmsK2DmsnEv6N/7mcMC
-	 nO3QBHy3xZg9E/gWiWWxeVmXModFn2smTty+73jm1CXIpx2+Gn9HxCaRtRnzNUzhBLZCD
-	 NClPYaI4O8Q6edYidwmJFn15+dYbxX4VmSQX2KWRA+j8F4ssIZCEN4jQ4Uof51KmFkwKG
-	 ix18tUYBXCLgQxCfKdJX8xvJqGdghq/E3qj+zlJLXCAdeJOStZXoc134tnXFldq7R0g==
+	t=1798040940;
+	b=CJR9OZfTlHCgAHT944XBkFwz8bFaxystYLsO20BHTQVhNcrF636+YdZHtT5II1RqzDwZ
+	 y7MZ8Ry48SmGvPXwEFPpaTRYhjRjkHVQSkPKvbmkgZp4BR1lis2tvgOedvYbgYHtiDef7
+	 Ml9V81ooxgrVWM8jNtvSaCKmhAMR4UgbimA2u1HElzi+D9JKXCrMsX7wSs9epwhtN5pfK
+	 Z51JFK1XtB3i3k/qWifXq6Clxiil7e7oBeLUaWP+n2aZhYk8954Nxe+EQTh/3OfdCu3Py
+	 ZvMcfYkiMFx6Wo8fsDv9ynfBxzh4/H4nxS5ys8pPlFuMPvb+quLxilWtMK++tFzq/ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039833;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798040940;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nXtKU0hUjwUUcs9+B8rlT4DUcEo1O0wgvMdS87pDjjg=;
-	b=XlxXoHvaRYdMvNWL5hJxO/skXyNt3g31bionnAML64rll5OLeNbXlas/j+0F7c9p8TJ7
-	 K2OQYUsVJsDLo9GkIw8shmDye329yWQIjgMU2PtQdw00kppZmHL1ZMOe8xJi5akG1gN7w
-	 6a58BxX7KjXDjVpboj6UoiXTyHM07k6ZUjohH23a7zm+1rbR426QWO1kDeRn0/EakZKw3
-	 uJBhd+LdPPhZEpi/Af9aYwG8Ysv7B2KIFwFyUSCbO3UlrvPOcqlOHJXFq47icMnNLN3G0
-	 7+/6BEfYuxHryTn2U4Qa4eh+zHmTYROY/2Hsf8mE2/xC0OLk/lJnVjPG5eQmcKVxnog==
+	bh=regBQhwUqfrVaUSuBAKCc5kKWjmN0igLtPiObzBRTF4=;
+	b=hylQeEVYCvn9BDdN/owJB8/DU/jMJWJB7oTYu/hh/oq4A/u5WD6Ni0ItHDqzD/o+xAqr
+	 Gstzq3wgGDfhWkmfcemK5doilDZqavBcgRR0PGZLbgLQjHVNTpFeEYCDmGI+ILsWb9FT6
+	 sj2d7fSUYl6NCaEVIDNw4dI+eWsk0t7RidC0iBS3pmzs3XukOfiXJhS3zEEpMoD4t+afz
+	 LiBZaLkIw1yxYnV38Suxso6XI6IxHhhoY46CW7NLrtHdKfSefJOU7LKqK4J5J4qYtckVI
+	 WLsX5Jppm2+7iPkMYSsJLOOB/Fmec5A7GW+PQaI/F1A33KkRGF3eQa0UVznXcEwqrZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/0aNNzp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnTmxnWr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E706606A333;
-	Wed, 23 Dec 2026 15:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B70A606A31A;
+	Wed, 23 Dec 2026 15:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/0aNNzp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859961F000D9;
-	Wed, 23 Dec 2026 15:30:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnTmxnWr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8035C1F000D9;
+	Wed, 23 Dec 2026 15:48:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798039833;
-	bh=nXtKU0hUjwUUcs9+B8rlT4DUcEo1O0wgvMdS87pDjjg=;
-	h=From:To:Subject:Date;
-	b=c/0aNNzpTS/c+qzHfNW2A76VpyDLaJEIfj0b1QEQOjYS8hnMFfXyfk01Gwd/6fcUt
-	 0R7D3NoDvrWzEbeE2uPOi34ZBOdHtgu5AzXb9lBhp23tQSIXkm9D1FOawLuOcDSZ1M
-	 6R/hkFt7V2JA/uEAiUVPTMBAUDvURVbanBUvZ4d1EaKD2qMHDXquxtvKW3mnhriWTr
-	 S1+YwHSBPWM/wycjbNm2mx9rsOsX8E7oRS3FSR0gTSV7+PikcByimZRuEQ64xnYOV0
-	 4lVYn+WeCAbJtEixvskZcCI8BwE4hNAau9/i62ckx/FgeZXtuG/V5w/otyUINnS5wk
-	 voazFWCdoUzOA==
+	s=k20260515; t=1798040940;
+	bh=regBQhwUqfrVaUSuBAKCc5kKWjmN0igLtPiObzBRTF4=;
+	h=From:To:Cc:Subject:Date;
+	b=VnTmxnWrFX9LUkk9bIOY9mRSDXYATfb9q/NK34D+Xss5OENZuYH+eABdjD8TufWkb
+	 gS/EiIx3lEfp4l3OOetHhLrndyRCyDeauQRzQ1HI1/O2W1HY26RVPpN+5rlzuppBP9
+	 NsEuTvaRtkRqJ2vbKpg+ECBJua3HEmrbKXye1RyeK6Oyy2X1S4jvovyAaS3z1Te66m
+	 W+YsVq9GMG7nhAqAbPb/i/UBQPGnjZdwhiJt1LVcZKOzesE1XTTpqIw7PJ9bHnXDRl
+	 Xakk2Y9C/DSrEgQhUetd8tHoKGpeic66BjZ6B/SPG/AMs6lOR/YW7SGXNw6dAe7GU/
+	 xkQdin+PC6hUQ==
 From: Pasha Tatashin <tatashin@kernel.org>
-To: rppt@kernel.org,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
+To: corbet@lwn.net,
 	linux-kernel@vger.kernel.org,
+	liveupdate@lists.linux.dev,
 	pratyush@kernel.org,
-	tatashin@kernel.org,
-	liveupdate@lists.linux.dev
-Subject: [PATCH] mm/memfd_luo: snapshot the file position only at freeze time
-Date: Wed, 23 Dec 2026 10:30:29 -0500
-Message-ID: <20261223153030.2289743-1-tatashin@kernel.org>
+	rppt@kernel.org,
+	tatashin@kernel.org
+Cc: linux-doc@vger.kernel.org,
+	rdunlap@infradead.org,
+	skhan@linuxfoundation.org
+Subject: [PATCH] docs: ioctl: update the liveupdate ioctl range and contact
+Date: Wed, 23 Dec 2026 10:48:57 -0500
+Message-ID: <20261223154857.2321076-1-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
@@ -62,62 +64,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Sashiko flagged an unlocked read of f_pos in memfd_luo_preserve().
-KCSAN confirmed races with concurrent lseek() in both
-memfd_luo_preserve() and memfd_luo_freeze().
+The ioctl registry lists only 0x00-0x0f for liveupdate, but session
+file descriptors use the same type (0xba) with commands starting at
+0x40. Extend the existing range through 0x4f to cover both interfaces.
 
-Drop the redundant snapshot in memfd_luo_preserve(), since
-memfd_luo_freeze() always saves the position before handover.
-
-Userspace can still access the memfd during freeze. Taking f_pos_lock
-would not exclude all position updates, as sendfile(), splice() and
-copy_file_range() can update f_pos without taking that lock. Waiting
-for the lock could also stall kexec behind an ongoing I/O operation.
-
-Use data_race(READ_ONCE()) to take a best-effort snapshot without
-blocking or failing the update. Userspace must quiesce operations
-that change the file position before freeze if it needs an exact
-offset.
+List the Live Update Group and its mailing list as the contact instead
+of an individual maintainer.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- mm/memfd_luo.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ Documentation/userspace-api/ioctl/ioctl-number.rst | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
-index b8b995f65e8c..82932e610192 100644
---- a/mm/memfd_luo.c
-+++ b/mm/memfd_luo.c
-@@ -84,6 +84,7 @@
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
- #include <linux/bits.h>
-+#include <linux/compiler.h>
- #include <linux/err.h>
- #include <linux/file.h>
- #include <linux/io.h>
-@@ -387,7 +388,6 @@ static int memfd_luo_preserve(struct liveupdate_file_op_args *args)
- 		goto err_free_ser;
- 	}
- 
--	ser->pos = args->file->f_pos;
- 	inode_size = i_size_read(inode);
- 
- 	ser->size = inode_size;
-@@ -423,11 +423,8 @@ static int memfd_luo_freeze(struct liveupdate_file_op_args *args)
- 
- 	ser = phys_to_virt(args->serialized_data);
- 
--	/*
--	 * The pos might have changed since prepare. Everything else stays the
--	 * same.
--	 */
--	ser->pos = args->file->f_pos;
-+	/* Userspace must quiesce f_pos updates for an exact snapshot. */
-+	ser->pos = data_race(READ_ONCE(args->file->f_pos));
- 
- 	return 0;
- }
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+index dbe462040999..cd931b113cd9 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -385,8 +385,8 @@ Code  Seq#    Include File                                             Comments
+ 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
+ 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
+                                                                        <mailto:linux-hyperv@vger.kernel.org>
+-0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
+-                                                                       <mailto:pasha.tatashin@soleen.com>
++0xBA  00-4F  uapi/linux/liveupdate.h                                   Live Update Group
++                                                                       <mailto:liveupdate@lists.linux.dev>
+ 0xC0  00-0F  linux/usb/iowarrior.h
+ 0xCA  00-0F  uapi/misc/cxl.h                                           Dead since 6.15
+ 0xCA  10-2F  uapi/misc/ocxl.h
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
