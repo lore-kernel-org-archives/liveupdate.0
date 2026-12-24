@@ -1,75 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798144135;
-	b=RMvVlmZkz9rM3Hk6QKZkWpZP4ilmGBXVG09N0eT90T5ERURtO6iUL2zhioMCYo+RxpQ8
-	 rPNIE7Ka7co8pE+qd+JY41A1Bd+Zdj5T9WEc5bU0/rIxPnHek5D2PaCSxsbYbNJksHP9h
-	 8eIZhtTte3fqVz/mf4xz/5YwmjjpTpQol9Jblx9MuPE0tU/EaTcgIr/Y+gT9vM/1i8Foa
-	 k0WTubSzknGIuF5S5JqgPIk/usY6Rm+PpzRmjOCGJOBh/fPnEdhzZHzlxrCr8AuIbMhWj
-	 hGwst0RIMiy9zAsZQViQGGyRQjgwaJhE4cMM2NIYcQH0bA+6iiHTMSxFS+UGHjFi+5A==
+	t=1798145193;
+	b=yI9CZcHg7aQcSxDbnaxFIArApmJGLfoT//4GCqm4bx1XEk92fX00DDykKSuCixN8CQpY
+	 NPcV96f7QhSBygAZNeksC+8rNKs06nBJ4jetICvuUxOZeRJVzrtgJniF5DTXR0XWH+sza
+	 IVBZ3bcLaCg+c7E5Dk9KVhcR+aOuNjqGVFh+1HNeyQ5exyvXJXuBI7XAbRrgMplBKlL2L
+	 i2F/J2jpwk72Idg2ysOCCRcYjtdt52PQr3sI0ZYtBrIcOL8tcvzMgwMI88jkHbg1SnUZT
+	 7/pv78tMA0hcVPtfQpaZiVmiK0eiqb6ej5mSvdhH12a6MQIuOyb1dSGjkh1jRnnNBKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798144135;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=z8OLTVwpHweLMcjS7RaqRh9GehCG790EDpbMRAxFa88=;
-	b=tc+B6Yi6jTwk2eUKG7t1d/q3cqnmJzTwtUm+Kue1nQhwBxOUze/Cdm2SAGmXZRHluTtl
-	 wK1I2eKT/rKfQjc8GXT7gZe3DI+0tZKhbnrNr3UVT2u6C+s2xC76pxCsSW5WKTPCrEtyl
-	 XP69NNrTEFDrP7G6wAHsDL51TlXLtOlp6hveWfmEwSY62JGmxCD3BXVjcvJqDuWkcCr11
-	 22lHembWn8+Dzg/0l1rVoO0RFlBNIMjt3Cs4VEfRt7sz4c139TRJRx6TN3aRyb+s1+QuG
-	 xswMFiWoGx4TklK/peeSPtTYS84cRyFnTkcYHV5rlxNdXXeMwJmaUuFmEFkjN1zdR9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145193;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4wuQ/FviXE318lWOvZV/c2xiPhdT+rHclxkG9i+0JYk=;
+	b=O5GC77D0UUJgA9gGZu4aiz/aAjtMxEWxIrvKWHb3beYnqNw39hGh0IrKfP5E8iPI5LJD
+	 pMmOh94MEH2uaYER5iZ8GDrSqiGGWwsQY97A3bZxoDvvIvk+XXRHxK/hGPdkYhq1gRiaU
+	 +HNciur9a4dJEsHI+TXbCjZI0g//MEr8tETCfqvz1M07R1ncMbWG+P+v0TTh/5K6uKbNi
+	 GXa4Xpk46gxCSTIdtzCgCXrnSOO4buAlyB60IWBpVaar89Csmp2wrX+fzKbpSyO50/Upk
+	 O8n7mfEUo/8lad3hitaT47VFNoCX60FcOH9KhGLIJXLwfxapFz7NFxOQvZ5kJS/QZww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzdEojwS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ov5mt7CD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0FD606A68F;
-	Thu, 24 Dec 2026 20:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B2E606A31A
+	for <liveupdate@lists.linux.dev>; Thu, 24 Dec 2026 20:46:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VzdEojwS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282C51F000D9;
-	Thu, 24 Dec 2026 20:28:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ov5mt7CD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2699B1F000DA;
+	Thu, 24 Dec 2026 20:46:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798144134;
-	bh=z8OLTVwpHweLMcjS7RaqRh9GehCG790EDpbMRAxFa88=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VzdEojwSWzuHfAwT1VZNuzolu+kUSx8TE1jAXnm+JfxlLf74BXzNNIU9DVQTJDWha
-	 j9nfxTZXgMS9nyqydkqWqk+lgvnvIojBpUlXLI/CmERyF0PkWebG0PfQB2FxJP35Tn
-	 3huzIB9ThLBwI6MZVhR6TwL5ALJ7gQldCRah5aQzK4xzk8O8uK1Ugd1NsN57itH6+B
-	 fzwvUbPR7t0X6FOgqFso2bEtVadFDB3hpeJp8+4K43zEaCrNr7lwQfxmqddZdG2zuf
-	 X/Dh9V3IgAHI/XQOeUCtDwuyMa0Rk0bsfZKXjk1/0t/YaJO8uMVhS9z+w5jJpAf+KO
-	 dMU/c6HQyj1TQ==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: akpm@linux-foundation.org,
-	arnd@arndb.de,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	david@kernel.org,
-	mingo@redhat.com,
-	pratyush@kernel.org,
-	rppt@kernel.org,
-	tatashin@kernel.org,
-	tglx@kernel.org,
-	x86@kernel.org
-Cc: baoquan.he@linux.dev,
-	catalin.marinas@arm.com,
-	graf@amazon.com,
-	hpa@zytor.com,
-	liam@infradead.org,
-	linux-arch@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	liveupdate@lists.linux.dev,
-	mhocko@suse.com,
-	msalter@redhat.com,
-	nivedita@alum.mit.edu,
-	vbabka@kernel.org
-Subject: [PATCH v1 7/7] x86/boot: reject out-of-range memory regions before KASLR alignment
-Date: Thu, 24 Dec 2026 15:28:39 -0500
-Message-ID: <20261224202839.438231-8-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+	s=k20260515; t=1798145193;
+	bh=4wuQ/FviXE318lWOvZV/c2xiPhdT+rHclxkG9i+0JYk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ov5mt7CDoPat8ex5Ok9SKeTMW+Xe8woOvTYtYS5t1H99cXCSrMWZR3t9QQwKSPmgc
+	 cG70vST9G+Q7db5Z2maZ/D/Cxv1KCAybKJSms9buzjdMxnAsKjobYaRYqpNDyId5Iy
+	 vdXhaCMSK3fbVGRmqf7zx0NpxEq6JeWJ6ZtL9jInRhhGotFLei2IsY4J6gp9eurINo
+	 9EgQbuGqmGT1lW/pL6SVBUVqWT2Ml5wZlwgaWkDJfFW6GaOCkGlI6YkNU/AA7bwFa5
+	 SUeLTnYMpUEGMAEDfb7avJ7NGc9Jy0QGJlJQ8Wwn2GVuaDkMfjjMAAdshvrRTvtq7A
+	 WuWPs7FEu1qNg==
+Message-ID: <sashiko-outbox-287687@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 0/7] kho: fix vmalloc restore and harden early boot
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pasha Tatashin" <tatashin@kernel.org>, akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, mingo@redhat.com, pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, x86@kernel.org
+Cc: baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, hpa@zytor.com, liam@infradead.org, liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, nivedita@alum.mit.edu, vbabka@kernel.org
 In-Reply-To: <20261224202839.438231-1-tatashin@kernel.org>
 References: <20261224202839.438231-1-tatashin@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -79,37 +59,10 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 20:46:31 +0000
 
-The x86 decompressor clips the end of each memory region to mem_limit
-but aligns the start before checking whether the region is empty. If
-the start is close to U64_MAX, ALIGN() can wrap it to zero. Physical
-KASLR can then select a slot outside the supplied region and overwrite
-memory that was never available for kernel placement.
+Sashiko has reviewed this 7-patch series and found no issues.
 
-Reject an empty range before rounding up the start. Check on every
-iteration because skipping an overlap can also advance the start past
-the clipped end. Keep the check after alignment as rounding up can
-still move an otherwise valid start past the end.
-
-Fixes: bf457be1548e ("x86/kaslr: Drop some redundant checks from __process_mem_region()")
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
----
- arch/x86/boot/compressed/kaslr.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
-index 32179980b308..75c1145fcb55 100644
---- a/arch/x86/boot/compressed/kaslr.c
-+++ b/arch/x86/boot/compressed/kaslr.c
-@@ -564,6 +564,10 @@ static void __process_mem_region(struct mem_vector *entry,
- 
- 	/* Give up if slot area array is full. */
- 	while (slot_area_index < MAX_SLOT_AREA) {
-+		/* ALIGN() can wrap an out-of-range start to zero. */
-+		if (region.start >= region_end)
-+			return;
-+
- 		/* Potentially raise address to meet alignment needs. */
- 		region.start = ALIGN(region.start, CONFIG_PHYSICAL_ALIGN);
- 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224202839.4382=
+31-1-tatashin@kernel.org
