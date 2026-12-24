@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798144131;
-	b=xcv2jqhuwchNNmcWo2bhcbFuPI9FOLgaUNHv8XXg5vSEhZzAXpSnlUtoEwfuHUb0SJvD
-	 n1FQ7hnGxJmkMt9J7+GA9xLJx2i214VLq6ZXmmBTBjMrtSD5cLZclyg46HFK+UT4B/2YP
-	 rOSd8pnQ15sRnnTBKtmG/8JB4SKk3cWNLeoXTlc30EQy8zb6cjSeIYNQajrXsuNfcCn95
-	 2sQPcKmzvzqPC715YfpTMBJ7gbmBqdlNDa3WlEnN5jecGixJq0E+R6teQ3BJaLhZQ0MZb
-	 oPQX1ADXjZwem7WH48yXa7p686CXpms8SyJyUhem+3HxOa+Hhnfi7ytCrS/i/f7f0Lw==
+	t=1798144133;
+	b=wNqK9/rPPRTaNukxpeEYshyYPrwfsBzxZSVVX3GSuKN6bws5cXxCq3/T+NIzSztxChGX
+	 lmko15o69x4fow7wn1NaKGlrAe7e6kX/So231Q0pBX+rpz0J7k78zwwMxJnXDQSXJeMXJ
+	 7FXwbyBgxegFk7cXH8NohMXJ+pemNmul1JQPZnrUMYTJOnHSRNQJsAV1wG6/2GVm243n7
+	 9Ijiodn3TrL/g5GqkGRxiKEiDcue3m6kXNXIwKl4JHAW1594cfs08fDME3DU6ysRkijmx
+	 UVJFGphMvSoUtmyR/YPz6HeKSK3qPM34Hf+LiKHmlNbEKLq+wkSythKe+8NTILzIgtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798144131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798144133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GGficX8wtVxq/jNGtxD36Zv2pIaaAQP9Mla2JcN0vd4=;
-	b=D9nAevhDUMTO5lvYigf0uEMXS6ZM+4b7busoDW6bujTYqlUQ8Z9g/ffarOOY0VqYDndE
-	 8lwABczIanBtZGqz2hEGhmbsL3YEQmj4mSKYQFb+pQ2Qx1E0BL6DR68mfspEiuAVCNhsb
-	 qpUHm1M3vkA8ScubMxUKf6p3X7L0LfKpreIGTJIuth9j0B5/71Qg4GLPUZ70chaLpkuGa
-	 1+hibNMACUyH7n40LfqjYqaP22qlFb2V+R4N0dMneiB5ewcHC22sjGw0H2vIMq2SWBb5F
-	 ocItITquWSFgHnqnOzQpSgPKX2zIdwD/l/rwEWQU1IjYaMB96wgYaDJxE68L6SnUQoQ==
+	bh=Z4NQDMdBZu/d+SnnxQTgP+hRn4fmOXk1C3hwrOwIrMY=;
+	b=fXTSy99pjUFRddkHkQ/LCjbVJXy4Fq/zc1gRjyKnbvJF3eDrilLr3hU0mYr69eRHEDqa
+	 s1J5N7mOFqQtP8ncLtxorLNWKgncRTJGHF35M1KUzgf5esjVOVOwcSgXoZ/QY/eNeefMM
+	 /48CP7kyG0h6rTeovC1QpCkqu45b3sBYkYuLZN28A1w3eVr9+iwL9S4LkhGvqJOazXuL2
+	 5F3CCcfovQGQ4IkK2wi9x1q05yljmv1YNdytsjxs0IXOlyCiJP53MHxYKHP29NeNDJlmQ
+	 W/6X4cRtASrOoYFyZ+8Voa0AxM+U+9SHIxfsVV/zwg8Q6wvl4UnBHtKvNS4E/+CC1+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5+bpmfh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4SZ+8SP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB274606A689;
-	Thu, 24 Dec 2026 20:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511A7606A324;
+	Thu, 24 Dec 2026 20:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5+bpmfh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE5DD1F008B5;
-	Thu, 24 Dec 2026 20:28:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4SZ+8SP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 833071F000E8;
+	Thu, 24 Dec 2026 20:28:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798144131;
-	bh=GGficX8wtVxq/jNGtxD36Zv2pIaaAQP9Mla2JcN0vd4=;
+	s=k20260515; t=1798144133;
+	bh=Z4NQDMdBZu/d+SnnxQTgP+hRn4fmOXk1C3hwrOwIrMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H5+bpmfhXeFZG8ufhJ5KCekoJiEfhcRUBqB/RQ29dXCskp2yhAJQK/lArF5O2BrG8
-	 ndqV5QHk88F1/il5XjdMgt+2OZsXwhuMBusUfeselGsxpTufL83Vo1dwYHpjIVisXX
-	 a/fKaAjuxiwcMA+cQg/bvHFEsjxzcc6zK/Bhc87B0cl8+2nb5NbKyaGe11IbEjD5t0
-	 YA65fFOrlLa33kLN2YWu5CJpjYY+9hEZEjYHItjm4Hzx9DnwcUdmviAaPnPznh/oSy
-	 dZNQOr5D0CuzuCo2ANYlTb8kr8SF+ZrYBf5p861FiU06Kgz87w4gnnRhaZzO7nsjIV
-	 L+QHkKAudAdyw==
+	b=W4SZ+8SPw7de2rdob3SEKPs6rD5XQf/u59D7g92VkbrRz8Z/NyeCTr2z6t0yQXS1X
+	 yFwBHctCkvOw4p1623rmODZ01P4rxV+PYG6lDDhAvxb5OpFA931Ki3a3qMhJRi/8pp
+	 KgQnS8j+Y4lQw1Od2oP5C8dS3oxdarm8/rIe+HMSvbvNbwpZwpeT+y5WfkpW4D9Zug
+	 Qm1rHgLgb66k8K0Wxe34B+TDED2/OLH3i7M/ZHE55HKwAw3lDNL5DbVz0HdUJtxwuv
+	 912RzoAoSwF8Av4ofidljWygH3MS3kZPRcXkNsVRGWIKLqCjF3VfpPUcAVh29zwFuC
+	 50TCyrWCvd1Yg==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	arnd@arndb.de,
@@ -64,9 +64,9 @@ Cc: baoquan.he@linux.dev,
 	msalter@redhat.com,
 	nivedita@alum.mit.edu,
 	vbabka@kernel.org
-Subject: [PATCH v1 5/7] kho: validate the bootmem array address and length
-Date: Thu, 24 Dec 2026 15:28:37 -0500
-Message-ID: <20261224202839.438231-6-tatashin@kernel.org>
+Subject: [PATCH v1 6/7] x86/boot: validate kho bootmem before choosing a KASLR slot
+Date: Thu, 24 Dec 2026 15:28:38 -0500
+Message-ID: <20261224202839.438231-7-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261224202839.438231-1-tatashin@kernel.org>
 References: <20261224202839.438231-1-tatashin@kernel.org>
@@ -81,104 +81,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-early_memremap() checks whether a range fits in a mapping slot, but it
-cannot tell whether the address is aligned for struct kho_bootmem or
-whether the length describes a whole number of entries. A partial last
-entry would be silently ignored when computing the entry count.
+If a kho setup record is present but its bootmem length yields no
+entries, process_kho_entries() treats the handover as absent. Physical
+KASLR then falls back to the EFI or E820 memory map.
 
-Reject a zero or misaligned address, an empty or partial array, and a
-range that wraps or exceeds one early mapping slot. Account for the
-offset into the first page when applying the 256 KiB limit. This lets
-kho report invalid handover data and skip revival without triggering a
-WARN_ON() in __early_ioremap().
+Neither map distinguishes kho-preserved pages from ordinary RAM. The
+decompressor could therefore overwrite preserved pages with the kernel
+image before the receiving kernel validates the handover.
 
-Put the checks in a shared helper so the x86 decompressor can use them
-before choosing a physical KASLR slot. It reads the array directly,
-before the receiving kernel calls early_memremap().
+This is defensive hardening against silent memory corruption. The
+in-tree kho loader needs usable bootmem to load the kernel, so a
+successful load should never produce an empty bootmem array.
+
+The decompressor reads the array directly from SETUP_KEXEC_KHO,
+before the kernel checks the kho FDT version. Check the setup record
+size and the bootmem array address and length before reading any
+entries. Keep the loaded address if either check fails.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- include/asm-generic/kexec_handover.h | 14 ++++++++++++++
- kernel/liveupdate/kho_core.c         | 12 +++++++++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
+ arch/x86/boot/compressed/kaslr.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/include/asm-generic/kexec_handover.h b/include/asm-generic/kexec_handover.h
-index cf73d9b34c3c..06b0052452e8 100644
---- a/include/asm-generic/kexec_handover.h
-+++ b/include/asm-generic/kexec_handover.h
-@@ -2,11 +2,25 @@
- #ifndef __ASM_GENERIC_KEXEC_HANDOVER_H
- #define __ASM_GENERIC_KEXEC_HANDOVER_H
- 
-+#include <linux/sizes.h>
- #include <linux/types.h>
- 
-+#include <asm/page.h>
-+
- struct kho_bootmem {
- 	phys_addr_t addr;
- 	phys_addr_t size;
- };
- 
-+/* The bootmem array must fit in one early_memremap() slot. */
-+#define KHO_BOOTMEM_MAX_BYTES SZ_256K
-+
-+static inline bool kho_bootmem_valid(u64 addr, u64 len)
-+{
-+	return addr && len && addr + len - 1 >= addr &&
-+	       !(addr % __alignof__(struct kho_bootmem)) &&
-+	       !(len % sizeof(struct kho_bootmem)) &&
-+	       len <= KHO_BOOTMEM_MAX_BYTES - (addr & (PAGE_SIZE - 1));
-+}
-+
- #endif /* __ASM_GENERIC_KEXEC_HANDOVER_H */
-diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-index 282821eab729..d2202dd4c9f4 100644
---- a/kernel/liveupdate/kho_core.c
-+++ b/kernel/liveupdate/kho_core.c
-@@ -10,6 +10,7 @@
- 
- #define pr_fmt(fmt) "KHO: " fmt
- 
-+#include <linux/build_bug.h>
- #include <linux/cleanup.h>
- #include <linux/cma.h>
- #include <linux/crash_dump.h>
-@@ -34,6 +35,7 @@
- #include <linux/vmstat.h>
- 
- #include <asm/early_ioremap.h>
-+#include <asm/fixmap.h>
- 
- /*
-  * KHO is tightly coupled with mm init and needs access to some of mm
-@@ -53,6 +55,7 @@
-  */
- #define BOOTMEM_ALIGNMENT_BYTES (PAGE_SIZE * MAX_ORDER_NR_PAGES)
- static_assert(BOOTMEM_ALIGNMENT_BYTES >= CMA_MIN_ALIGNMENT_BYTES);
-+static_assert(NR_FIX_BTMAPS * PAGE_SIZE >= KHO_BOOTMEM_MAX_BYTES);
- 
- /* The magic token for preserved pages */
- #define KHO_PAGE_MAGIC 0x4b484f50U /* ASCII for 'KHOP' */
-@@ -2059,13 +2062,20 @@ void __init kho_memory_init(void)
- void __init kho_populate(phys_addr_t fdt_phys, u64 fdt_len,
- 			 phys_addr_t bootmem_phys, u64 bootmem_len)
- {
--	unsigned int bootmem_cnt = bootmem_len / sizeof(*kho_bootmem);
-+	unsigned int bootmem_cnt;
- 	struct kho_bootmem *bootmem = NULL;
- 	phys_addr_t mem_map_phys;
- 	void *fdt = NULL;
- 	bool populated = false;
- 	int err;
- 
-+	if (!kho_bootmem_valid(bootmem_phys, bootmem_len)) {
-+		pr_warn("invalid bootmem array at %pa (size %llu)\n",
-+			&bootmem_phys, bootmem_len);
-+		goto report;
-+	}
-+	bootmem_cnt = bootmem_len / sizeof(*kho_bootmem);
-+
- 	/* Validate the input FDT */
- 	fdt = early_memremap(fdt_phys, fdt_len);
- 	if (!fdt) {
+diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
+index 79294b375d75..32179980b308 100644
+--- a/arch/x86/boot/compressed/kaslr.c
++++ b/arch/x86/boot/compressed/kaslr.c
+@@ -780,7 +780,12 @@ static bool process_kho_entries(unsigned long minimum, unsigned long image_size)
+ 	ptr = (struct setup_data *)(unsigned long)boot_params_ptr->hdr.setup_data;
+ 	while (ptr) {
+ 		if (ptr->type == SETUP_KEXEC_KHO) {
++			if (ptr->len < sizeof(*kho))
++				return true;
+ 			kho = (struct kho_data *)(unsigned long)ptr->data;
++			/* Do not fall back to unrestricted placement on bad data. */
++			if (!kho_bootmem_valid(kho->bootmem_addr, kho->bootmem_size))
++				return true;
+ 			kho_bootmem = (void *)(unsigned long)kho->bootmem_addr;
+ 			nr_areas = kho->bootmem_size / sizeof(*kho_bootmem);
+ 			break;
