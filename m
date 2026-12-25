@@ -1,45 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798164666;
-	b=YgazE97eTj7ZONU44/ksZleNcUv6SCfTaSo9mma3BeaFNLw3EApxLzS2aQdQmljo6wG9
-	 8B9vk5zgfpiYq+py0M8s5WUgcyUFbszFbyalNDbC1hlx55kFeHv1/Jk37ZntEXSmd/gpX
-	 qzokuBA6AK9ZoR4vQccQayekVCwgyjujR8K0Bok8uzzv5/tv8FXuzimg8eklZhaYthbHb
-	 iLVoCKheVV0ujp+GcQDmCxUvSkof8EXZB3XlBYMsiTJ+BH6syOYqsvTXj8ebF0KOVFymp
-	 QOfEooJdTSdDnL7xA94gFnCub6DDDsZl3NqquDiWOvlK9ELa63/oERMzvKlx0lP+ufw==
+	t=1798225405;
+	b=jBxkrJgKMp0ax35sihSMQpN5kuaaHcD4dkpPzZ6STmOQEU/1cB64LAIStceeNSxzqbi5
+	 FTzyOTLcxCJP6n1S0HHEkQuJp4xKsR4nbHZuMVyJTgOcE00/GZINBF/D8xoqTliEP89UZ
+	 fxFGP7M3sYKNslfPfrwhijAOHKcg1UyuH6CcsxVCfg3Teoi0wkx9GzlyiJaKCkGZfSTiX
+	 eipdp1NUfhz1Dphp+IZCGKsBCj3pNiOfVpit1y/BalrFFMZTsaC8FTu6tcDTHu40w1cmI
+	 XbFVSIvyVG/n5uHAH4Ggj6/PDY8ukIUKWXQN7MG4d5LbbvRVMGwcpwCtuft/n/PdAUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798164666;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=yT1VMHNUBNt41AszIv02dfYHtebTxnVKgaNrw0/W9nE=;
-	b=xuiKflouUoaV76i+E8itkmzevhXIZ1PqMQP51/KD5yzh91ePnGqJxoqHDbAMI3B83JBZ
-	 eiXqagLQUU8nzVJDhsC90xlLqpjwRhB+uKBuE/n7l5ElrdH2vX9B9787yzNotgR+ahQ7N
-	 43VvX9ZKGcr/QegBZnEaMX++P8WUQDFwrKyueVuNjZnLAQGS135OYd/VE2sGodNYUIwq1
-	 fyVIF+S3PGfE+GlmPbnryNR3wz8L+XXACt0+Q8ThDOrl66lNxMvAQjK1DdxDsbmF+H85N
-	 wv3OjXMr9+a5npEGVsvKekRn/2sItYhKwD7uzfn7niNfaOsOigxhO7aYQedrSJWh+5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798225405;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=x+S+lqPx5JmTVoCNZZJR642fnpPUI/lAYsKFRZ+iLAA=;
+	b=W1qbWK8EtEKegZv7082KM+vYdaYgkAwPntM+2OgEQV5E4dWSEAurJ010rUdUuPw6NrjY
+	 UTD9AgRcnXb/yg5kY7w0K91U5T5zbvDBvI51tKVD1+K9wUt3gir96Ra4x0syVdPwhlruV
+	 qQ1uKBXK4HaqI1D9J0SNPS4b7KAdYfMabN+amFzNz4EjDoV4ClOhJjIf4L9oNBtJuJdD+
+	 3UHFGM6eX4y5KTcgel3FekxgGVmUJFHnm7tlXUBwIbWfUm+PiicuGjQ5QE9XRonfLJPJs
+	 kGYsKwxZ8jF2VTj86kCq1iVbpwQpDVMxgFQ3UJ2cf2OdCCgI/ycz8of6lr7aeMtBmFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asgle3gV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=cKE5r0jk;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC0A3606A31A;
-	Fri, 25 Dec 2026 02:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9885606A31F
+	for <liveupdate@lists.linux.dev>; Fri, 25 Dec 2026 19:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9885606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asgle3gV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC911F000D9;
-	Fri, 25 Dec 2026 02:11:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798164666;
-	bh=yT1VMHNUBNt41AszIv02dfYHtebTxnVKgaNrw0/W9nE=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To;
-	b=Asgle3gVpRlqRPoABOEn9J30rBAsdmCZTp/N0K2eYXGx9YwE8lfiDWw4/usZXoBZ+
-	 DfWM1kDRTBZ+Fc5aIZjo3L1tv0NgYBM7ANfQfVSB/exTj6L0qf4RUp/U7DOBc1avRd
-	 m8v0Q48Z7345DADSpBqmanX3nfGv26ePQ3FGU05IeA2v5JQDtUpHipyTv3j9JYV2/p
-	 nG3FjwSeaKzPeNUzXmdfe1CqjCxhqLBgjfzOF6yI7TR3nSlZ59w7+Essf1LZgRU2KF
-	 NnA78SDCAG6tEm4qvzOtzQ5LdesQPuCtdyYK9j8OmPZL8Zh5xwNlYw1Sp+sTwBj9Mh
-	 abqyZiusA9IOw==
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=cKE5r0jk
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so29823805e9.2
+        for <liveupdate@lists.linux.dev>; Fri, 25 Dec 2026 11:03:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1798225403; x=1798830203; darn=lists.linux.dev;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=x+S+lqPx5JmTVoCNZZJR642fnpPUI/lAYsKFRZ+iLAA=;
+        b=cKE5r0jkXZbMspUzOaBkmfuLMvYJMxafV5e1fote+mxs5Fp0EAzn+wFM7t4Td2nn+F
+         sPSjgRdQJZGKSFZKKhsTu/1VnmhwLF3QEkgj4d2nNFqjAaaQr3uv2PpcJpX50takOOuy
+         Y6qrpNaXHeExmebDpZ0ZFabfTQySaQ0NoSb0Y=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798225403; x=1798830203;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x+S+lqPx5JmTVoCNZZJR642fnpPUI/lAYsKFRZ+iLAA=;
+        b=QFufmDNxkJRpizrkjEqw1NCMnkPSdObatnNHSVs8jVNo9F9Bma+dfpYmocgWMhdCo7
+         BhoQMCyV2PAyjgkkmDsUULYfc6PHX7+a4DbGKC/l4oyAG9ZeV1mBWoCN3GIFHXadIjp3
+         OuzKg1n+Pp5tTjCQYr7OFQXcRKlGHgXkhCrrqNofyd7y/fMcqiyq3YbIOHNPwlu1MsX2
+         X6WPwKpi95zWMmAVv1QsLp+n3g3/NCFyX/o/miwwbPmc9/74QnGdRQwX1N+if/4CvkIU
+         UctgJmU+BOSbTegKM3MDGmx7Gi/2LfMCv7TCkW2CJ1hmqJ0/+1liRH4ID0bxZUKiP48u
+         OvYg==
+X-Forwarded-Encrypted: i=1; AL+hErG5iOEI7p9Wks2cJmJvqZjfmx1bV9Kr1gzy0F0bqbAq8YuNfp6Pi06xPdcs/sHtK1cs7yd0H45WZlbu@lists.linux.dev
+X-Gm-Message-State: AB4q+uEEWLwPWQ69N1m4ENYPnsCL97To3EkrINHh4pAFtY89Wv7vIz/L
+	8MtnD0hhJp1xY2Ff+VOnp0BTH3dprOluRDL1QMH2oclgmOexdYP4GumsxAX3qDWzys/qujy+VoG
+	7haD0
+X-Gm-Gg: AZFdTZcP1s1K3udPHYBLnj0SOlWF+KuoLCMAUyL27Wk66vMLa7l4zAVzJEY1Kx728Tw
+	9obtnoXS9u0PtGgcsTAnav09OddsYjY7ZAmpin/UHLavcMeGVXu1VEmku4nLLtOXqSbPJ0DHIg1
+	IhoxH6Jbw3tBf99if9stdehjzyvu++rHOgtdlk3iiS1UpcUUEk5PnGGPcd17X59BjiQ3U3NqxBv
+	zlBNHmOc79ozNIYn6zT9gdBHDPy80aRwUhgBjkeOgzXLlI6dwXywXp18gG2gtxqoAZeyTPJSyXo
+	FXkGKA+kCfxTLLANd3LTXB9apRdnWk9fa/v+LaBMoP+hwidy70GPXTrZ/DpMu2K4WmmaSbkVoTc
+	5zO1v9/aadhVhZWETx598MBO+V6FUGHTKWd93UVoue6qvKy7OBBQBD0AB3YeVu/PmklXMQkkoO/
+	PtPnjnz0HCn2oAm6q66uKOtvYx+xNIaCxXhw6id+AKp0J1c/w+j5Tix/UTTed3hAjvX6qY5YqqN
+	eJ9RSntJTfkvH0BXA0wS7w9vYnWsljx4iepGKRgDcw4CIk5vM62Q9keINafwhfjCBzPCsg/jpqj
+	D6Meh24ui+1+4xsOQrMOPAhM7+8LM8oI9POe65cwctZiISQ83+4erBsrt+GDF4PMkYV7oiDDlQL
+	ddeWw+YyIlK6jX2jc/Fl8q5QxR2bLz/Gh5zH1F59sHb9c8caFMpKaCXGVevvOT6iLODaBGWBpkj
+	rPa8dF7qqcpAYam5gGwpSO5vYk6+B99haRbNLfHKg86I3mhOdqhQNryn/PjRDQ1Kg0rJ7glG1f9
+	BJsOl6oI+WDaqUI0quP/BMVpSsxqA==
+X-Received: by 2002:a05:600c:4e41:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bdcf8d0910mr210514515e9.18.1798225403105;
+        Fri, 25 Dec 2026 11:03:23 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a00::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm40610549f8f.58.2026.12.25.11.03.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 11:03:22 -0800 (PST)
+Date: Fri, 25 Dec 2026 19:03:18 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org,
+	robh@kernel.org, rppt@kernel.org, saravanak@kernel.org,
+	devicetree@vger.kernel.org, graf@amazon.com,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, liveupdate@lists.linux.dev
+Subject: Re: [PATCH v1 0/3] kho: fix FDT property access and stale handover
+ data
+Message-ID: <ay699qEcHm2aYxlm@chrisdown.name>
+References: <20261224222938.811248-1-tatashin@kernel.org>
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -48,65 +100,31 @@ List-Subscribe: <mailto:liveupdate+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 24 Dec 2026 21:11:05 -0500
-Message-Id: <DNTG6B5U55WW.E4IPU7HHCJGL@kernel.org>
-Cc: <devicetree@vger.kernel.org>, <graf@amazon.com>,
- <kexec@lists.infradead.org>, <linux-mm@kvack.org>,
- <liveupdate@lists.linux.dev>, <conor+dt@kernel.org>
-Subject: Re: [PATCH v1 1/3] kho: read 64-bit subtree properties with
- get_unaligned()
-From: "Pasha Tatashin" <tatashin@kernel.org>
-To: <sashiko-reviews@lists.linux.dev>, "Pasha Tatashin"
- <tatashin@kernel.org>, <akpm@linux-foundation.org>, <baoquan.he@linux.dev>,
- <pratyush@kernel.org>, <robh@kernel.org>, <rppt@kernel.org>,
- <saravanak@kernel.org>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261224222938.811248-1-tatashin@kernel.org>
- <20261224222938.811248-2-tatashin@kernel.org>
- <sashiko-outbox-287844@kernel.org>
-In-Reply-To: <sashiko-outbox-287844@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224222938.811248-1-tatashin@kernel.org>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-On Thu Dec 24, 2026 at 9:06 PM EST, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] kho: missing Fixes trailers for commits introducing unaligned
->   FDT loads
-> --
->
-> commit 37d6328e89c44f0893ebfda84c495dfc2d54e586
-> Author: Pasha Tatashin <tatashin@kernel.org>
->
->> kho: read 64-bit subtree properties with get_unaligned()
->>
->> The FDT guarantees only four-byte alignment for property values. The
->> preserved-data and blob-size properties each have a 12-byte header
->> and an eight-byte value. Their values are 20 bytes apart, so one is
->> always misaligned for a u64 load.
->>
->> A regular kexec with CONFIG_UBSAN_ALIGNMENT=3Dy reports a misaligned
->> load in kho_retrieve_subtree(). The same access can fault on machines
->> that require naturally aligned loads.
->>
->> Use get_unaligned() to read both properties and to compare the saved
->> address in kho_remove_subtree().
->>
->> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
->
-> [Severity: Low]
-> This fixes unaligned 64-bit FDT property loads in kho_retrieve_subtree()
-> and kho_remove_subtree().  Should it include Fixes tags for the commits
-> that introduced those dereferences?
->
->   Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
->   Fixes: 8e068a286aef ("kho: update FDT dynamically for subtree addition/=
-removal")
->   Fixes: 85e41392820f ("kho: persist blob size in KHO FDT")
+Hi Pasha,
 
-Here and in other Sashiko reviews, we specifically do not want Fixes
-tags in this series, as there is no need to backport to stable.
+Thanks, these look good. I reproduced each of these and have verified that
+this series fixes them.
 
---=20
-Pasha
+As an aside, this isn't necessarily something for this series to fix, but
+stale properties can also get in through kexec_load() as far as I can tell
+since userspace supplies the device tree there.
+
+On arm after kexec -s in my tests doing kexec -c from the second kernel
+ends up passing both properties on, and the third kernel then oopses in
+__kho_radix_walk_tree() during early boot.
+
+By comparison it booted fine when I removed the two properties from the DTB
+first, so maybe that's something to think about as a followup.
+
+For the series:
+
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+
+Chris
