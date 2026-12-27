@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798226293;
-	b=AmWc0DBI78WEh5Oe5JZkLHuCokRGr9aHa4SqKBHUAwfvI1Vl/Tu85qiKfoU3faUOMGY6
-	 A2yl/PCaf2QiJzyvycrFje4w2V+3q9SlNDeIw+d3auZUVcTBM2mRG7cKHouSV7IcX/csK
-	 i0lUzQgb9bsKPkq3bUk6NztS1xjXIVuvyz2IaAUiK6t9VxNIKBCCZp5fhYHWuPEOINvLS
-	 hEz/vPfJFKUx8NtCqVT3C8PNs7Llpgjk7w9coUsT3XD1+df15hWyrgO3nYWV7f01hroDu
-	 seUHoE5US6RfhC+b5Qwxu3C/Y/ocj55FH7dRoxYoJcnsuJgKr3vTCJG/odcbFwfeK2w==
+	t=1798374840;
+	b=vkRvfqWDnE+RhV8whnHxU8M3mHR8f0qtLhMlxsNuDp0FMk1vgh+GdDauSczlxSrthbsZ
+	 lIK8Fsuk8g4EvHA9T6x0Yp5WPE0TjytIwT4EuN4edhBBuo3ljHTr1tAJm5dLJ4AvqY9/W
+	 Gf8S+f2MuEDeJLAgMMNvAlGMPAg41XH7ftUABk4VvddS6c0yuQJT+noEXXuFzEFPw6fLv
+	 7+SO8F1d56YekhIe64R1qtBnI7YYJf9rx6BpfA8LpQNeiFinp0l1hBsZ4xDQqOnnI9CPs
+	 A6gis+45P56oVSEMs41NWSosip98E1YFbZ57AT4Xc2fTBHR/GLTW/v2Oh0r546jymNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798226293;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=QZcMJmW2Hvfl+m6Eyyt84DAt2LPVJH9julemL3SCY9k=;
-	b=RORistWDhQ60TR3dg79f+wfTOsbcpZc1eVIP/cmpNwuvPgQI+huStzrIyPvurijqO9mr
-	 Qw1XzAaSo6XfH/3TXp02tEf8+zvwzPpPzrxp7xtXAbv2aM3v2Zu+MXshu+qgWxvUyZEVa
-	 R09Bx6OPgHk5zXTboZr4Ncpf/XtzHdN4QJLFG4lhOD3662rMsmlFAI0uIUU/Nb0zSrWhN
-	 Gv/RO/CxWOrCYDoN+YOWmqwLrI4TyJzX1u2Id49Xs0sgTGw1DHTgWQbGWsDCqlPw8u+Om
-	 oSfgBjkgTfDks2sYa8v/lpkHcJBmBwl3B8Bp1BGBivq3PCBOVgyaqYWpF2zKcGqeyYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374840;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2oylHm0Ip7+a6j4a1nrHJPoqs+h1C9LBcVXB3vcCs1w=;
+	b=QJwH5JEi07zzn9D2TIbjuiuuFzkek3XLHA/uetEJfsMPz8dMNUSKdW5Yhkrku0pafb45
+	 HM7N3QlITSX8xXYTbytVBZpjdbAuf+mJfc9E5HyUvxBBhFbRa/DXKSifx07iFLyxczjiG
+	 JjEY+Y1kymSPVv47BYk9JHV/3lcLIolA+5TyckTM3JWIACQPJXfMLFEzNV5EHTEgwn7K4
+	 Ir8/3WO6dFg1NsNy/3tW9DuhSE58OfNG1owa2yH0W1BqSGue6NqbHUS+r0eI3i5UN3qAT
+	 g/M93PUkQFFSsOiE3+pecnCPk6Xp3j98Pr3KLGjTSdawGdOMXhnim7TkwEXsZEBki4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gBXY67al;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BpwYrPE0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5017B606A31A
-	for <liveupdate@lists.linux.dev>; Fri, 25 Dec 2026 19:18:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5017B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F96C606A31A;
+	Sun, 27 Dec 2026 12:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gBXY67al
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso29164865e9.1
-        for <liveupdate@lists.linux.dev>; Fri, 25 Dec 2026 11:18:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798226292; x=1798831092; darn=lists.linux.dev;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=QZcMJmW2Hvfl+m6Eyyt84DAt2LPVJH9julemL3SCY9k=;
-        b=gBXY67alyQwedq9VSSZEJ3DkbBi+x3z32sc1k2BVSYT7wHOcJSXeaoFPfMFKCK6NEY
-         6WzMsL42cG4c6r3hnuikuQcoj9BYZdZ7brA0rMbDeFDiWEWmiPkKzegBAIRb791boRNj
-         EbxDeaNBLAujveYxTphZiovFcDOpM9OOxC47k=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798226292; x=1798831092;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QZcMJmW2Hvfl+m6Eyyt84DAt2LPVJH9julemL3SCY9k=;
-        b=gufqui2I3zvwEdU6AJi+C/+mVChcue/1C3XKSpxrOg1cBr4auoriK6gsDX3HwgxOcC
-         1zojkY0xvpWoj00+8RdTwjCH/IbtaIWn/KILVMmBUoqL4ATnr1iIA6nQOzHxCkefXhTr
-         890pSzJUUyZRUCN/d+7Hws3Oy+QKCX2NYfNJ8eWuD9MMXmS6aIRzD3LtbsmW6Tkf+TTL
-         luR0vWU2nGKgFFTdWBKEi+u1nzjWOdd+q9i2ZYz/bZM1frPRhItPv88JyI1ZEizPoXSJ
-         e6xBqEPvB2IbbOTtR9xlhXla2CsR/yC7zFCX5wCjcrXHpjoAUN87VLa5VEEcAaOrxOHK
-         dHvA==
-X-Forwarded-Encrypted: i=1; AL+hErGpS9vSCCWzQEQJg17jko4pUil3NQlypb0cij5xA+aJtMsl2cvjv5k5CvztysuXpZnqa/Z9s1HDCRqx@lists.linux.dev
-X-Gm-Message-State: AB4q+uHlw7768YJVa1E7ikif2yDQvMaMl7v8GRitrTHBP35GcKercwFB
-	d4VpS1BmUwMQRJOWrAMkA6GoYsCED4Jnj+wQbbi3aJKzHT0+PWFz9fPfsQ3xED1XKZU=
-X-Gm-Gg: AZFdTZcK9q/DwTUVdw5nVziJEG0VOnqK2QxyIufZxTZIp3QMPO2PvZLIiyB4K+IPIBI
-	pbKbwt2W0LCie+veUtz/07qtYx3SPYJ5jKKm5eaZxpUf+ZVfce6WWEjI/VJsG2TJn5fc9+03LMf
-	Rvg5jaR+7889wZOZUE/4aWnaOXVLSiYrNoAda2ytVtq3eXY2oDwjZu1g1W6SoYgt9n2ykge6W1Y
-	hVzSheRNKfu8KL4xvXJd7WLGsWNcb/IkeqNsNkwX4CioiJWOw4iOYw5Za8HTn1O3EZi1eyPc9e9
-	9+DqBMQ10YeHEBLYD1FgFsRveuLgd3To/xqhhLD6KcuE/sFTAuLwSVGn6CQNia2y2KysI3H3b0/
-	m6f6SYMkNrNOzDowR8iIe0ZoBbGGuZD7KZQE2AaNyQ2/+4PRbyHr/HZxS911SQXwbiPEWGFAjQy
-	UoNC09Lg2G7VqVE9x5tiUtRHWIlZ9PnxjTiOojoEnCFvjtOGZi83qhjJ+YiSW/3sGGSD+h+h0ua
-	TPe6OvGexC2j7UBMhm8JGkktyY7neGdBJb7YoD83+qtJAz6IJaHwwajO05ZyTcHLM8ttzbKHlTd
-	7Z4oOaKnTtscA1W7OxsmBXclghzZp8ozDoD+D2UP/nKNjkeokdK8L8JLcx7xD750Qlhx+twvwlN
-	Gfd5XdaSwFg1IYXhhhflRQrTR18Wc1IMZ1+G5LLPaM0YzW9W/QXRDT5CMXguC70ToY+GENTLXO+
-	MZ/imIyIuC5UQT2c5ha/aQKQAYku8BxCUQIyvneKIxH5L5jDgN+T9pQ0OzchHuYNb6KweBvVuZh
-	cXi+wGf
-X-Received: by 2002:a05:600c:3e11:b0:4bd:c5d1:e11f with SMTP id 5b1f17b1804b1-4bdcf8ed148mr207644025e9.34.1798226291854;
-        Fri, 25 Dec 2026 11:18:11 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a00::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm440508825e9.8.2026.12.25.11.18.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:18:11 -0800 (PST)
-Date: Fri, 25 Dec 2026 19:18:09 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Damian Dinoiu <ddinoiu@amazon.de>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, David Woodhouse <dwmw@amazon.co.uk>,
-	Evangelos Petrongonas <epetron@amazon.de>,
-	nh-open-source@amazon.com, liveupdate@lists.linux.dev,
-	kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [RFC PATCH 11/13] liveupdate: cpu_preserve: Check parked CPUs by
- hardware id at boot
-Message-ID: <ay7Bcexyv5eql8Tc@chrisdown.name>
-References: <20261224124132.27270-1-ddinoiu@amazon.de>
- <20261224124132.27270-12-ddinoiu@amazon.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BpwYrPE0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E941F000D9;
+	Sun, 27 Dec 2026 12:33:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798374840;
+	bh=2oylHm0Ip7+a6j4a1nrHJPoqs+h1C9LBcVXB3vcCs1w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BpwYrPE0e+aAAE58ETSDTLaybR3s1UAMI7mIgxoCS52KKMoFeanZfVBd61czydEh/
+	 VCOPhwqaxBVPsciztGvvZK+u+AqkKYNf4W30KgukUTh0UM0ITGeIVw7REr5lKqzu7Y
+	 A+4yPs9EWtldAaV+wNFizYdZbF/hpn4ef7wsUfbOjTLuTrvibLZdJ9E0BbEWazNmWc
+	 yrR6gZD34RKHRHtYPe0wlr3T8MW8M2vHdv1bCCSJatHcWilMFbNfDoElYe/ZBdQnzW
+	 xksi0Jyxazf51y8Fbr29VaE9hJy44Gr1omsMc2Gj3uknsQpbiD0cfZZaJL8O6krZMx
+	 VTitQgKnTGJaA==
+Date: Sun, 27 Dec 2026 14:33:55 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, pratyush@kernel.org, chris@chrisdown.name,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	liveupdate@lists.linux.dev
+Subject: Re: [PATCH v2] mm/memfd_luo: snapshot the file position only at
+ freeze time
+Message-ID: <azEFs_ZOozdmnwsH@kernel.org>
+References: <20261224132044.879188-1-tatashin@kernel.org>
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -107,24 +60,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261224124132.27270-12-ddinoiu@amazon.de>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+In-Reply-To: <20261224132044.879188-1-tatashin@kernel.org>
 
-Hi Damian,
+On Thu, Dec 24, 2026 at 08:20:44AM -0500, Pasha Tatashin wrote:
+> Sashiko flagged an unlocked read of f_pos in memfd_luo_preserve().
+> KCSAN confirmed races with concurrent lseek() in both
+> memfd_luo_preserve() and memfd_luo_freeze().
+> 
+> Drop the redundant snapshot in memfd_luo_preserve(), since
+> memfd_luo_freeze() always saves the position before handover.
+> 
+> Userspace can still access the memfd during freeze. Taking f_pos_lock
+> would not exclude all position updates, as sendfile(), splice() and
+> copy_file_range() can update f_pos without taking that lock. Waiting
+> for the lock could also stall kexec behind an ongoing I/O operation.
+> 
+> Use data_race(READ_ONCE()) to take a best-effort snapshot without
+> blocking or failing the update. Userspace must quiesce operations
+> that change the file position before freeze if it needs an exact
+> offset.
+> 
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
 
-Damian Dinoiu writes:
->refuse the handover: hide no CPU and keep the previous kernel's CPU
->memory reserved, and let the CPU files of the handover name no CPU.
->The parked CPUs stay parked, since CPU_ON fails for them. Refuse the
+I queued it for the next cycle.
 
-Well, that only holds until the next kexec, the kernel after it can reuse
-it while the CPUs are still running from it.
-
-arm64 already refuses kexec when CPUs are stuck in the kernel, but a failed
-CPU_ON doesn't count towards that. Maybe a refused handover should do so so
-that the next kexec fails instead? Either way we should think about this
-more.
-
-Thanks,
-
-Chris
+-- 
+Sincerely yours,
+Mike.
