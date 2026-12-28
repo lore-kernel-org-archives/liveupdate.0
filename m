@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374840;
-	b=vkRvfqWDnE+RhV8whnHxU8M3mHR8f0qtLhMlxsNuDp0FMk1vgh+GdDauSczlxSrthbsZ
-	 lIK8Fsuk8g4EvHA9T6x0Yp5WPE0TjytIwT4EuN4edhBBuo3ljHTr1tAJm5dLJ4AvqY9/W
-	 Gf8S+f2MuEDeJLAgMMNvAlGMPAg41XH7ftUABk4VvddS6c0yuQJT+noEXXuFzEFPw6fLv
-	 7+SO8F1d56YekhIe64R1qtBnI7YYJf9rx6BpfA8LpQNeiFinp0l1hBsZ4xDQqOnnI9CPs
-	 A6gis+45P56oVSEMs41NWSosip98E1YFbZ57AT4Xc2fTBHR/GLTW/v2Oh0r546jymNQ==
+	t=1798449211;
+	b=geIcYzk8CJbWdLMx2EEJyMBwmznZqJjYrFfhWhMP4Slhx6Jum9QAsZb5lfIRloFoy6cw
+	 GEN+hDljJICSBjMCl3oizNdN3EIIlI0eMP7Z9mIMpszh9mPSioCV+lbEP/OuAX+OzcVQP
+	 7kxtLpM3YE1pu0MvZhAz79/aEvnKXpLAcRtiYO8FWfHSJpP3bBOnp8+gpGonnT4OMYGo6
+	 iNkLqYPl6tA3Lb0QYnfBzGPk7Rv9bu6Bx/YRv6bdX0yr/h0iV25SIULyJ+EOGQ+42gDWJ
+	 d9rm24B7K1t9pNFVnMEDUeRf7BOJpnhCzEsw37Ssau1Ln0NA6B3AxA9CHTVq+jhPBWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449211;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2oylHm0Ip7+a6j4a1nrHJPoqs+h1C9LBcVXB3vcCs1w=;
-	b=QJwH5JEi07zzn9D2TIbjuiuuFzkek3XLHA/uetEJfsMPz8dMNUSKdW5Yhkrku0pafb45
-	 HM7N3QlITSX8xXYTbytVBZpjdbAuf+mJfc9E5HyUvxBBhFbRa/DXKSifx07iFLyxczjiG
-	 JjEY+Y1kymSPVv47BYk9JHV/3lcLIolA+5TyckTM3JWIACQPJXfMLFEzNV5EHTEgwn7K4
-	 Ir8/3WO6dFg1NsNy/3tW9DuhSE58OfNG1owa2yH0W1BqSGue6NqbHUS+r0eI3i5UN3qAT
-	 g/M93PUkQFFSsOiE3+pecnCPk6Xp3j98Pr3KLGjTSdawGdOMXhnim7TkwEXsZEBki4w==
+	bh=pVq8f1/namirdc32pQyEuDiNLcJmrQ/HpWJ+ilA06+M=;
+	b=Rqg2Tw7sjGX/mtf5YnaezCfjhN8PIRMfkG3oXt2uUSHHn6plN9nKdXLYAhYLFzz7waXS
+	 PKfyqpUnx0R2Jayo2gH4U4DWYH1Zpx1tr07uPgpmTSnxfBtY3pVGUkVCtKkmlSs3+pO+T
+	 fQKycaAKgmJxZkfvG1uT0JYI+Qkvci8fo0TQlyCOY5N5OOB6S20BKnd892kEijQcKFNlu
+	 Y2pmwzofS+7o0z9KXENRlEkHgcS9KoNQEaRamLvewU1icifvfR+oDyszo9y+wl9LrPuc+
+	 mvS/ww9JuR806ryEs914oYLxScVLqMrAj2P+Y72bkYtLaO/FoGM8UdIjCQOoqXBHByg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BpwYrPE0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtRs1gSw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F96C606A31A;
-	Sun, 27 Dec 2026 12:34:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9164606A682;
+	Mon, 28 Dec 2026 09:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BpwYrPE0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E941F000D9;
-	Sun, 27 Dec 2026 12:33:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jtRs1gSw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89BC01F000D9;
+	Mon, 28 Dec 2026 09:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798374840;
-	bh=2oylHm0Ip7+a6j4a1nrHJPoqs+h1C9LBcVXB3vcCs1w=;
+	s=k20260515; t=1798449211;
+	bh=pVq8f1/namirdc32pQyEuDiNLcJmrQ/HpWJ+ilA06+M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BpwYrPE0e+aAAE58ETSDTLaybR3s1UAMI7mIgxoCS52KKMoFeanZfVBd61czydEh/
-	 VCOPhwqaxBVPsciztGvvZK+u+AqkKYNf4W30KgukUTh0UM0ITGeIVw7REr5lKqzu7Y
-	 A+4yPs9EWtldAaV+wNFizYdZbF/hpn4ef7wsUfbOjTLuTrvibLZdJ9E0BbEWazNmWc
-	 yrR6gZD34RKHRHtYPe0wlr3T8MW8M2vHdv1bCCSJatHcWilMFbNfDoElYe/ZBdQnzW
-	 xksi0Jyxazf51y8Fbr29VaE9hJy44Gr1omsMc2Gj3uknsQpbiD0cfZZaJL8O6krZMx
-	 VTitQgKnTGJaA==
-Date: Sun, 27 Dec 2026 14:33:55 +0200
+	b=jtRs1gSwqHFehlkRu7z5IwQtEVp54D6+kannBn4Z0RTHcMpnPsSKKKXXhHHOi7RO3
+	 eSC6pv5wOY6stSqNMq6pU2tMQXCXF1jyp9Jk49AsszDYXO3hicLWKIkYFZWWEDRwQX
+	 4dmgiUq+/vu+BQFUo8oeVC82y0jryecxn3R+LL6TB7x60icEhLK3B1NFC2WSzmMHY4
+	 zyJWurV0LJ3zig/XoYkOLwR/hyneBOthM4gKQ7P4YYY/gJ9Qsr2maUew2PU/OCXd8E
+	 mF9VYRYPhCLFL4wKV2iOAGkyCKxsAB6y8St2fDZjI4h1X9kYIKFOjl1iqd+3TbHSk3
+	 VGfiMiLsoaLcA==
+Date: Mon, 28 Dec 2026 11:13:25 +0200
 From: Mike Rapoport <rppt@kernel.org>
 To: Pasha Tatashin <tatashin@kernel.org>
-Cc: akpm@linux-foundation.org, pratyush@kernel.org, chris@chrisdown.name,
+Cc: akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org,
+	robh@kernel.org, saravanak@kernel.org, devicetree@vger.kernel.org,
+	graf@amazon.com, kexec@lists.infradead.org,
 	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: Re: [PATCH v2] mm/memfd_luo: snapshot the file position only at
- freeze time
-Message-ID: <azEFs_ZOozdmnwsH@kernel.org>
-References: <20261224132044.879188-1-tatashin@kernel.org>
+Subject: Re: [PATCH v1 3/3] of: kexec: remove stale kho properties even
+ without kho support
+Message-ID: <azIoNZnFL0y9UY8b@kernel.org>
+References: <20261224222938.811248-1-tatashin@kernel.org>
+ <20261224222938.811248-4-tatashin@kernel.org>
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -60,31 +63,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261224132044.879188-1-tatashin@kernel.org>
+In-Reply-To: <20261224222938.811248-4-tatashin@kernel.org>
 
-On Thu, Dec 24, 2026 at 08:20:44AM -0500, Pasha Tatashin wrote:
-> Sashiko flagged an unlocked read of f_pos in memfd_luo_preserve().
-> KCSAN confirmed races with concurrent lseek() in both
-> memfd_luo_preserve() and memfd_luo_freeze().
+On Thu, Dec 24, 2026 at 05:29:38PM -0500, Pasha Tatashin wrote:
+> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+> properties in /chosen and can reuse the memory they describe. On the
+> next kexec it copies its boot FDT, but the code that removes those
+> properties is compiled out. A third kernel with kho enabled can then
+> try to revive state at addresses that no longer belong to the handover.
 > 
-> Drop the redundant snapshot in memfd_luo_preserve(), since
-> memfd_luo_freeze() always saves the position before handover.
-> 
-> Userspace can still access the memfd during freeze. Taking f_pos_lock
-> would not exclude all position updates, as sendfile(), splice() and
-> copy_file_range() can update f_pos without taking that lock. Waiting
-> for the lock could also stall kexec behind an ongoing I/O operation.
-> 
-> Use data_race(READ_ONCE()) to take a best-effort snapshot without
-> blocking or failing the update. Userspace must quiesce operations
-> that change the file position before freeze if it needs an exact
-> offset.
+> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+> new properties only when the current kernel supplies a handover.
 > 
 > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
+> ---
+>  drivers/of/kexec.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
+> 
+> diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+> index bb4e0d9bfd38..2c5e1edc1ed1 100644
+> --- a/drivers/of/kexec.c
+> +++ b/drivers/of/kexec.c
+> @@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
+>  static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
+>  {
+>  	int ret = 0;
+> -#ifdef CONFIG_KEXEC_HANDOVER
+>  	phys_addr_t fdt_mem = 0;
+>  	phys_addr_t fdt_len = 0;
+>  	phys_addr_t bootmem_arr = 0;
+> @@ -271,7 +270,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+>  	if (ret && ret != -FDT_ERR_NOTFOUND)
+>  		return ret;
+>  
+> -	if (!image->kho.fdt || !image->kho.bootmem)
+> +	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER) || !image->kho.fdt || !image->kho.bootmem)
 
-I queued it for the next cycle.
+Can the new case go as a separate if? Would be a tad more readable.
+
+>  		return 0;
+>  
+>  	fdt_mem = image->kho.fdt;
+> @@ -288,7 +287,6 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+>  	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-bootmem",
+>  				       bootmem_arr, bootmem_len);
+>  
+> -#endif /* CONFIG_KEXEC_HANDOVER */
+>  	return ret;
+>  }
+>  
 
 -- 
 Sincerely yours,
