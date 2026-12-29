@@ -1,45 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567747;
-	b=Mulv4e+bD3+MHp34l6AlnkCRWiudPGEqhyU2F1wBW//7L1MZRPze/eaPyFHyFh2uc+zs
-	 3L5EXcDfDg7br+7j/tKje07BfUzQ3QxLm5ZwXoPZSTxVQ3G70ZbYxx6b6rL2vc+SX/aq6
-	 96uNAIB4rrMiqdrvvW1XHPSeaFoLHKjbP2uMMQ0XRvZqZ8Xk4bELebg2ujZrm29ZGie3C
-	 jVgSby0t7kgNywWTsAu2R2vtJN/eXh6TY0j9fWBKSEWMXUJ3sBoqlDBDgPIH2OGhQXrKa
-	 aPIpLsfz4H+Q8hzgPMyh+S2Nknb2hLmlv21wE77qYxmqfeATQCvKwWxdZpGnCwQNVqw==
+	t=1798571170;
+	b=QZlfufVDGTr+piE3G8PBQa2R26hHlj8DThiLIJgXg2OsAnXCroXc16PudZ+3DeaJUS+8
+	 zkgtHHiURvqXTCiHTQy0TjdxTnsrzYi1F2BKxKDAG8BQQX7P2rWqph6Vqwu2F3TWQ9J82
+	 /uFB3W9DhWvVNBPbUOX9Zyc1L3DdSmoP8O22y5ZjWeSnEoS44eEtBwh87TUlrUzTJFVo2
+	 eh7hRm5ZpPfhK10yABJxtzwiugxd0PtBIeg5UCD9y9zYREzEY8/0HMZU18RwUkUyM6XBs
+	 UJZuRZPRq4cfbvx8HI+QLD4OppLOUxvGSDzNHtou5iuUVxQXbHocUKjoHJIJAiUfE+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567747;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=myGLfOEtfRWlQEw0hu4x/XfAuaMUzs/4LXQh51iI7fA=;
-	b=GVcMz1NAKfM6bf60yxrFrp+S3StsGSdI0EX3VDTJm7JtRp6ZNSQeYyBuOP2FETx4xs7d
-	 dNbcsMM2RGYpdjHA6kUeaPVXl1r1li15mMm4USkt7OLL7jskmcuSRqUAWOUI7oKy1pHuX
-	 q73lrYQW/QQ/TMusXmjEpfZgVTXkSS2J/tv6FjCAzVfQz+wIg0b+N3P0WESCLnc8KIPFb
-	 oHy8yw4M0IsNlMMsfeSI9kNU8Wm99OnWZeW6KaZ8Gm/HCzUrEBMyYcuK6Y/KVLFtdNlwL
-	 rs9YXo7gl7uOH7Uh3cy+MsrO0WTbAMzr0quTdrpYVVrBMXS/5Ua1y0cgcZOt+aFQDew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571170;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=utGukAEFtDCenmj4GrI061jsRJ8r6Gr20mTgR8BNRgw=;
+	b=HqlnnfqouJriHqdUUqe8a9GfiZy4YnSwDakWYcAzWKC42j+aGIHTaeZEouMzuiXbxU7G
+	 nbeyv7mVyFIFktb2CUXqks2OopxCQJVDZqXsWULqikuEukpCSzPRGcE89GDTVuR90/xQi
+	 gu4oUHUMI5haiGTAypvmnkf30WH985hJQ7eMZFVfJ2kYmuMNrg5g3bHNH3j8RuTOae8LQ
+	 9CnErju8ZUd52FxdFw+bi1uRTOgtRlCgcLyHmQ4kd01bQ1W/MUJJP3ZxYSsoIdcBh0JoX
+	 cvZ6iPcGzw6SVmvlacMkWKhrgWj2jHxxlPZugHqYHaxRxRE8oIUNX8sHh0C8tx6WQ7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTkxGyuc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdhhpW1k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6068A606A684;
-	Tue, 29 Dec 2026 18:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA97F606A31F;
+	Tue, 29 Dec 2026 19:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTkxGyuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 501E41F000DD;
-	Tue, 29 Dec 2026 18:09:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdhhpW1k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B94A1F000DA;
+	Tue, 29 Dec 2026 19:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567746;
-	bh=myGLfOEtfRWlQEw0hu4x/XfAuaMUzs/4LXQh51iI7fA=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PTkxGyuc/QiPm1SeLP2W7GRKBI513yBQFGvXoZfpTFCtt2Q2wbN9elnEO6/YuWACd
-	 eoVFaO1ofvnIeX5ekBG88QavqkrDQYhccQAoO+7hu5MSep7OZLZAB7t3P0FA3c9mNi
-	 GTZhObqOfA2PjnNsRahsvVLmM7FJzDg4pWBTB2k5iVekzvGNohhc9nlRGKR0+kTvDg
-	 1FSNZpC4/6iIa//ytNQsoaaGg1A2qOdNkBu7ptdrCmnEh+b1u5buSArD2TYUdHM7HL
-	 7172Y9xSRgN8XY1ccUxfK+PhyV4wYj0BEWUlEi9RZ7pMy7lJBFM1Am+NIbqdnUdM5C
-	 jTzC0rpZzToIw==
+	s=k20260515; t=1798571170;
+	bh=utGukAEFtDCenmj4GrI061jsRJ8r6Gr20mTgR8BNRgw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hdhhpW1kiuloFz7PZaXftgia2FOisY6Htn1ypfhX2HQ3ueu6zP3r1VCvtVd7xO+R4
+	 S1zoP4ht7ieqd+ajOE+um34s21tep2PhiO3w8Ml2YqhXXfci6JLL4co0FsS++FPNZX
+	 8pqqYCahWb85qq1iIHvid+eXHLDTvmbp1dSzRToMprOHEl+4mp+VjDpRgEaZmON/1O
+	 6z2J5yGgvBhoEjdOSLpC/YRCZsTYc1/j7zBnr0712XX6TOK64vZ6TPLLUpzVmM6dx/
+	 MlNapO1OkSZ9tnMArPWGhwdnf+BRRUg9sOfah7+ln8BiW7QAGLID9AhPMVz72a0awW
+	 0e3ytLgM8Vf2w==
+Message-ID: <sashiko-outbox-291967@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 5/8] kho: expose handover status in sysfs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chris Down" <chris@chrisdown.name>, "Pasha Tatashin" <tatashin@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>
+Cc: "Alexander Graf" <graf@amazon.com>, "Baoquan He" <baoquan.he@linux.dev>, "Rob
+ Herring" <robh@kernel.org>, "Saravana Kannan" <saravanak@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, "H.
+ Peter Anvin" <hpa@zytor.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, x86@kernel.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, devicetree@vger.kernel.org, kernel-team@meta.com, "Breno
+ Leitao" <leitao@debian.org>, conor+dt@kernel.org
+In-Reply-To: <b8f31add18c9bab438f4f74f848b2fdcfb007fda.1798561164.git.chris@chrisdown.name>
+References: <cover.1798561164.git.chris@chrisdown.name>
+ <b8f31add18c9bab438f4f74f848b2fdcfb007fda.1798561164.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -49,61 +67,54 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 8/8] selftests/liveupdate: check handover revival,
- sequence and memory stats
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
- Baoquan He <baoquan.he@linux.dev>, Rob Herring <robh@kernel.org>, 
- Saravana Kannan <saravanak@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- x86@kernel.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- kernel-team@meta.com, Breno Leitao <leitao@debian.org>, 
- sashiko-bot@kernel.org
-In-Reply-To: <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-References: <cover.1798561164.git.chris@chrisdown.name>
- <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-Date: Tue, 29 Dec 2026 13:08:49 -0500
-Message-Id: <179856772927.942462.1650507882808550183.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=584; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=ppCdNxmtvRWYfpPE+TBCJZpwaDgX6dUTvrgLaNW9D60=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrM/c101wAerUqzjPqvddQRDq5jzoxSWRAFLymK
- eaCpNTXTQqJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazP3NQAKCRC7dyhM23N6
- 3m85D/4+M6kfUEg2HU0AbjYImuN/n9C+iHXQn0d3dvfDXEslet+61OmTBdkXlCZiGsPHCxOhGht
- zAAI+/J/jzRun5F1gNkGnSpe6d57FCG3+cRMnN+jgPi7BaDvk1maNTTzaLInKISD7xzuQXCyGx9
- PBetvBQPecXBchVygY1fwG0o6hCrZnIwQnFT9vqG9dtMCCnsw6oIyXFWXjbQ7QMTsL9AGTA3Vr4
- n1SO88ymX0uLz7S1eKytQ2pCtYJDYlwTrKyvzdwt6wc7GdzQsbCxsjfXXezSNVrNSVMurQh6tiJ
- HOgJzc5cVIGYBo5FM/mT5YCACMtasplkOM4DaoxOM+/+lFkCs5cX9DFJ+1iOaREJnR9NZdxV/M4
- YJjdNCEY5PpyFOFWddxQhP5LDmbTJ4akwvxyKTUL/lPmx4YURRMx31lj3/OjIfK6ag7FFWTlww4
- xj+s7IC7JlHHhOBcgqkRIvMR2RtD4cG5CVOn119md9DZptdxmHP7yETVgg/b25cRBQPNBQIr6RS
- 9GeKzSuK93jsVIcwVoJOnAc/NCHfcPAa4hIhO1JHjrUxOAzdVH9vjZxhoLePjL1GeoSPzqmxumJ
- 8hceiA91vWfuGziyUAYzQJ7mhUN8IJu8Um898whYXFEq7LCccO7AI7zwlkEwgmPNx1jyxuVKjyB
- K01aFexsjP48HCA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Date: Tue, 29 Dec 2026 19:06:09 +0000
 
-On Tue, 29 Dec 2026 16:20:58 +0000, Chris Down <chris@chrisdown.name> wrote:
-> Extend the handover stats test to cover the new files. On the first
-> boot, kho/incoming/state should be none, liveupdate_num 0, and both KHO
-> sizes 0. After the kexec, the handover should be revived and
-> liveupdate_num should be 1.
-> 
-> restored_size should grow by at least a page each time a memfd is
-> retrieved or dropped. The memfd in the unclaimed session is retrieved
-> last, once everything else is done.
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] of/fdt: missed kho_set_incoming_failed() in
+  early_init_dt_check_kho()
+--
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+commit 432a9fe9103be54dc3320c5819beb5408b1df9b2
+Author: Chris Down <chris@chrisdown.name>
 
--- 
-Pasha
+kho: expose handover status in sysfs
 
+This commit adds /sys/kernel/kho/incoming/state to report whether an
+incoming KHO handover was absent, revived, or failed, and marks early
+handover parsing failures in add_kho() and early_init_dt_check_kho().
+
+> diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
+> index ecc9231026224..7dadaf44833f1 100644
+> --- a/drivers/of/fdt.c
+> +++ b/drivers/of/fdt.c
+> @@ -939,8 +939,10 @@ static void __init early_init_dt_check_kho(void)
+>  		return;
+> =20
+>  	if (!of_flat_dt_get_addr_size(node, "linux,kho-bootmem",
+> -				      &bootmem_start, &bootmem_size))
+> +				      &bootmem_start, &bootmem_size)) {
+> +		kho_set_incoming_failed();
+>  		return;
+> +	}
+> =20
+>  	kho_populate(fdt_start, fdt_size, bootmem_start, bootmem_size);
+>  }
+
+[Severity: Low]
+Can early_init_dt_check_kho() leave /sys/kernel/kho/incoming/state as "none"
+instead of "failed" when a DT handover is malformed or incomplete?
+
+Right above this hunk, early_init_dt_check_kho() returns without calling
+kho_set_incoming_failed() if of_flat_dt_get_addr_size() fails for
+"linux,kho-fdt".  Since of_flat_dt_get_addr_size() returns false for both an
+absent property and a malformed one, a corrupted "linux,kho-fdt" is hidden.
+
+The same happens when "linux,kho-bootmem" is present without "linux,kho-fdt=
+".
+Checking property presence with of_get_flat_dt_prop() for both properties
+would distinguish a cold boot from a rejected handover.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798561164.gi=
+t.chris@chrisdown.name?part=3D5
