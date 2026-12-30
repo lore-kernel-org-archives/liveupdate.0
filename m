@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645917;
-	b=PSrrHYe5VBEu52DslfM4D5GjHro9wM3w9I8YzJ4RT1VxwguZshIJCG6q1FMZMx7POJwQ
-	 Fstl31gleRho6S4r2HgwVVGpgl6EaR9b7QEbdF1VrAE/Ho8g1/txK3NYas63uLlb/FYJ+
-	 2DQnxQrPjQegur49Lzlyxi6C/v7pzcMOSMnfczdPo/DP866tHIH1tI85UVKwrpGdU7qtR
-	 s35Ndu1daul98AdRDegxvYQ8c/ciGKkWGSozHFIdr4FVSSk0sEHVOEUw5eu8rhQx0w8Zf
-	 aPaCSgMtI0Lp6spAhPtXB4d5PIZC2EJQ61vtwJudhkAdi9Kn4hT7Wdt5PXoRTrGVHuQ==
+	t=1798646861;
+	b=3tpEBb+cI+RXUgoVK7gENQrDrBZZJtZi6Mo1pGvd02FAfQ0d/6D8Ps2I7hILAxYe/M+A
+	 0dCj1qB6b6MyRRMD4ERTAe7Has0R0Q1a6WLt9GB3z2A0/PE1ShhYdURkrMB4dOM0u/HYH
+	 v7oiDKRlBC8YpES7muBRIUU7kPqt6l9rELp4R33kjlmaOBfv6JeXV4jpor43MIuUGWO2t
+	 627M5Pu9F1S8Z0soVQKOG/X/UIOkn4dzOvH9PnsnxeYC0itqiHvkxr8H+ICcJoxWM+6aV
+	 KX4R8FP8K++vvcTOSpiH1cnLqk4zAxyPxUX46vKUkg3ug61WJ+XoQoSeHG6d9Xq0Tdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646861;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gJBa0BDmAwGkHoVU7MxDxqiKRa6bguM0KG6hXvCGbxc=;
-	b=ijgLE3PLlawWn6oM7OCJ4YwdQHLegE08l24XTTbiiIeORKE9mtSdEd2gDsTvcGVDLuK+
-	 SOLJB9qIE+zv7zOu6UORJPqEAcRYlOy/4ZlHBHxpIG7Zcl0RCZpg2+nmAPMmOCwQiZtic
-	 3veQD9WL4WEBm/x/o9dpij6JBi9T9TNNSQ5l+bq/Irl2g8FpydyCPylQ+q14vpjAhZG6n
-	 jU6VU3lC8SVJk8bvKEKNxUgEyczJKmSaZAmNkpPvV5QUNlC3lDa/BP5gLDOl5i7XlGxLq
-	 5QfKbsRXfh+ercfmZrkUxCoKVixTrzuuVn6hqusQIXKL5eqYNwVeMkIEH04Q36JTlVg==
+	bh=0+VgBL0UuC+5bo1YxT2EM5cBD+dpbRvQgpRuFMjNU2s=;
+	b=a4XumnAlMbH82HRqczWGIrf18quEcuy27vH4yZwMPYhwIGCUmTH1UdQKEGsBs8Lps42+
+	 o8BmEMem/wjwXQklkOoAAxxyHN37wbf12MDMcsi+YPdjmzUBtjKpD7GdtyYbXRxASwwko
+	 VBx+E3EUct4GT5RRx4dYc6dDcTNccrSuPazJye+AY8jPl274PsJC0z0g6vlVHaQgN8AvB
+	 cH78h5op7uYvi2JqROGBLG0pKvQQajAzuBcXbNm9O2lQx7hWF7QRVVajg2F5rBaVB22a8
+	 Ebbjqz7YxKtug3ag1wTwA0LU3HgCXVCU2YJNn0b/1Y9IZqPOk/Tr1vae5wruo/eqLtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dKYnzO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obxScStn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669BC606A31F;
-	Wed, 30 Dec 2026 15:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8822D606A31F;
+	Wed, 30 Dec 2026 16:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dKYnzO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7450F1F000D9;
-	Wed, 30 Dec 2026 15:51:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obxScStn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921041F000D9;
+	Wed, 30 Dec 2026 16:07:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645917;
-	bh=gJBa0BDmAwGkHoVU7MxDxqiKRa6bguM0KG6hXvCGbxc=;
+	s=k20260515; t=1798646861;
+	bh=0+VgBL0UuC+5bo1YxT2EM5cBD+dpbRvQgpRuFMjNU2s=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=U5dKYnzOuFZj5VpWUGtUV82GlHXGq1eQdorTW+AfgiRWJIQTitGDBtrr6DKvOLEmz
-	 6dsIzMSEQSJNjs9Aga8Fm9Z8zi312Yi2xV2GVLknFmTNk8rf3Ucf32W5AZJ3j3fvFm
-	 /LE7JG/2czDMNl7l8nutRmB7idOxnd1XeNNqYUI9KnJjAtJ2YxBLrOgFB8VVRClza+
-	 iE3VPnLFln4GrhmR0LUvWo4RLaQS+hhdU81mXymeO1/8t+kX70USwUSuqOKVBrYjp0
-	 /IboYwdeG34BNcKjJttQPkHTabJHqkEmTG+qL/2X0BqaN80GyC0LBeDnc0cwizYi5X
-	 MMTbExS8uHLUQ==
+	b=obxScStnjyjsRKvmPz9xuigPIjg7VsrqolMEuCARPuj0qFIQawsaFD9Tv7kLCrld/
+	 HC3VnFx7UtGpjhbqvolQuIcpi7aHPWKhUsw8174sCbJcE9HQqiWIa6WsD/ZT0LFb1z
+	 E+Bz1NPY6FntI5ONxTPf7zPCeEa1zzu4ug1XINPw1QsmO5T95hPJT6U2vpwgOgkWVu
+	 mSX6aHkuchaaSr9ro5S2Tzg1SfVgVz4qaCUAvI25H6RM5D9uhnUeV7RYdFc+6sL7EM
+	 1dlj6lXLL76GWaN7qeBCo/vmV13e/fyVmPZN8g5gcps0HJNCrOuaN1vgRtxLDQcxQM
+	 SuwysmaL3aHLg==
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a
- value
+Subject: Re: [PATCH v1 4/7] mm/early_ioremap: check the mapping size before
+ counting pages
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Mike Rapoport <rppt@kernel.org>
 Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
@@ -63,54 +63,60 @@ Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org,
  linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
  liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
  nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <179861776034.2345675.15821874751270080741.b4-review@b4>
+In-Reply-To: <179861776034.2345675.9769484159773129082.b4-review@b4>
 References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-4-tatashin@kernel.org>
- <179861776034.2345675.15821874751270080741.b4-review@b4>
-Date: Wed, 30 Dec 2026 10:51:54 -0500
-Message-Id: <179864591419.942462.11589336095605352372.b4-reply@b4>
+ <20261224202839.438231-5-tatashin@kernel.org>
+ <179861776034.2345675.9769484159773129082.b4-review@b4>
+Date: Wed, 30 Dec 2026 11:07:38 -0500
+Message-Id: <179864685836.942462.13747376399816006890.b4-reply@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1062; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=4VOac0RX3jorRdbWQNZVN4Dp3hHzyzBFke39nMFDV9g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNSiawO3ADrW7/hJLs70NaX4eEGP9xAfk6uUeH
- 10Jr8gfcfiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUomgAKCRC7dyhM23N6
- 3vZ6EACDVWi9mSSeNQPoXTug0MoVSPaenMuRIWjNK2oshEF0rDY6PbzSkBkpfApu6IzvF7jccJ7
- SFunXqFI2vcUB2MkSGeLhVGOUxNZuqdQMMKRNq6K7AlZPPZZNaqRBsOss+cRAc9o3gZ86elc9Zs
- C8UB5G79YUra2q2r7CPTBKjz7DIZcxxPVIeeFqd1GtzTmt5FQVV3j9LjSc6VY0PhrnFY8q3m0OC
- ZdmtbBj17jw4m5BE7exDabeBryZGF9zHxIz2F4if4BKddS+3MQd0Qa+uPct4kxt4cEWRRNSH6jC
- V7UMtTQoHJe5DUJ0+5PhWnMRRdGb0hEVtTO93CHjmKgupPgt/X6WsgD0qgmsoTMagwSLLQRvf+L
- qFpKAP94+QEbj6uklksg0vK8/TKkisjZ/s22Bmb+XKsUgorJs2OU8xHSFLkQSoSkaDuPJKt9Oz+
- IXuQdxlEboxSzQvh68jUPORDRvoMKuklTuOBB9acLPQIsembrC+KzBVKn3rwYuIEhK4ivUV7MUT
- mdfoZbiyPvXjeLiBcqL9kbcWk30RyBU222q57wCG8GXznYja+dRDEZaSdxQ+ZkyrLBF7IA1S2pB
- xlSSDkg4fKi//p4oA0kTeJGbfeDthto9gInxzR3cportplqCSntbPXjq5yci9C1Iwa9y1SVtfUe
- t/bj+FHzY33VQ2Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1272; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=zUrA6Ff6OKBBmuolWjG9iDb4OkGbF8NvlRKQPEcS0CQ=;
+ b=kA0DAAoBu3coTNtzet4ByyZiAGs1LEqhsmmjDPYizhl8SFPLnahkdtQ2BOyzeexm4OHRkCk33
+ okCMwQAAQoAHRYhBEExqpPstG8a8H82Yrt3KEzbc3reBQJrNSxKAAoJELt3KEzbc3reYlgP/371
+ e/EhnJzp1Vwrjl/A+ep0/pz/nK7Mr8QmM0XNWbOdsRhrgfVdzIUb/iKfmOvh6VvgXvLy6XgzsXd
+ 2rkJCGRRv0wGVJMsRQVc8wlzuZoRMxiw3oW82XbqlAqw+GkP+iry3rwVyi4XzLVC++apgE3FWSc
+ KyL9d2rl0QwVQE3xHiSLJW1DCR/Dp/HGp+TqdN542v1tZoVukLoPW9hRUKvTEb+ppPDvcuhiyEp
+ i6gGz35Q+T6/38Te4TTAOtYXJt0L0QArkDkzWlo/YVUYIspsreP5QAvCHUSYjrfMGR87iETRzmS
+ VTz4b6P6iLKpcmu5IWL0XSzk7ZLCoN5EcJGC5COUq7+DWLF8mI8COuPIVLWq2FQB/gOX370srRQ
+ /TN4f93hBxSmoYXF8tItmMmRhjBdEba2saz7iJpWBvO1dA4dScKcTt0bCpwubdsCmC3i3GPBsd2
+ V8cwE+XLjxCIn+Ck9k0QlHl7g3LRglu7KoeuNUc294hrJyQsMnQv1h28UQn5m4OdxyQFsW/NX60
+ AH5Aw5dQGRmW478HhelWl/mewS9kV3xTc2HQ9e6U+wBJrsAd1xzNgRjP6JAGOXPXA1j9P4u6JhC
+ 3ojxfekZ5u1ZSe7JGQC8HRtdGDWaoTd9rkcpe1XBjFtm56zNJdqlrtAQ8SSVMEJS0pltheWl6Xp
+ Tk+NK
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
 On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
 > Hi Pasha,
 > 
-> > A bare hugepagesz or a bare hugepages after hugepagesz=1G causes a
-> > NULL pointer dereference in the x86-64 decompressor when KASLR is enabled.
+> > __early_ioremap() converts the rounded mapping size to an unsigned int
+> > page count before checking whether it fits in a fixmap slot. On a
+> > 64-bit kernel with 4 KiB pages, a page-aligned request for 16 TiB plus
+> > one page truncates to one page. The caller receives a non-NULL pointer
+> > but only the first page is mapped.
+> 
+> How realistic it is to get an early_ioremap() request for 16 TiB plus
+> one page?
+
+It's a defensive fix, not realistic with valid data. I'll drop the
+Fixes: tag and update the commit message accordingly.
+
+> 
+> > Check the original byte count against the space left in the slot after
+> > accounting for the offset into the first page. This bounds both the
+> > addition used to round up the mapping size and the resulting page count.
+> > Reuse the same slot limit as copy_from_early_mem().
 > > 
-> > Without an '=' sign, next_arg() sets val to NULL. parse_gb_huge_pages()
-> > passes it to memparse() or boot_kstrtoul(). Since the decompressor can
-> > identity-map address zero, the parser may read unrelated memory as the
-> > option value instead of faulting.
-> > 
-> > Skip these options as the kernel does and continue scanning for memory
-> > limits.
-> > 
-> > Fixes: 747ff6265db4 ("x86/boot/KASLR: Skip specified number of 1GB huge pages when doing physical randomization (KASLR)")
+> > Fixes: 9e5c33d7aeee ("mm: create generic early_ioremap() support")
 > > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 > > ---
-> >  arch/x86/boot/compressed/kaslr.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >  mm/early_ioremap.c | 21 ++++++++-------------
+> >  1 file changed, 8 insertions(+), 13 deletions(-)
 > 
-> I believe this should go via the tip tree, it has nothing to do with
-> KHO/liveupdate.
+> MM material? :)
 
-Agreed, I will drop it from this series and send it separately
+Agreed, I'll drop it from this series and send it separately to mm.
 
 -- 
 Pasha
