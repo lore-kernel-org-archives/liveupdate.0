@@ -1,45 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648010;
-	b=vJNHalRlUcommiIIFDGOKCx+K4J92ho+D3BZn81G8drO6yJiymI42BDsUxti/Rqwq2qx
-	 Yac0jtmhuzRwYiZZ8Uh+HpKdAaIbHP6OewxGWAoxIfayCS9losYSZwdhJvLWWZFFURnl7
-	 UstU/GQDep/V02J48/Vfsm1gyGvVVCVBAuPquFuA6XDP2DkjwrGiVZXdYJbnozwyJdyyj
-	 4smd4pr8uXXLQu2DtihnD6sk6T9tTJDZy2X6CiRXav1p+wvBaFEBagQ0AusLwtEwTns8X
-	 KTFSUWE9+9J+xa8JL2imffBvgISZm5Xs7WZ8DLcKsgFMf9li95fwtLtay8D07ICVsyQ==
+	t=1798652279;
+	b=fze5RxjV3HBpOkggLxrIEk8Nime8YpI/vuAz77whOqj3bYDDNChLDye3NQlQoBT3c4AB
+	 2W522WE1Ahh/flPGZf2K7kY36sUGshY3LoWigED2AdRPRQHS8sG/lYJGXHYrUhXKA7XmV
+	 P8aQKZC0X5KS3TH3ZZ4lWMlO1YqTucbfIrqfOAvjCLb4vZLxGFOxQB5obJ+Af7DZknWib
+	 CSBzKBbocsnMu0T13QMHxjzMZUh0upH1BlGVaorv7U9tG24ab6iSMcH5qNXQ05og/IkNG
+	 j2bHPcf4mcx+POGDjdTRiCmV793/JsasEsUC/G+8EfTERwuyIgJgQeWMCc2osA8L+oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648010;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kdguzDwBjSqP8JUDjBlV+TWtk0NUL1QysLPZ12KtsqQ=;
-	b=PTYHW0itbs2Yvn/vsZt9M3h866TqsYXFUCJBtbX7HIMCVQ0fm3yhOVI2PWT4+V6Z+guz
-	 lj6frm1qeLl07sZ2gXgIRsOF4MYYbe0Db7Xr8sq/MFfbHyddiFGEW9yF4iTlVsyviKons
-	 KAB4sbLtxp1Iwd3QfNnwmgIehnVeo3WUMQMJdFoo27xj/ERb0pjvRoq2UiCIvJMSJwuYu
-	 STd+lN8QXeD65t/yQEuekpLVRzsvNBKrUdJf4JhgBqtxO4KxEIFluXilClO5BQ9zbhvvZ
-	 Wq3N/fMqQHRwWTANnjOtBUamoosNgxyABYFoUMihernsvxyodFnUViFit2ifMj4yNvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652279;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8aCLESdIpo6Tk/B1awaSpf7bcHaATDh9xv7FQZTUePs=;
+	b=3eJYekeBDW9CdTQ5Dxz1YLmln9vCT4FRAc917FV6j+p4NfQIUlSph7fGhJRVvRFH9ld1
+	 YJ7rmMrDfMvVqIPoRMdiRCcMErArOgvVHhDXTs1p4z/GNFa2CloiNJn7tDNSps1D/kiBV
+	 A7zZmgjzrDOuUYg6LBTDggwJq+uL0YE487gN0ywdo4Y5nnowLqVbFTmBcfI6niuRVrb8h
+	 f2K6/+U48NbOTB7pB5pUhBB8JIGdszEcxgqho/b2SQfyAvmZrsu3gSHX0xlzjgiRIhdW2
+	 0siloP2/z9Lpj6voe1nmx4Uy8iydQeklZRewWHNCr8/LKbq6fCVnwQAAReUigJAumMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkgC0Qwp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtM41RFR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F449606A31F;
-	Wed, 30 Dec 2026 16:26:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22AB606A31F;
+	Wed, 30 Dec 2026 17:37:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkgC0Qwp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C0091F000D9;
-	Wed, 30 Dec 2026 16:26:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtM41RFR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1BD1F000C2;
+	Wed, 30 Dec 2026 17:37:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798648010;
-	bh=kdguzDwBjSqP8JUDjBlV+TWtk0NUL1QysLPZ12KtsqQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=WkgC0QwpwyLFzve/96VarAyS664ktnwKLFcdi8+/ZWo0NTjAHKbTgfazlUU8LvoEJ
-	 6GbTXUXL4MZ3DE12vsMd8M3uOIZG9BVypQ9ZCteqnYHu7Lf2i0PtZ2To6VWumTq7oG
-	 fnQfaMzMowug1+wGhbsGF55OOSYNsMPIrIz8OBzARnoDNSyHih3d4Rf0m9hDsxHn5w
-	 z9HNowaROZRWCHk5A2i2Di58/Ypq1NbbR8EODYI6RHwLf1iFwKfmCsH4bvkO2CGmsH
-	 tpF9bVxpVMT6qw995EgXueeOvmolVgNNnLtazIkDPAYCf92uxmJJsoNpI/rwDHC1x5
-	 969IGihL6+LLg==
+	s=k20260515; t=1798652278;
+	bh=8aCLESdIpo6Tk/B1awaSpf7bcHaATDh9xv7FQZTUePs=;
+	h=From:To:Cc:Subject:Date;
+	b=JtM41RFRsDas1sygxgvYVx33wssJKDyFLofKi5g2ywp9rwXdvc17Y8Lubr1RQCTYg
+	 FxldLKCYML4ZYAI5QSUJMeV7eRlsn2G7546ucdacWDhBdHBJIb25or9MJKY89xnjSh
+	 tdJs/Gs4NQow2OfmHM1Io45oGvgCkRySklqA5mAiHmonOOdKzVoOCKOmnbhzx4LP5A
+	 sxFHCx4ZHkKVaO1QWWSTsZ0TZdzv7aUEATBpAZ64M+8MJj1rWE8D51elA1j3MjXgPE
+	 UpkF7egjnuz/RMn+bDrP7y/Wj5t5fYNjt8h/pgmQY3+iTqwJxjEKOwv6EiWpVNCdo7
+	 7KHTybLzpk2SA==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: arnd@arndb.de,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	mingo@redhat.com,
+	pratyush@kernel.org,
+	rppt@kernel.org,
+	tatashin@kernel.org,
+	tglx@kernel.org,
+	x86@kernel.org
+Cc: akpm@linux-foundation.org,
+	graf@amazon.com,
+	hpa@zytor.com,
+	linux-arch@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	liveupdate@lists.linux.dev
+Subject: [PATCH v2 0/4] kho: fix vmalloc restore and harden early boot
+Date: Wed, 30 Dec 2026 12:37:52 -0500
+Message-ID: <20261230173756.3150552-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -49,68 +69,43 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 7/7] x86/boot: reject out-of-range memory regions
- before KASLR alignment
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
- mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
- baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
- hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
- nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <179861776034.2345675.6504557189644033265.b4-review@b4>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-8-tatashin@kernel.org>
- <179861776034.2345675.6504557189644033265.b4-review@b4>
-Date: Wed, 30 Dec 2026 11:26:47 -0500
-Message-Id: <179864800720.942462.7723539023475175128.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1046; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=HBnUB8QMHkK2KK2/VryNpWKbldUGTS+mTM3hcFVVV1o=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNTDH3Bn1+WJUusharuxuCDvwZBhXBjLkVBycR
- m9ghSe5RQOJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUwxwAKCRC7dyhM23N6
- 3tHDEAC/oZLUhRFTCzT8tY52q+eLindN1m4OHdKBP90LVp7bZ3L4K+dZPliMxIKhJVubo+DU27U
- oQNp4gg2eOlBFRsp8H4zU11L44rm0f6G1jttn1ItvEW/J6SMsEI/UWGVr8pC3ZawOoAArnL0dS0
- ufqd38T0ZGrd25YzUQrgdluAjUkgRN7zGoocy6lftOAeAnBv8puleAVyxBvPxn1KrA9SbdeL85I
- R3reT5pP6hx7SSyhATKBJKg471YY2m6mfeHCNB2EoRgeQE1g6EGxX14zd4jGk/hclC91fO6RHz2
- 8UN883oVtqQ1oY7a70db17GPU2cMJZTTXqc9PrB2MNs8Cgk4FD9/T+BbYNbWC6dH6dEP4dBVJ6G
- dLEXsp2xsING4vjKglRxGqt4NexhMIvIzaPwK2TABxjwIflCYKnrX8sHi/pQMDolw2piDbI3egT
- RwNVHx4LzrhSzBEZr3AdEGPRcU1JsdeAwxTmmpdilSCASH1yDkUMYqO/il10h3JNVpNfLIpL4Mp
- baBGG2/5rGFAdq3MSUAbjH/Uq+RMhcGHr6XlO7fiGp7nWzveVWkCXWLkfNA8UBQ8pLjJuFnJwUk
- 0MRM1AwkBMO+vCB8wjQJ3eb7y5c9CY8kx/ddWGP/rU0jHLtzMONYofHztOcQoxvMVdD6RDgekAA
- dMDT4dy4puzKR7A==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
-> Hi Pasha,
-> 
-> > The x86 decompressor clips the end of each memory region to mem_limit
-> > but aligns the start before checking whether the region is empty. If
-> > the start is close to U64_MAX, ALIGN() can wrap it to zero. Physical
-> > KASLR can then select a slot outside the supplied region and overwrite
-> > memory that was never available for kernel placement.
-> > 
-> > Reject an empty range before rounding up the start. Check on every
-> > iteration because skipping an overlap can also advance the start past
-> > the clipped end. Keep the check after alignment as rounding up can
-> > still move an otherwise valid start past the end.
-> > 
-> > Fixes: bf457be1548e ("x86/kaslr: Drop some redundant checks from __process_mem_region()")
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  arch/x86/boot/compressed/kaslr.c | 4 ++++
-> >  1 file changed, 4 insertions(+)
-> 
-> This is x86 material.
+While I was working on the kho-ro series, my AI agents found several
+latent issues.
 
-I will split it into a seaprate series.
+This series addresses the kho-specific issues independently of kho-ro.
+Only the second patch carries a Fixes: tag. The first patch fixes a
+leak only on restore failure under memory pressure, and the last two
+harden early boot against malformed bootmem handover records.
 
--- 
-Pasha
+The two vmalloc fixes come first because both problems can occur with
+valid handover data. The last patch needs the helper in the third. The
+series is based on liveupdate/next.
 
+Changes in v2:
+- Split the generic x86/boot patches out for the tip tree and the
+  mm/early_ioremap patch out for the mm tree (Mike Rapoport).
+- Patch 1: drop the Fixes: tag and metadata-validity phrasing, and
+  reword "Restoring a run" to reference kho_restore_pages() (Mike
+  Rapoport).
+- Patch 2: charge NR_VMALLOC once per contig_pages chunk instead of per
+  page, and drop cond_resched() and the sched.h include (Mike Rapoport).
+- Collect Chris Down's Reviewed-by and Tested-by tags on patches 1, 3,
+  and 4 (omitted on patch 2 due to the code change).
+
+v1: https://lore.kernel.org/all/20261224202839.438231-1-tatashin@kernel.org
+
+Pasha Tatashin (4):
+  kho: free restored vmalloc pages on failure
+  kho: account restored vmalloc pages in NR_VMALLOC
+  kho: validate the bootmem array address and length
+  x86/boot: validate kho bootmem before choosing a KASLR slot
+
+ arch/x86/boot/compressed/kaslr.c     |  5 +++++
+ include/asm-generic/kexec_handover.h | 14 ++++++++++++++
+ kernel/liveupdate/kho_core.c         | 19 ++++++++++++++++++-
+ 3 files changed, 37 insertions(+), 1 deletion(-)
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
