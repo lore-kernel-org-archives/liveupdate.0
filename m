@@ -1,45 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798642294;
-	b=S6/rJIAfqP2u4c/lUjIWFIq2X3y/RkSikX3g6WBoBkPjDWuDorCdbvoyHCkWPRZToCoo
-	 x+bLQK3UtAi3hX//T5ePxcpieXLm075u0P/Jh1xGr7mKsLrXr6VXMwFQiK1y9kgsPmi0M
-	 aft33CXpEmkjm75JKyWKFkKghRYfKccnL8A1s6GIDHS6UMwPHSjHwh41TCjjrVObOt9W3
-	 s++TxbUifYpGhkjz3rF7HdzivYNIRtt9pUguaatCmEDnReQuT2f4ha2dEd0VrA/zHczlY
-	 StITR62ybau8UHXPByYdEmqwgab0eMLURihGnvXhf1oyGa4TKYWVF8MEJIzMXDm5Pwg==
+	t=1798643134;
+	b=cELMeZrt9VeJhyq/WmPru2tXaRmGI9EIsHvHZAhRTk/ypZwlkgRLuhlv0WM6wqKLZQUm
+	 JJ4oK0xm45JJa4H+FOb1nrXRBbthcEj8Lq1eZJRxbVyyIyXFoeGNsiF8SU5tkYZgV0/Lk
+	 gGkQMXPDUwuXvZSmWXnNhUd5dBvGunTAmer71iXhtgTqCFIF86ROpTCL0axuk9ZjPNf9D
+	 Zom4jJodhCv9kaRWW6VRdzBvYdjZ4XSDpFXVodmAQ+5AdgJ3IMombzMAyZX4Ue7CcffJd
+	 E0sI3fhoJ2kWWVSLKUPC2FYZxTIOEVWjVW16kt2prX4e8A79sssC3ke0UTvByP7yIUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798642294;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=aKgmp/LsOsLgnXkDx9WoxNNd2zmwCrjpDXEzgQDRnQk=;
-	b=iAjKw3/7rL+1kFv3qmwQf2VeGzWgWueiLuN4tQ4bLiy/+PGfbqlRdvpL6grD6IxDgWbe
-	 AbSWFLde+tDIWWxloRZyJIBQP+lxMDWnfL5HOI21SvVCx5cFHA+WYj9/W9vw6CEuk9+xm
-	 kyduKszPVADx+HcOHRP5qB6RkY4hw8BB/oejv1/Nja2+MnQW4SAPqrjIJYmhoOUyjmW5Y
-	 B2O9tZ8ykUTREFBdYI6hFAad3M7AVx83fcdzDP12XrEI5GzuKzebQsGTkyW2Tjqk8vZax
-	 nbYjpJEMwW4s3XXytETMD0k4LQ6yYB5BcRKkfFPT2CAgelsAmK49tOGjLnweYWydGfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643134;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=t180oPWXgqALC3JceXpRwxH/tu97U/DX0k3LhmeORW8=;
+	b=OuPb5Xco6R56wTCNPLvLfHOwoI4Iebcw1yADx6ZJvtl6QPBlYpj7r7ASyuUO9CR5mu0A
+	 jBKE99dQIWYiQlCzYXB5BVuR7mJDNiZE3Ay6PNVVWMIRKc/54MX+UqZQ/AK6av9iDgrQl
+	 w/4swg5eeOThHs2mTz6JwwZ9L7kKAdnu64Qb7sypoimzD2Nqm8/rB8uhT9XPYHFVSR0/m
+	 PLY6itUpVHY1ynDkwNJ89KjVbISMqjDU8vLU+Z8msgMWMONbJFsDlUWTzuLCyVpAWAcpn
+	 9YLyXPDE1ICek1lndtnh1tSnaeE01JVHtetx9ukTU20c8oByp6Y0783eDiB4NMOt4Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJkMxDSg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wyxber+k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E6A606A31F;
-	Wed, 30 Dec 2026 14:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FA6606A31F;
+	Wed, 30 Dec 2026 15:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJkMxDSg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D1A1F000DB;
-	Wed, 30 Dec 2026 14:51:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wyxber+k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78821F000DA;
+	Wed, 30 Dec 2026 15:05:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798642293;
-	bh=aKgmp/LsOsLgnXkDx9WoxNNd2zmwCrjpDXEzgQDRnQk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ZJkMxDSgD6LR4XftNDaJ7wNK/Fwjhzf1zC9YZYGF9cJmTh2Y75fhqhIC1DPnqVjpE
-	 tL3sXQ00xM6oqq7+BFSGvsvsCZphRTpD1ToQp7NQxWbgm+seTMBu6vP+ENqyIBdrk4
-	 eznIiMTJ6Vuzth8oHL428curK4MQCvN5zPuqytfi5Yw7XQK28TmPxGZwwkXq6ZVs3g
-	 L2a2LI2T6jwKVbt/duZ/LpLvs40HHRY5SVQfujzkMsX7p2YcfR+MXpfd2npGHHtZkk
-	 KGU0+pHxs4UVWGVqkCO0jcHEx08SR1TMDgjFinA8zHNFezZGDWkt6Uyc1IE+llpz2w
-	 IzPeIsKxB1Mfg==
+	s=k20260515; t=1798643134;
+	bh=t180oPWXgqALC3JceXpRwxH/tu97U/DX0k3LhmeORW8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Wyxber+kO4hSaB0rDAezQf5ijXraKpbXaK632qAw98FBDlYjv9i/nyTlsUQKtQKff
+	 7gZYAIaRQTQiAZ6XCL5/KMEeB9ZsqVOgQEtEmcDS3pvQ4QnPF9SrI5CLX61ZiLEPYp
+	 VPUFgBOV1DDiL0E+5ehsKdItBADes/aEoRpo8vMeiB2e5yvYp4/hwq1Z7HmrKhSls8
+	 O8t6HxRQDVX44jp2s/bKXP73plwE9kgEuw0zwcYiwpn5U2agRtfo/VcamOE4/Yy5Qj
+	 LkcS9MiI0umHg4lOw0fqmIcLYJECKI+hndnLLJCh+GAibxXJTlz6hOaqI0A+ApuzBw
+	 NgGUPacqJbwRA==
+Message-ID: <sashiko-outbox-292966@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] kho: bump the compatible string for the bootmem
+ rename
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Seke Kazuru" <kazuruuni@gmail.com>, "Mike Rapoport" <rppt@kernel.org>, "Pasha
+ Tatashin" <tatashin@kernel.org>, "Pratyush Yadav" <pratyush@kernel.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Saravana Kannan" <saravanak@kernel.org>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, liveupdate@lists.linux.dev, devicetree@vger.kernel.org, linux-mm@kvack.org, "Chen
+ Pei" <cp0613@linux.alibaba.com>, conor+dt@kernel.org
+In-Reply-To: <20261229150506.1644-2-kazuruuni@gmail.com>
+References: <20261229150506.1644-1-kazuruuni@gmail.com>
+ <20261229150506.1644-2-kazuruuni@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -49,131 +64,61 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 1/7] kho: free restored vmalloc pages on failure
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
- mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
- baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
- hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
- nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <179861776034.2345675.9804063641727108753.b4-review@b4>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-2-tatashin@kernel.org>
- <179861776034.2345675.9804063641727108753.b4-review@b4>
-Date: Wed, 30 Dec 2026 09:51:30 -0500
-Message-Id: <179864229088.942462.2040799177993497621.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3543; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=wYfYhIY4soTJVQCNHrHkjSWMvo3sPkF/BztApjNKCQA=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNRpzs231Gj3ME8/h7KjPxW3DdmFBIGrU69QJp
- mpWyt5kv86JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUacwAKCRC7dyhM23N6
- 3kaQD/wLOfX2kIKptPt5dpdOK1+LwBUGU4oN4IGjQ/aZjS0O7hd63bNyydu3bTc2n/LStyBsdvf
- C0LLfTIAFUSquAtzbrnQMxZF1IKva+5QIAvsMEbCD0k421qoQ2Pod2BIFJSExin4RtfQUXoYLzs
- Qt4eOW8V4zA6eU0vbw+9F0916cuiKqey3HSglvx0ot4Am1X6rGHiOa/GFp0J2mXUaDWnKTIPt7T
- 5o7EzrmQiiKduLp3lIVnklLtpENegITJ0xwlU8ddOQjmrf8T70M4/Iv6gDwrmwZaCO/NgJ+2cXV
- NMtGmO/zbXuwy0iiPzLoxrwoF+QNR5r88S5/GvJhPfI1Wbu+bSWSEu3qdhG2q2D6vYX6nUeaYKU
- FIvLti6T2P13qgeAuQkXIjbCg5d+Dvyj6HBErHe+xHzG7J9z3FcayzxU8mS8j4NtUmaAM6V+zm9
- 0qMtQ5YCMMkAJfktS0vq62WhKImVs6VQhPpOIoWATY0saLRwGxqk7qP/dhmA5WSfb1W8QgTcD90
- mR26V06MzlKt4+53M6eBAkAOW+KDBRfIcZ6J1aRytcYQryPEWYVRLnaYkM5ntZAch+CRodgx1BD
- MihMg+oZKgv3zk/uSvxdcKREwduMhorK0FN93+0z/usr8EeoxOCvdIBhA91M4xLCCBMvBy7txF5
- WOH0DnWgRm+Hpgw==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Date: Wed, 30 Dec 2026 15:05:33 +0000
 
-On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
-> Hi Pasha,
-> 
-> > kho_restore_vmalloc() can permanently leak the physical pages backing
-> > an entire vmalloc allocation even when the handover metadata is valid.
-> 
-> How metadata validity is relevant here? ;-)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] kho: bumping KHO_FDT_COMPATIBLE to kho-v5 breaks v7.4 and x86
+  handovers
+--
 
-I wanted to emphasize that this is not about malformed-metadata failure
-paths.
+commit 1f27673393b9f75ea6e781d9cb78bd71876ac9f0
+Author: Seke Kazuru <kazuruuni@gmail.com>
 
-I'll drop this clause in v2 and just say kho_restore_vmalloc() leaks
-restored pages when a later step fails.
+kho: bump the compatible string for the bootmem rename
 
-> 
-> > It restores all the pages before reserving the virtual address range
-> > with __get_vm_area_node() and populating the page tables with
-> > vmap_pages_range(). Either step can fail under memory pressure.
-> 
-> If we have memory pressure at restore time we are fscked anyway, so I
-> doubt the importance of backporting this.
+This commit bumps KHO_FDT_COMPATIBLE from "kho-v4" to "kho-v5" and updates
+the outdated "kho-v3" comments in include/linux/kho/abi/kexec_handover.h.
 
-Agreed, I'll drop the Fixes: tag in v2.
+> diff --git a/include/linux/kho/abi/kexec_handover.h b/include/linux/kho/a=
+bi/kexec_handover.h
+> index 2f4fb9c639421..6f12f5037ea5d 100644
+> --- a/include/linux/kho/abi/kexec_handover.h
+> +++ b/include/linux/kho/abi/kexec_handover.h
+[ ... ]
+> @@ -90,7 +90,7 @@
+>   */
+> =20
+>  /* The compatible string for the KHO FDT root node. */
+> -#define KHO_FDT_COMPATIBLE "kho-v4"
+> +#define KHO_FDT_COMPATIBLE "kho-v5"
+> =20
+>  /* The FDT property for the preserved memory map. */
+>  #define KHO_FDT_MEMORY_MAP_PROP_NAME "preserved-memory-map"
 
-> 
-> > Restoring a run clears its kho marker and sets each page's reference
-> 
-> A run where? ;-)
+[Severity: High]
+Does bumping KHO_FDT_COMPATIBLE to "kho-v5" break kexec handovers between
+v7.4 and v7.5 on all architectures, as well as v7.3 and v7.5 on x86_64?
 
-I'll reword this to say "Each kho_restore_pages() call clears..."
+v7.4 already shipped with commit 8ebd2eb87f50 ("kho: rename KHO scratch to
+KHO bootmem") using "kho-v4", and the KHO FDT layout did not change.
+kho_populate() requires an exact match from fdt_node_check_compatible(), so
+v7.5 rejects valid "kho-v4" FDTs from v7.4 (and vice versa) and skips KHO.
 
-> 
-> > count to one. The error path frees the array of page pointers but
-> > never drops those references. The caller gets NULL and has no mapping
-> > to pass to vfree(). Retrying the restore cannot recover the pages
-> > because the kho marker is gone.
-> > 
-> > Call free_pages_bulk() before freeing the array. Release only the idx
-> > pages recorded so far, since a later chunk can fail before the array
-> > is full.
-> > 
-> > Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  kernel/liveupdate/kho_core.c | 2 ++
-> >  1 file changed, 2 insertions(+)
-> >
-> > diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> > index 055e0fa3e6048..f185cf24f7d98 100644
-> > --- a/kernel/liveupdate/kho_core.c
-> > +++ b/kernel/liveupdate/kho_core.c
-> > @@ -15,6 +15,7 @@
-> >  #include <linux/crash_dump.h>
-> >  #include <linux/kmemleak.h>
-> >  #include <linux/count_zeros.h>
-> > +#include <linux/gfp.h>
-> >  #include <linux/kasan.h>
-> >  #include <linux/kexec.h>
-> >  #include <linux/kexec_handover.h>
-> > @@ -1575,6 +1576,7 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
-> >  err_free_vm_area:
-> >  	free_vm_area(area);
-> >  err_free_pages_array:
-> > +	free_pages_bulk(pages, idx);
-> 
-> Does it work if we jump to err_free_pages_array from the middle of the
-> loop that restores pages?
-> Even if it does, it feels fragile to me as we rely on free_pages_bulk()
-> being able to actually free KHO pages.
+On x86_64, metadata is passed via SETUP_KEXEC_KHO (struct kho_data), whose
+binary layout was unchanged by 8ebd2eb87f50 ("kho: rename KHO scratch to
+KHO bootmem"), so v7.3 <-> v7.5 handovers are also broken by this bump.
+Backporting this via the Fixes tag would similarly break v7.4.0 <-> v7.4.y.
 
-Yes, it is safe. idx is initialized to 0 before the loop, incremented
-only after kho_restore_pages() succeeds, and already relied on after the
-loop (the idx != total_pages check). So whenever we jump to
-err_free_pages_array, pages[0..idx - 1] contains only restored pages,
-and free_pages_bulk() only touches those idx entries (and is a no-op
-when idx is 0).
+On Device Tree platforms, early_init_dt_check_kho() in drivers/of/fdt.c
+returns early before kho_populate() when "linux,kho-bootmem" (or
+"linux,kho-scratch" on v7.3) is absent, so KHO_FDT_COMPATIBLE is never
+checked on direct v7.3 <-> v7.5 handovers anyway.
 
-Once kho_restore_pages() returns, these are regular order-0 pages rather
-than kho pages, and vfree() -> vm_area_free_pages() already frees them
-with free_pages_bulk(). So I think the current approach is the cleanest,
-since it reuses both the existing idx tracking and vfree()'s freeing
-path in one line.
+Keeping KHO_FDT_COMPATIBLE at "kho-v4" preserves wire-compatible handovers,
+while the stale "kho-v3" comments left by commit 0349ff288705 ("kho: add
+support for linked-block serialization") can simply be updated to "kho-v4".
 
-I considered alternatives and do not like them: the pages array is
-uninitialized at allocation and I want to keep it that way, so we can't
-rely on NULL checking during freeing, and adding extra variables to
-track the error case would just make the code worse.
-
--- 
-Pasha
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229150506.1644=
+-1-kazuruuni@gmail.com?part=3D1
