@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618112;
-	b=YMiRK3kdFX5tMrLYbdX53v/n/Thbflpgwy5UriwUSuXG7JbLsKhQ79hyR/RdFaIUm/H9
-	 mR2iTabtsaZNR/1QRJtLm14y8Ju3HLZCiT5T0ZzkyJjHKQqEP4Qiu7asrPPRHdAt6vmh7
-	 JGKbh557b1xCSgSvWow/romfkK087R761pzVKMiPPKWPpWXhlxl3do/3nC/tZ0nf9rBLa
-	 7gMGvQ1Cl2S4o+O2Lb+zaqlZGeL/2ihPIvR32bqBaG25fI7h4NDj+pW6fP2Q2hTdpRu1E
-	 3UKzXQkjT2if6gQup7+Zt+2PD0onngs+Ba0HxdVoZdGQYTogEguPJqYx6ZqAMpJERKQ==
+	t=1798622037;
+	b=C1YRwbe+6KzsDiNhc+69qojsn/HMbmQrDhPaH/LWLs7YONP7GyRW+taDvfQTmBfq/YJc
+	 cFz7aGfO/5s2xO1yO/Yt+0BX1GWLOnFLmAR4xUbZPdTlU63lypi+aIV+HGg5ST02TXeUY
+	 q48XP3uMy3uqgkbLkoNCcEQ2QVdN0V8jSQ1SR0qOCVw3fiFD3f+bblQ/ItR9C78gsoL+N
+	 dGn/WaGhZutByYRUlKCxJGRAA93ic/TvuHk72au9RBez84tBUcnLX5TfDf7oUzwuLU82B
+	 y2brzISdMiJ5vhU+oXa6m65qwNfFTJ+a59nO/hkA+CHFoMQLNk2Xo3edElcYYMFk0jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618112;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RxoMAxhqZWihsxMIpwVPaYzsfnbLSQcqOrEDJEbo9Mc=;
-	b=mkd5NNAg83/0R07wJXiR6RGiusjz605NucwK9+TX1SjmTY1JInqmtuO/JBIykyaYGGwQ
-	 2PigH1dYoeyDfzzYqNUCooOwGPzA4K60+KYLhGUeCGCSlM/xpgPYm9rGL4UFO57tyzGhH
-	 Pnr1s/lun1uwbcpfb0141cAZEgjJ18nx6EXXipajxhVy4bOpI9Qj1ergw8MUi5lcfsJio
-	 UJ+ciCJLIkxRwrk/v4uySG5pne0sZUktoxHVxZ0WWBQ5kA4TERE0KW0MfSqb6s1ajQgB7
-	 QvwQWeUKkx8A2G2KJBFdvJWJnyiTe5MOny//fuD0h7BOtD6iuUzZ/Vyd5WMAks4gRag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622037;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GNUgXSxoh9vhwcW8P83HDgHqUuIxxm7fZztmvPZQqAo=;
+	b=FsP9neNshCG4FNxjgZWUqeKIEJbF4d//vKCVToptU6ujytioAZjOLFYH85BXR7LZKZcP
+	 hAFjiiTeTGUcp5XAuMp3f/L10AdFFl4hBhTymtxuR3iBQzut17Z53r/B5bWOkrHKwAClj
+	 f44t6DDFSHDqlTLnirUwbGcc3h8MJ4PqDiL6T4jfScK744O3svzCfyCF4RLcPaSE28svf
+	 ALEA4foetwSpIsGj+kxj6d8GcOJblk3TT3t489Tq+0Qo7wredjEpxS9RJP1+KsVJD9I78
+	 qgS5dUB/tHwFEy7WHD1QYfTvmop+Kn8Ly/qO1YawOvHOE0nyhtvt0n2XEoeT46m9qmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DkdCqNik;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F9eL4pFj;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E264606A335
-	for <liveupdate@lists.linux.dev>; Wed, 30 Dec 2026 08:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E264606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D7E606A684
+	for <liveupdate@lists.linux.dev>; Wed, 30 Dec 2026 09:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2D7E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DkdCqNik
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso19350365e9.3
-        for <liveupdate@lists.linux.dev>; Wed, 30 Dec 2026 00:08:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798618110; x=1799222910; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxoMAxhqZWihsxMIpwVPaYzsfnbLSQcqOrEDJEbo9Mc=;
-        b=DkdCqNik1IbnFM66hwKLIEOK+0tqlhxwO5bXUxGEcY597Y/D0fpEQUbJrjjz/bZ+dQ
-         QW4ayuykZzd5ed57HoyYQiTcO68uMRhaOD4S1zcrGJ2jgr7Aivrqghmnfsg9iRLT/Gqa
-         aNeWbP8XgbjV53c6MrSSJ6l1XysNEc0tgj0PLNAkSMXEV/DT1Cu504XWmUFKki9Vxzu5
-         dl/GEE9BCnO9y0YI6DzbRU1djezOltyqeoW2y4/n+uHIdl3gL3SCKK5eEW4nYBTwxTgA
-         L7H4zA5kBJhmQxP4QYR2s68MHso6gEGtO1AFbwMS3IaWxEPQthJPyxHR2Dbo+UnNUH61
-         EHmw==
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F9eL4pFj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798622036;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GNUgXSxoh9vhwcW8P83HDgHqUuIxxm7fZztmvPZQqAo=;
+	b=F9eL4pFjjJB4KYAbgtkDhHys9Y/bbeQgRKVSDYVv4nF+LtSmwO+gayhl2WpastHMYMKWsS
+	d3wYBPtOGFLaClTePkazSM+jLC7Bx0rcrAmiQ60TEs/wKSY9mfLxXlx3BLC8ugpkIQ7pnY
+	qRcmCRF7IE4FtpLRKsCqt/CtbqVctVY=
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
+ [209.85.210.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-31-6PoGZJJDNHWmmalAB9N76A-1; Wed, 30 Dec 2026 09:13:53 +0000
+X-MC-Unique: 6PoGZJJDNHWmmalAB9N76A-1
+X-Mimecast-MFC-AGG-ID: 6PoGZJJDNHWmmalAB9N76A_1798622033
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f2b36c3cfaso2679580b3a.3
+        for <liveupdate@lists.linux.dev>; Wed, 30 Dec 2026 01:13:53 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798618110; x=1799222910;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798622033; x=1799226833;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RxoMAxhqZWihsxMIpwVPaYzsfnbLSQcqOrEDJEbo9Mc=;
-        b=eek59/6uVWnWpWv2Ky5uY8UXyhKhBZWB+EN9dgSMy156eYUChdUXJGp20LRPC7FiG9
-         htHYE0h3Q7RceJkHUxJl2k0jZEIAVFU/c6HvdLAjZLvoc9NoyczvG3mLk3ajcg3cdNo5
-         +y9TfsP92B51LXz3HL+wLXsvmq6wja5byDDlaNCDBAwrnFrrl4kF7yDyac8VfLjF+n3X
-         +oIofL73pNeQowqKzxUy3vU86qcLAR7C7DBJzt6oZs8X6rlZ6nkBBRhldvQ/n7pI9c5u
-         hHwLSDt3VTi/DkmrQP8L5rqJsi1mIgkqj4W97CPH/XSQVTRmPPzNdLWBZvU32VPsel+f
-         nPdg==
-X-Forwarded-Encrypted: i=1; AL+hErFwc5NfkNE09Vyg3LI9q+oBwIeAmfbUWbyJSw0mjz/cdmJI7/+s87QYLYlsYYCJRfkGT8AOoEICKpwq@lists.linux.dev
-X-Gm-Message-State: AB4q+uEMOncSX/wCbZtBOgwYT7y24jCLi2TSJaChwhd1BkEEtOVE+44D
-	rDF/cIsOIDhFCPn0mnJjxabtiifBxtoh3F8D0PUBilkTNwilKQ0Y2g1vPTYEUQMI1qs=
-X-Gm-Gg: AZFdTZfXYFPBC/DM4CYD+ZByAHplM0JE7POKIBZ0rjGi6dvaBHSKvkW6tOswfy1N3dq
-	HuJh7SfHq8cQ/RlgVCrDW3bv5gnzfvxbviZlpjG4UxBJYD2wo0Ew4hcxVd/FaX9gMe37sQc1pbc
-	pAkt8QT3sLgkM6Py2JVmY5/6S33etL7JClpbtaQydCYt35d174jOyM+twOeEijXy8rmHL/ndB8v
-	3y+/iRIVPx2po8wVjry92V9U+B6+i/DotF85/lxI08xPyuoDnrJV5lpn84NYjcn3/C1EsHA6Bs6
-	MnjCvOkpgg7TuovKatLOr0dkHK70x64HnRklPDxhwPth4CFbFdKOquJRZLf8lEUJBKcJo5KcHo2
-	xEP9YCuRKy9EgwY1gcMChXvjSoK2SQ6tXAE9q2dwk91Uc5widJdchbdX6d5pO/Gz5nG8lAYpdh/
-	ZBYzpM8rI+WJqkBSNe8ZhAoOEuWvssC9d9my8CWiR+AI2/hEKl6umSlo9R+QOftNHmUjmfy5G/o
-	PF0baGIUU5WMzrD/jpYWOyxyG9o151zya/IABnGrtxmmd75OBy4fyjAJzA0rUtijiSiv4oWrDVB
-	H7/qJHDwLmu5j0o8h8Q0HEe4BdNMnYAvCYZ+CLpW6vCVPz2hSdXDopOeQ/pDj0veh93Cw+LkbBy
-	eN9ukVEAUVo8UkuOLrUpKylWddQHMIMGXoOjraD8s+YzDHjnx01vlqWRqkaiH2iehoIsS4IezUp
-	k=
-X-Received: by 2002:a05:600c:138b:b0:4bd:e32d:2d82 with SMTP id 5b1f17b1804b1-4bde32d2e4bmr308377315e9.32.1798618110469;
-        Wed, 30 Dec 2026 00:08:30 -0800 (PST)
-Received: from Developer ([216.234.217.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm52822105f8f.33.2026.12.30.00.08.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:08:30 -0800 (PST)
-From: Seke Kazuru <kazuruuni@gmail.com>
-To: Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Chris Down <chris@chrisdown.name>,
-	liveupdate@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: memblock: reserve_mem revives a range that KHO did not preserve
-Date: Wed, 30 Dec 2026 10:08:23 +0200
-Message-ID: <20261230080823.28115-1-kazuruuni@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
+        bh=GNUgXSxoh9vhwcW8P83HDgHqUuIxxm7fZztmvPZQqAo=;
+        b=1yQQ8NnD8ppq6DoX7K27m7iYezDVTbm5w1SrIqJlmdzCdnnL9ATOvIJKrM6gTsGyA4
+         UExwddATESTi8m+ZT/XANWfmmBjQSstfHgPkMEfM0poJAMGYiHHvEWKjkdM6pNXbBFuP
+         e6EbQkmFrggbU9EB0ojUQL9Fn8068nHlzuqeAIF27qQVIgeD7V7OtHW6Z7tIeWK9Fi2R
+         F9j8oScB6Sa3GblrBJwD/mfBIMPRSgnre32D13YHwWawc2JnznfT+c0Vto8LjkEwouZ1
+         y0GtcvPV/6pXrMEVib+68Kj9AIqYah6y29hiTH+UNt/+fBIdb0K2RbuqdCbcri405Wqe
+         jCeg==
+X-Forwarded-Encrypted: i=1; AL+hErGD4AWJf86eDU2bXojpI+8LRmEQI/V0iRuAc40NiztSbN1UN2L8sN+T8kZ/CkElhuXy1jLYKUX8tDkB@lists.linux.dev
+X-Gm-Message-State: AB4q+uFVkxUCqBP8kNzf0jpMaT55qrEUW4q0HYrvbFZ0toIpOqkFUpvr
+	rzuQ/ems/Etjbyu1KqU6bI9g0kgxtBfFlK40jm0KJpcXrJ+izo2HVDdaunFdSkRmncGMIR9ubSg
+	tHsI/CDR5ZWXg0/rwFCkk3Xh/iKIEyhZdW7VPvYpu/P65V6a+bVib4opXoVR6pIi1QguzSpQ=
+X-Gm-Gg: AZFdTZe1sWNcw/HgOlHxjBSuV3jBtce0CjL8CHiPWaAp9VU8NwsrzafKXWUnXXWX3I9
+	p0AV3cuMu1o+g5eiDMxVU4FOHchhvPpqlgYs0knf7XKfU7t+9+LEOKpjEcv2XxjB6/zw4fcNQcq
+	68d+UbnPMv8rf6ReL+1JDJYmqrpkzklm11rpXPMQOUPpmgXe7p/ZWiGn8zVGinGAwUCEMLHggaU
+	Yp3gPFGf4QXiQr3It6taFUgYvyBncKTlTouiLvTzJ/Qze19DXHqS7pNNLhv4a0ZKMkascU+ECXG
+	MMsBrHmvSzJikxBuFpyPVLsHQXxmcGgSwfoBS2FcOR6SM0HFv/X5TFaGRK8c/TguSVQHNMDe3Dl
+	vwHZ2hA3Gn4KmpuRBBpU0rSEAt3/jrkCx/aasup+PpFODTCfSYsoi56+zV/6DZMQMk9aM1RWFiy
+	ZWJt5WTFNi5NIPy4ywGUpP8PwldmXAmFwAknW0A8zBnUIr7+Cn4EniKgw=
+X-Received: by 2002:a05:6a00:420c:b0:886:31d3:51a2 with SMTP id d2e1a72fcca58-8f274e01fb9mr19601232b3a.39.1798622032558;
+        Wed, 30 Dec 2026 01:13:52 -0800 (PST)
+X-Received: by 2002:a05:6a00:420c:b0:886:31d3:51a2 with SMTP id d2e1a72fcca58-8f274e01fb9mr19601201b3a.39.1798622032013;
+        Wed, 30 Dec 2026 01:13:52 -0800 (PST)
+Received: from ?IPV6:2401:4900:1cc5:c01a:49d5:9548:e34f:8f57? ([2401:4900:1cc5:c01a:49d5:9548:e34f:8f57])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm24400972b3a.4.2026.12.30.01.13.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 01:13:51 -0800 (PST)
+Message-ID: <6b646775-df2f-47ec-88cf-3531236fb8cb@redhat.com>
+Date: Wed, 30 Dec 2026 14:43:41 +0530
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -101,43 +98,389 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 5/8] kho: expose handover status in sysfs
+To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+ Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, x86@kernel.org,
+ liveupdate@lists.linux.dev, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+ sashiko-bot@kernel.org
+References: <cover.1798561164.git.chris@chrisdown.name>
+ <b8f31add18c9bab438f4f74f848b2fdcfb007fda.1798561164.git.chris@chrisdown.name>
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+In-Reply-To: <b8f31add18c9bab438f4f74f848b2fdcfb007fda.1798561164.git.chris@chrisdown.name>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: k_yPbPaJ92tnFkxqFzEp85Ye_Y-ufco6xJRkzxGf8lQ_1798622033
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Chris,
 
-reserve_mem_kho_revive() checks the compatible strings, the alignment
-and the size of a region, and then uses the recorded start. It does not
-check that the previous kernel preserved that range. A wrong start is
-therefore accepted with no warning.
+Thanks for the series; the new sysfs files will be really helpful for
+fleet monitoring.
 
-I found this by fault injection, not on a running system. I changed the
-"start" property in the memblock subtree from the hypervisor, before
-the next kernel read it. The guest was x86_64 in QEMU, booted with
-reserve_mem=64K:4096:oops and ramoops on that region:
+On 29/12/26 9:50 pm, Chris Down wrote:
+> At Meta, our rollout needs to stop if the new kernel rejects the KHO
+> handover. For example, if it doesn't recognise the handover FDT's
+> compatible string, it can boot normally with all the preserved state
+> lost. LUO's incoming/state reads "none", as on a cold boot. We log
+> "disabling KHO revival", but our fleet collector reads procfs and sysfs
+> and can't rely on kernel logs from every host.
+> 
+> Add /sys/kernel/kho/incoming/state so the collector can tell a rejected
+> handover from an ordinary boot. "revived" means the kernel accepted the
+> handover and reserved the preserved memory. LUO reports the outcome of
+> restoring sessions separately.
+> 
+> The state starts as "none". kho_populate() sets it to "failed" as soon
+> as it is called, and kho_memory_init() only sets it to "revived" once
+> the preserved memory has been reserved, so the error paths in between
+> don't need to touch it.
+> 
+> early_init_dt_check_kho() and add_kho() can also give up on a handover
+> before they call kho_populate(), so they set it to "failed" themselves.
+> For example, after a kexec from v7.3 an arm64 kernel finds
+> linux,kho-scratch in the device tree instead of linux,kho-bootmem.
+> 
+> KHO has no sysfs directory yet, so this adds /sys/kernel/kho in its own
+> file, kho_sysfs.c. kho_init() sets it up before checking whether KHO is
+> enabled, because a rejected handover still needs to be reported even if
+> it is disabled.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  Documentation/ABI/testing/sysfs-kernel-kho    | 11 +++++
+>  .../ABI/testing/sysfs-kernel-liveupdate       |  3 ++
+>  Documentation/admin-guide/mm/kho.rst          |  8 +++
+>  MAINTAINERS                                   |  1 +
+>  arch/x86/kernel/setup.c                       |  1 +
+>  drivers/of/fdt.c                              |  4 +-
+>  include/linux/kexec_handover.h                |  3 ++
+>  kernel/liveupdate/Makefile                    |  1 +
+>  kernel/liveupdate/kho_core.c                  | 25 ++++++++++
+>  kernel/liveupdate/kho_internal.h              | 14 ++++++
+>  kernel/liveupdate/kho_sysfs.c                 | 49 +++++++++++++++++++
+>  11 files changed, 119 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/ABI/testing/sysfs-kernel-kho
+>  create mode 100644 kernel/liveupdate/kho_sysfs.c
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
+> new file mode 100644
+> index 000000000000..a535a394ef44
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-kernel-kho
+> @@ -0,0 +1,11 @@
+> +What:		/sys/kernel/kho/incoming/state
+> +Date:		Dec 2026
+> +Contact:	liveupdate@lists.linux.dev
+> +Description:	read only
+> +		Status of the incoming KHO handover:
+> +
+> +		- "none": No handover was passed to this kernel.
+> +		- "revived": The kernel accepted the handover and reserved
+> +		  the preserved memory.
+> +		- "failed": The kernel rejected the handover.
+> +Users:		system monitoring
+> diff --git a/Documentation/ABI/testing/sysfs-kernel-liveupdate b/Documentation/ABI/testing/sysfs-kernel-liveupdate
+> index 63ad884ab34f..26f27c94990b 100644
+> --- a/Documentation/ABI/testing/sysfs-kernel-liveupdate
+> +++ b/Documentation/ABI/testing/sysfs-kernel-liveupdate
+> @@ -19,6 +19,9 @@ Description:	read only
+>  		- "deserialized": The sessions can be retrieved.
+>  		- "failed": Deserialization failed. Opening /dev/liveupdate
+>  		  returns -EIO.
+> +
+> +		See /sys/kernel/kho/incoming/state for the status of
+> +		the underlying KHO handover.
+>  Users:		system monitoring
+>  
+>  What:		/sys/kernel/liveupdate/incoming/sessions/count
+> diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
+> index 2535606a0d27..51ecf29599b8 100644
+> --- a/Documentation/admin-guide/mm/kho.rst
+> +++ b/Documentation/admin-guide/mm/kho.rst
+> @@ -94,6 +94,14 @@ At scale, correlating crashes to the previous kernel version enables
+>  faster root cause analysis when issues only occur in specific kernel
+>  transition scenarios.
+>  
+> +sysfs Interfaces
+> +================
+> +
+> +``/sys/kernel/kho/incoming/state``
+> +    Status of the incoming KHO handover.
+> +
+> +See Documentation/ABI/testing/sysfs-kernel-kho for the sysfs ABI.
+> +
+>  debugfs Interfaces
+>  ==================
+>  
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 875e1f32d5e7..7219e457b330 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14800,6 +14800,7 @@ L:	linux-mm@kvack.org
+>  S:	Maintained
+>  C:	irc://irc.oftc.net/liveupdate
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
+> +F:	Documentation/ABI/testing/sysfs-kernel-kho
+>  F:	Documentation/admin-guide/mm/kho.rst
+>  F:	Documentation/core-api/kho/*
+>  F:	drivers/of/kexec.c
+> diff --git a/arch/x86/kernel/setup.c b/arch/x86/kernel/setup.c
+> index 19fc8e1714e6..248f8f616954 100644
+> --- a/arch/x86/kernel/setup.c
+> +++ b/arch/x86/kernel/setup.c
+> @@ -469,6 +469,7 @@ static void __init add_kho(u64 phys_addr, u32 data_len)
+>  	if (!kho) {
+>  		pr_warn("setup: failed to memremap kho data (0x%llx, 0x%llx)\n",
+>  			addr, size);
+> +		kho_set_incoming_failed();
+>  		return;
+>  	}
+>  
+> diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
+> index ecc923102622..7dadaf44833f 100644
+> --- a/drivers/of/fdt.c
+> +++ b/drivers/of/fdt.c
+> @@ -939,8 +939,10 @@ static void __init early_init_dt_check_kho(void)
+>  		return;
+>  
+>  	if (!of_flat_dt_get_addr_size(node, "linux,kho-bootmem",
+> -				      &bootmem_start, &bootmem_size))
+> +				      &bootmem_start, &bootmem_size)) {
+> +		kho_set_incoming_failed();
+>  		return;
+> +	}
+Right now early_init_dt_check_kho() has two early returns without
+marking the handover as failed:
 
-- v7.4-rc7, start at memory that was never preserved: the region is
-  revived and ramoops uses 16 pages that the page allocator has free.
-- v7.4-rc7, start at a page of a memfd preserved through LUO: the
-  region is revived, and the kernel oopses in the ramoops console write.
-- next-20261214, same memfd page: the region is revived, there is no
-  oops, and ramoops overwrites the first bytes of the memfd.
+  if (!of_flat_dt_get_addr_size(node, "linux,kho-fdt", ...))
+      return;
+  if (!of_flat_dt_get_addr_size(node, "linux,kho-bootmem", ...))
+      return;
 
-In each case the only message about the region is:
+The patch only fixes the second one. The problem is
+of_flat_dt_get_addr_size() returns false for both __not present__ and
+__malformed__, so a truncated reg or a kexec from an older kernel that
+used linux,kho-scratch leaves the handover silently as none
+instead of failed. A collector watching /sys/kernel/kho/incoming/state
+would then confuse a rejected handover with a clean cold boot - which is
+exactly what this new file is meant to catch.
 
-    Revived memory reservation 'oops' from KHO
+The fix you discussed with Pasha (check that both properties exist
+with of_get_flat_dt_prop() first, then go to set_failed) should handle
+it nicely on arm64. The x86 side in setup.c looks good already.
 
-next-20261214 already has e7501e73689f ("kho: drop the handover if
-preserved memory can't be reserved"), which reserves the range on
-revive but does not check that it was preserved.
 
-I know that addresses in the handover are treated as an ABI and not as
-untrusted input, so this may be intended. If a check is wanted, the
-preserved memory map is already set up when reserve_mem= is parsed, so
-the revive path could refuse a range that is not fully preserved. That
-would refuse all three starts above, the memfd ones only because the
-region runs past the one page of that file. The map does not record who
-preserved a page, so it would not catch a range that lies fully inside
-another user's memory. Is this worth a patch?
+>  
+>  	kho_populate(fdt_start, fdt_size, bootmem_start, bootmem_size);
+>  }
+> diff --git a/include/linux/kexec_handover.h b/include/linux/kexec_handover.h
+> index a20456b8da20..329a4b750384 100644
+> --- a/include/linux/kexec_handover.h
+> +++ b/include/linux/kexec_handover.h
+> @@ -38,6 +38,7 @@ void kho_memory_init_early(void);
+>  
+>  void kho_populate(phys_addr_t fdt_phys, u64 fdt_len, phys_addr_t bootmem_phys,
+>  		  u64 bootmem_len);
+> +void kho_set_incoming_failed(void);
+>  
+>  bool kho_bootmem_overlap(phys_addr_t phys, size_t size);
+>  
+> @@ -127,6 +128,8 @@ static inline void kho_populate(phys_addr_t fdt_phys, u64 fdt_len,
+>  {
+>  }
+>  
+> +static inline void kho_set_incoming_failed(void) { }
+> +
+>  static inline bool kho_bootmem_overlap(phys_addr_t phys, size_t size)
+>  {
+>  	return false;
+> diff --git a/kernel/liveupdate/Makefile b/kernel/liveupdate/Makefile
+> index 9e339f70cdcc..4bf545ae6e9b 100644
+> --- a/kernel/liveupdate/Makefile
+> +++ b/kernel/liveupdate/Makefile
+> @@ -5,6 +5,7 @@ kho-y :=								\
+>  		kho_block.o
+>  
+>  kho-$(CONFIG_KEXEC_HANDOVER_DEBUGFS) += kho_debugfs.o
+> +kho-$(CONFIG_SYSFS)			+= kho_sysfs.o
+>  
+>  obj-$(CONFIG_KEXEC_HANDOVER)		+= kho.o
+>  
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index 22e4d11052cc..4031d6fd523a 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -102,11 +102,13 @@ struct kho_in {
+>  	phys_addr_t bootmem_phys;
+>  	char previous_release[__NEW_UTS_LEN + 1];
+>  	u32 kexec_count;
+> +	enum kho_incoming_state state;
+>  	struct kho_debugfs dbg;
+>  	struct kho_radix_tree radix_tree;
+>  };
+>  
+>  static struct kho_in kho_in = {
+> +	.state = KHO_INCOMING_NONE,
+>  };
+>  
+>  static const void *kho_get_fdt(void)
+> @@ -1782,6 +1784,11 @@ static __init int kho_out_fdt_setup(void)
+>  	return err;
+>  }
+>  
+> +enum kho_incoming_state kho_in_state(void)
+> +{
+> +	return kho_in.state;
+> +}
+> +
+>  static void __init kho_in_kexec_metadata(void)
+>  {
+>  	struct kho_kexec_metadata *metadata;
+> @@ -1918,6 +1925,10 @@ static __init int kho_init(void)
+>  	if (kho_in.bootmem_phys)
+>  		kho_account_incoming_bootmem();
+>  
+> +	/* A handover still needs to be reported when KHO is disabled */
+> +	if (kho_sysfs_init())
+> +		pr_warn("failed to create /sys/kernel/kho\n");
+> +
+>  	if (!kho_enable)
+>  		return 0;
+>  
+> @@ -2037,6 +2048,9 @@ void __init kho_memory_init(void)
+>  
+>  	if (is_kho_boot()) {
+>  		kho_mem_retrieve();
+> +		/* kho_mem_retrieve() drops the handover if it fails */
+> +		if (is_kho_boot())
+> +			kho_in.state = KHO_INCOMING_REVIVED;
+>  		return;
+>  	}
+>  
+> @@ -2048,6 +2062,11 @@ void __init kho_memory_init(void)
+>  		kho_reserve_bootmem();
+>  }
+>  
+> +void __init kho_set_incoming_failed(void)
+> +{
+> +	kho_in.state = KHO_INCOMING_FAILED;
+> +}
+> +
+>  void __init kho_populate(phys_addr_t fdt_phys, u64 fdt_len,
+>  			 phys_addr_t bootmem_phys, u64 bootmem_len)
+>  {
+> @@ -2058,6 +2077,12 @@ void __init kho_populate(phys_addr_t fdt_phys, u64 fdt_len,
+>  	bool populated = false;
+>  	int err;
+>  
+> +	/*
+> +	 * A handover was passed, so report it as failed until
+> +	 * kho_memory_init() has reserved the preserved memory.
+> +	 */
+> +	kho_set_incoming_failed();
+> +
+>  	/* Validate the input FDT */
+>  	fdt = early_memremap(fdt_phys, fdt_len);
+>  	if (!fdt) {
+> diff --git a/kernel/liveupdate/kho_internal.h b/kernel/liveupdate/kho_internal.h
+> index 5c3cc7ad784b..7ca0338cce4a 100644
+> --- a/kernel/liveupdate/kho_internal.h
+> +++ b/kernel/liveupdate/kho_internal.h
+> @@ -22,6 +22,14 @@ struct kho_debugfs {};
+>  extern struct kho_bootmem *kho_bootmem;
+>  extern unsigned int kho_bootmem_cnt;
+>  
+> +enum kho_incoming_state {
+> +	KHO_INCOMING_NONE,
+> +	KHO_INCOMING_REVIVED,
+> +	KHO_INCOMING_FAILED,
+> +};
+> +
+> +enum kho_incoming_state kho_in_state(void);
+> +
+>  #ifdef CONFIG_KEXEC_HANDOVER_DEBUGFS
+>  void kho_debugfs_init(void);
+>  void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt);
+> @@ -41,4 +49,10 @@ static inline void kho_debugfs_blob_remove(struct kho_debugfs *dbg,
+>  					   void *blob) { }
+>  #endif /* CONFIG_KEXEC_HANDOVER_DEBUGFS */
+>  
+> +#ifdef CONFIG_SYSFS
+> +int kho_sysfs_init(void);
+> +#else
+> +static inline int kho_sysfs_init(void) { return 0; }
+> +#endif
+> +
+>  #endif /* LINUX_KHO_INTERNAL_H */
+> diff --git a/kernel/liveupdate/kho_sysfs.c b/kernel/liveupdate/kho_sysfs.c
+> new file mode 100644
+> index 000000000000..ca6d17233117
+> --- /dev/null
+> +++ b/kernel/liveupdate/kho_sysfs.c
+> @@ -0,0 +1,49 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * kho_sysfs.c - kexec handover sysfs interfaces
+> + */
+> +
+> +#include <linux/errno.h>
+> +#include <linux/init.h>
+> +#include <linux/kobject.h>
+> +#include <linux/sysfs.h>
+> +#include "kho_internal.h"
+> +
+> +static const char * const kho_incoming_state_names[] = {
+> +	[KHO_INCOMING_NONE]	= "none",
+> +	[KHO_INCOMING_REVIVED]	= "revived",
+> +	[KHO_INCOMING_FAILED]	= "failed",
+> +};
+> +
+> +static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
+> +			  char *buf)
+> +{
+> +	return sysfs_emit(buf, "%s\n", kho_incoming_state_names[kho_in_state()]);
+> +}
+> +static struct kobj_attribute state_attr = __ATTR_RO(state);
+> +
+> +static struct attribute *incoming_attrs[] = {
+> +	&state_attr.attr,
+> +	NULL
+> +};
+> +
+> +static const struct attribute_group incoming_group = {
+> +	.name	= "incoming",
+> +	.attrs	= incoming_attrs,
+> +};
+> +
+> +int __init kho_sysfs_init(void)
+> +{
+> +	struct kobject *kho_kobj;
+> +	int err;
+> +
+> +	kho_kobj = kobject_create_and_add("kho", kernel_kobj);
+> +	if (!kho_kobj)
+> +		return -ENOMEM;
+> +
+> +	err = sysfs_create_group(kho_kobj, &incoming_group);
+> +	if (err)
+> +		kobject_put(kho_kobj);
+> +
+> +	return err;
+> +}
 
-Thanks,
-Seke
+-- 
+Regards,
+Mukesh Pilaniya
+
