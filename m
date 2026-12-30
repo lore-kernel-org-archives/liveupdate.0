@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798582538;
-	b=2KY+Y3gTNwcXT6wLFXMoEu/r08fxQ+y786b+DvVYams5fihymk6EHeEks+tmfDNZtFbK
-	 cdx/gwVGC7QJIZWbbKsurkYoWkEMBOLf+Z3XlwVGUjVIWAO95lwRn4i3+V759Vs2SVU63
-	 MqGRSIbX5jAakITAJDQJ224e1KTSXiuYE+Z2g/T7kLaQ21hb8qoUbsaYUJkvk5Q+IdS1g
-	 R0/tn6syTshpHUJFXGaNfsyoJ94XndrstPzqCqH+o5Xfz73UEORYE/87rmfPi35q9oXJu
-	 SrfxAAC6ZS1LDT106NkSX1yxLULsgONsMEN/Nf/hBHJhF3xnBddR2qHca7Fj1U7rN8g==
+	t=1798617769;
+	b=LARJ/TM9w0D0pZn5TZMn7mBrSmjNUxj6dmeUczYfdCJZ3RZzGNi+gKAx2Wxbl+7GOe0R
+	 4QWn5mmletHd11HblbiyEcqPre0g65g5lC/tpRR6lOmdxwW3LNuee+C9UKkjBybLIrixv
+	 TMCiKlkYoPtm6B5BE+7QxeTNyYaxc4K9Lh2f9k9Z3nYupZUidSiJH2ozxplCweu5/rOPx
+	 Pi5BKvgnU3kKsqw8n4tgWZOzY3Lx4nV16wvfOybAjrmzEM7dLRMrEbNJvWbDJfL881Gp6
+	 cmzOZVKGOmVisgi5ud6VpTLthTF1xHn3Ms0wrsyho/3J+81R5fOVy0V2R1QBWfHSJWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798582538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617769;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=BrzZZkITI27NqvnpjjL5ORGuKOAM1Wu5b9Xv2s3WRfY=;
-	b=l3eRhbJ4S2Bguhcb+ezVdm86JjdD7B8F8bjweCfb3TDAbFllbKsgAk9u6dzUY5UshH+0
-	 BMtDpCUiu0zg8YytZICKa9mJe8IqyoCLyiT+388SC73nYRuFN7YKzHBzWWHpwRCyGWnlU
-	 ZPnbk2v0uUoCzPf0/BWULCfhBJF11rr15Aa9ANM1Hn0WQ6gspUNiiOrZoqI022aUBFOBM
-	 0CMsk3pZyW2vBuaG9XH5FTCyGy5HkhettWuwpUkm9jt5H/ZhRLg/+n8HXM2aa2wzdkN8s
-	 RgJkLZS1QxJMX/v1mzAWsVWPDoGqcfKxyPYYFrBiNjma/OpqGIBDscdyNzUjRwYG0kQ==
+	 Date:Message-Id:X-Mailer;
+	bh=W/Q6c/B0Yle7Ip5MMDk+0Xhv0ZEd+c2iHcuGRaowptU=;
+	b=OPgMJ/swig+JijRqHbRf/oiT6vbOFWut2Dj6MPcO7SjA3xcUsiAGaIYGWvk+a6Iz4I5O
+	 ikmqBhg7W7MN7QWJJg1+HfZXjMAsfApqNh2v5E1ro9fi3cE262QO8SF5cghO+IvR74/+x
+	 dD7WwbZ5uLCFfFriPDkh1i3cKf6qlV5DoYOvqzEH21RdE72J41Wnj5W08rhatA0ertiXH
+	 di9t6cspvm4bFy4gYmmLSBnv79Zh07EOa2fu18gLV9kjMFXT3cwQvH3If8V7Rx8So2Nwn
+	 cYQCPbV35zW+HZqkjJZRrUjM6HwTcBjOlMN5aROf7I6nW4zqPaqPeN0g/XA1IYYx98g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZoLr5st;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2pex4tR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C723E606A31F;
-	Tue, 29 Dec 2026 22:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0835606A683;
+	Wed, 30 Dec 2026 08:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZoLr5st
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C311F000D9;
-	Tue, 29 Dec 2026 22:15:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2pex4tR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC3E1F000DA;
+	Wed, 30 Dec 2026 08:02:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798582538;
-	bh=BrzZZkITI27NqvnpjjL5ORGuKOAM1Wu5b9Xv2s3WRfY=;
+	s=k20260515; t=1798617769;
+	bh=W/Q6c/B0Yle7Ip5MMDk+0Xhv0ZEd+c2iHcuGRaowptU=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=dZoLr5stsOpT+1qq0HbsRIRpSU2EZ5DU+JVZg7uonRkJHsaECJU6HR3SXTf+SpBwl
-	 aU4Oih/LldlAaQGl+AS+pBYNjWvlgzN0pU+3vjcCx/cPe0710WWdjtgYbmw/68FMeH
-	 fGtwy0ykCFvcIkqAsmLmuKyaq+svA/MpYNh4HEztFyStKzIbfHLW4gn6HPYn1jjSYT
-	 yk1GkFXp6H6kUWXhnqZQbc4WmkhpFcVeoo8LGU1yA1DhS0y0nCLScxyYq80HbhEWOW
-	 UiYRkL45AAKaIKsROj0rVDtFJjOnPNpVcxoOMbgw9JzyS05ZjDlIKjxcb4++AVLxrf
-	 cveKV/bdJcZQw==
+	b=L2pex4tRRZlzFFhFfFMQ27IuqmD92FpX0pry7QFy9MaZfJ2dAoy737IYPNdHW7EIu
+	 4IWEvAoc0jwQVQeCSpkAqzCRM7DTNt0wWdTVIwOPx/dHCBQImCbO8P8xJbbMHXNsH8
+	 e7/ID/6IM+UHQ5CcprtLPB5Y1LMIcbIVA/e65wYEhBvsWCUbpqzoGTYNwq11H4338h
+	 P2OQxZo2OROSFUj3St2FgJezP9LaQ0zwHyrb48mJX8qp30ua23IA4KSIUc6KWFEtWN
+	 8EdCv5g//jbcLhqeXxxokGmwYogAZ0eHQbuXreVvskNJp6wGjKLrw6GLpitik9lVu6
+	 3Few2+D3nt9mQ==
 X-Mailing-List: liveupdate@lists.linux.dev
 List-Id: <liveupdate.lists.linux.dev>
 List-Post: <mailto:liveupdate@lists.linux.dev>
@@ -51,79 +51,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 3/3] of: kexec: remove stale kho properties even
- without kho support
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, 
- saravanak@kernel.org, devicetree@vger.kernel.org, graf@amazon.com, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev
-In-Reply-To: <azIoNZnFL0y9UY8b@kernel.org>
-References: <20261224222938.811248-1-tatashin@kernel.org>
- <20261224222938.811248-4-tatashin@kernel.org>
- <azIoNZnFL0y9UY8b@kernel.org>
-Date: Tue, 29 Dec 2026 17:15:36 -0500
-Message-Id: <179858253622.942462.8368755536360971250.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1747; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=22r9E19bApsh13VbtJUIYQ1qzWKvJKWlNPwojneAz/g=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNDEIJ7wCRCuaAeHudzxUfiXut58WDdUu+FKlZ
- 4JQAX+jbP2JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazQxCAAKCRC7dyhM23N6
- 3l+DD/oDKzRf2JiH1iRQerzH2kxCN0zFKOQqt3L3fS6MJbrOtojx2PhdpWTcg9XmV2WAsLrmaLJ
- 9iKir2U+HUE+IYfOSTRxOZQp6TGQKAaA7DkbN1wta2LKAxBP7cC5I3o/FtteX/x68k2QWHhEaC5
- p456uG5IDMTE3DztqRFlYioV/f4LZw+SmesymvJ1t2WfHCAvcICcbS2790ZFh8ZqcXpqZSkch2k
- dSUrx8WPIHAuqqca7AgPtmoLWGSDpU570NDr3vMNaTp8RyIYxtyttSyrJ8P8HLLmCxNJ2P7NbQr
- 34Jf489CrlypiIkp/ZalqaXoMVc7xV7+0EBcZHh6tqiPViIz6o9FvrHKds/yDOQyLzLzOzD0hSk
- zhWQSitlKhvy+Vh2OyWUiqGBIduL5lWqaOJe2AM8CVlvdXsYck0gXxx1kur3jrFEit/6A+e7kJT
- SwK90IMwtKpu3xJy1vz+5/hibcpqyYI7zxjuX1Irl8/TdaDFkLIidYb10mQ1SFZskSXAMWpzmmt
- eq7hOPP0DIpcP0o38u9ljIDGZijabLIeHBHuVB/OY/HH6kEV7j7QEIpTp+jE7dGSrsbehm7AJu4
- 4fFrHtKOD5CSr+IOH4nRQjZXXxmCSEB/AdEIeVBcuqCDQI7PJbt3ETZ6V9kjZz/j1xrf5T5/cD1
- R6iC9MMRLXBWSEA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Subject: Re: [PATCH v1 1/7] kho: free restored vmalloc pages on failure
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de, 
+ dave.hansen@linux.intel.com, david@kernel.org, mingo@redhat.com, 
+ pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, x86@kernel.org, 
+ baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
+ hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
+ nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <20261224202839.438231-2-tatashin@kernel.org>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-2-tatashin@kernel.org>
+Date: Wed, 30 Dec 2026 10:02:40 +0200
+Message-Id: <179861776034.2345675.9804063641727108753.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 
-On 2026-12-28 11:13:25+02:00, Mike Rapoport wrote:
-> On Thu, Dec 24, 2026 at 05:29:38PM -0500, Pasha Tatashin wrote:
-> 
-> > A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
-> > properties in /chosen and can reuse the memory they describe. On the
-> > next kexec it copies its boot FDT, but the code that removes those
-> > properties is compiled out. A third kernel with kho enabled can then
-> > try to revive state at addresses that no longer belong to the handover.
-> > 
-> > Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
-> > new properties only when the current kernel supplies a handover.
-> > 
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  drivers/of/kexec.c | 4 +---
-> >  1 file changed, 1 insertion(+), 3 deletions(-)
-> > 
-> > diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
-> > index bb4e0d9bfd38..2c5e1edc1ed1 100644
-> > --- a/drivers/of/kexec.c
-> > +++ b/drivers/of/kexec.c
-> > @@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
-> >  static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
-> >  {
-> >  	int ret = 0;
-> > -#ifdef CONFIG_KEXEC_HANDOVER
-> >  	phys_addr_t fdt_mem = 0;
-> >  	phys_addr_t fdt_len = 0;
-> >  	phys_addr_t bootmem_arr = 0;
-> > @@ -271,7 +270,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
-> >  	if (ret && ret != -FDT_ERR_NOTFOUND)
-> >  		return ret;
-> >  
-> > -	if (!image->kho.fdt || !image->kho.bootmem)
-> > +	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER) || !image->kho.fdt || !image->kho.bootmem)
-> 
-> Can the new case go as a separate if? Would be a tad more readable.
+Hi Pasha,
 
-Sure, I will send a v2.
+> kho_restore_vmalloc() can permanently leak the physical pages backing
+> an entire vmalloc allocation even when the handover metadata is valid.
+
+How metadata validity is relevant here? ;-) 
+
+> It restores all the pages before reserving the virtual address range
+> with __get_vm_area_node() and populating the page tables with
+> vmap_pages_range(). Either step can fail under memory pressure.
+
+If we have memory pressure at restore time we are fscked anyway, so I
+doubt the importance of backporting this.
+
+> Restoring a run clears its kho marker and sets each page's reference
+
+A run where? ;-)
+
+> count to one. The error path frees the array of page pointers but
+> never drops those references. The caller gets NULL and has no mapping
+> to pass to vfree(). Retrying the restore cannot recover the pages
+> because the kho marker is gone.
+> 
+> Call free_pages_bulk() before freeing the array. Release only the idx
+> pages recorded so far, since a later chunk can fail before the array
+> is full.
+> 
+> Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> ---
+>  kernel/liveupdate/kho_core.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index 055e0fa3e6048..f185cf24f7d98 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -15,6 +15,7 @@
+>  #include <linux/crash_dump.h>
+>  #include <linux/kmemleak.h>
+>  #include <linux/count_zeros.h>
+> +#include <linux/gfp.h>
+>  #include <linux/kasan.h>
+>  #include <linux/kexec.h>
+>  #include <linux/kexec_handover.h>
+> @@ -1575,6 +1576,7 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
+>  err_free_vm_area:
+>  	free_vm_area(area);
+>  err_free_pages_array:
+> +	free_pages_bulk(pages, idx);
+
+Does it work if we jump to err_free_pages_array from the middle of the
+loop that restores pages?
+Even if it does, it feels fragile to me as we rely on free_pages_bulk()
+being able to actually free KHO pages.
 
 -- 
-Pasha
+Sincerely yours,
+Mike.
 
