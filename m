@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738697;
-	b=tQ2FAf3rcftcgmBXuWAlYMjlsVQBeQNK+ERTSrki4RCIWECKyW4Ztf54flC85NQLCYQX
-	 MzQXpN4e4nlUR8U9Qi0zgZZEBIpB/FH4ma1F0XcL/6X+mX+B4D4GEtt41MJBZKuOQRRKE
-	 8hIFk3S/qyOqawXNvvsRkwZWVc2FEF/KvZ/CChy4LGbfOfe+/S4xX1sITFcj3m0JUJH4G
-	 QStXcD/FLcLyITj2r2aymm8eSbNiftE/+yGX4jNQ1d015Dnt7SVdhEoP6j0QJLyKvAxDu
-	 fb/l+LcFLNT/IjNWoF6Kk4CKTPLGSpuo9RL7rbdckW6RJLDZ5C5L2totvV3UA3zcdNg==
+	t=1798743235;
+	b=cM13u+52yGQMpiQlJNSpqzEfE8Gi8hHjDyZWfLB0AW7bVEag5XzE1O6kqlHmS3eSpyq9
+	 bhTs+C69D/xLlVouxBsrrw7/Et2zqwkrbBLYuJB2gbRAj0YG5KpBGE+HyE3sf+oVpZz8U
+	 tp90o/u8BATL83qR3QeyCpZl8I+7m7UwWk0y47JYfEENHlswPOPyiKQoX/wRW4GC8SQRG
+	 LZTGFhPPEu5s7m0h7Ct6cac3DBcb8ZcaU0tsrEybLIhRr3lwnYCxJTSuAEVLf6dLgtGVV
+	 PLBuLaOzdAv2Hxhs8FDAeHSruFjKYwfUDGv9Cfoj/l54czBmYYNAeb9qUav+PDUoVxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743235;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=n1I3pfJuAYo74gi6tpdzlkGx6PjoVUQf3/ibFoH1xFk=;
-	b=QdZ6aNpVd5EvgrK9T56IjlLOM56vD3TpGFurAkNppp0vt8Uy9XxPzzWiyb37AupfuDxh
-	 ypw28iXZ40W72KvfgNYFkx/bBGDYknQ0zAUBgmpb1SuDc2GQyZYYvjM+EfoKZGfboponG
-	 zVbRMpT4+aCSW3r7sYgogHKH25St7iHWsMAiyvhYHXhU0Bx/BlLMoWtjTRewBbBrBcXNN
-	 TtH6QiKxEGra77uGbEenBPb9DCL2OtWSVAtkdXebFXeNGJepOoYhoqv5UORnbthI74SMj
-	 1MnjMTWjRYsIVbW5iRHrxJAQNz4ZJePe+7aO6YkoRy1GBw/zkADs60dSYT3dyfH1juQ==
+	bh=ce3o1/SoqsNYVPP/8ynWpkcFrEvrIZAsermekGaKs4c=;
+	b=tmSEeuaQFIcyoPYIB1b3PzzcdfxULwhsAKT2xA5KXLE+brjBUaaX4ydhB3VPi8tMcK1X
+	 XNQbC9hLYyrFDVHYYET0mNFp3bBewVkLRMP+qPNPRwcES2GTbe+ANt8zmIKbDwgWJUaRk
+	 3w5406IA4uZxVSN7DLr3HllOmCfoFJfIlcIxPQ7KPw1P86q8ZFy36+RcP9CGmXS8/KZIM
+	 j+3o1SDj16rLy9m26k4Ajuo4FoFBt1gaXxfOzhdaDb+niej9P7MbQuMdUzXdlNiCqidty
+	 kH8i64c96JS5nmlcPMF22nFdDhGwih+6Rjfz2zJ19l1hWcdN5dIV2hwmvgRhtCdLaYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/cgvu9O";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD8kYWy+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F59606A31F
-	for <liveupdate@lists.linux.dev>; Thu, 31 Dec 2026 17:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CB4606A31F;
+	Thu, 31 Dec 2026 18:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/cgvu9O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFC51F000C4;
-	Thu, 31 Dec 2026 17:38:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD8kYWy+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D2B1F000D0;
+	Thu, 31 Dec 2026 18:53:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798738696;
-	bh=n1I3pfJuAYo74gi6tpdzlkGx6PjoVUQf3/ibFoH1xFk=;
+	s=k20260515; t=1798743235;
+	bh=ce3o1/SoqsNYVPP/8ynWpkcFrEvrIZAsermekGaKs4c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y/cgvu9Od9xq58RUGddhJ3rovti8HCLjRc7esLYh/Css0adYZHCOFqAbFnU8ocKa7
-	 wLNndZkgXPzdWiFDYJG8P+HZGxJeJjL2oiVwvMLi68RqwiRKAGZvwjAkN8xPwj02ik
-	 zU0BhYPlz5b+C3VojB43i8pIPOBGQTLwZSf5Y634oo8os+l7GdoZ1xGBidoRfWP97o
-	 HmbSDUnIyTZklnNbuiSKo3eSwRawJN66CUh6nayR5DvEDx43s4cEPEQEYwqW8lCmQq
-	 +up3c6XtmM6qAwm1CiAz/c22QESXbFKA8ya5ntc/sO39xQ16IRGN44oBgiiSiWREaA
-	 l+9V0LMBo+bvQ==
-Message-ID: <sashiko-outbox-294139@kernel.org>
+	b=BD8kYWy+eZxumkjK9pjXZkmmeHz28woS/WWQDOrbKJzedFCKvA+OUtQOETv57rBRp
+	 o2XToWCB1VYiaCzMWd0HFd2BIHe6yaV9m8Nd3c3lAPPV/aXukl30rue2xLDoyTUWCu
+	 DhIvTxYXXIYcVePP8eOdVaXeQ8v4DZuBYLcp8VwhHVv4JSJ2fHmmJTKeViKmsOOITG
+	 s6dKF3iX8SGUvoDpi56KYOaqQtIyOImlHnkydPMfkhbZp/w95ZElBbs/9ER4C2wi8U
+	 4Au1NdVI9nZpQoBhsuKGeY0CIkZFnHSKviRheUADdhwulig50gpxcNa97Ab3AVYGHH
+	 e/VMCj2d7q8Sg==
+Message-ID: <sashiko-outbox-294159@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/4] kho: fix vmalloc restore and harden early boot
+Subject: Re: [PATCH v2 1/3] kho: read 64-bit subtree properties with
+ get_unaligned()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pasha Tatashin" <tatashin@kernel.org>, arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, mingo@redhat.com, pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org
-Cc: akpm@linux-foundation.org, graf@amazon.com, hpa@zytor.com, liveupdate@lists.linux.dev
-In-Reply-To: <20261230173756.3150552-1-tatashin@kernel.org>
-References: <20261230173756.3150552-1-tatashin@kernel.org>
+To: "Pasha Tatashin" <tatashin@kernel.org>, akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org, saravanak@kernel.org
+Cc: devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, liveupdate@lists.linux.dev, conor+dt@kernel.org
+In-Reply-To: <20261230185325.3308678-2-tatashin@kernel.org>
+References: <20261230185325.3308678-1-tatashin@kernel.org>
+ <20261230185325.3308678-2-tatashin@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: liveupdate@lists.linux.dev
@@ -59,16 +61,43 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 17:38:15 +0000
+Date: Thu, 31 Dec 2026 18:53:54 +0000
 
-Sashiko has finished reviewing this 4-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] kho: missing Fixes trailers for misaligned FDT load fixes
+--
 
-- Patches 1-3: no issues found.
-- Patch 4 ("x86/boot: validate kho bootmem before choosing a KAS..."): 1
-  potential issue (1 Low)
+commit 586efd3057c44737fa66daa159b54d896596b1e8
+Author: Pasha Tatashin <tatashin@kernel.org>
 
-A detailed review has been sent as a separate reply to patch 4.
+> kho: read 64-bit subtree properties with get_unaligned()
+>
+> The FDT guarantees only four-byte alignment for property values. The
+> preserved-data and blob-size properties each have a 12-byte header
+> and an eight-byte value. Their values are 20 bytes apart, so one is
+> always misaligned for a u64 load.
+>
+> A regular kexec with CONFIG_UBSAN_ALIGNMENT=3Dy reports a misaligned
+> load in kho_retrieve_subtree(). The same access can fault on machines
+> that require naturally aligned loads.
+>
+> Use get_unaligned() to read both properties and to compare the saved
+> address in kho_remove_subtree().
+>
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> Reviewed-by: Chris Down <chris@chrisdown.name>
+> Tested-by: Chris Down <chris@chrisdown.name>
+
+[Severity: Low]
+This fixes misaligned 64-bit loads in kho_retrieve_subtree() and
+kho_remove_subtree().  Should this include the corresponding Fixes tags?
+
+  Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
+  Fixes: 8e068a286aef ("kho: update FDT dynamically for subtree addition/re=
+moval")
+  Fixes: 85e41392820f ("kho: persist blob size in KHO FDT")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230173756.3150=
-552-1-tatashin@kernel.org
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230185325.3308=
+678-1-tatashin@kernel.org?part=3D1
