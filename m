@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743235;
-	b=cM13u+52yGQMpiQlJNSpqzEfE8Gi8hHjDyZWfLB0AW7bVEag5XzE1O6kqlHmS3eSpyq9
-	 bhTs+C69D/xLlVouxBsrrw7/Et2zqwkrbBLYuJB2gbRAj0YG5KpBGE+HyE3sf+oVpZz8U
-	 tp90o/u8BATL83qR3QeyCpZl8I+7m7UwWk0y47JYfEENHlswPOPyiKQoX/wRW4GC8SQRG
-	 LZTGFhPPEu5s7m0h7Ct6cac3DBcb8ZcaU0tsrEybLIhRr3lwnYCxJTSuAEVLf6dLgtGVV
-	 PLBuLaOzdAv2Hxhs8FDAeHSruFjKYwfUDGv9Cfoj/l54czBmYYNAeb9qUav+PDUoVxw==
+	t=1798743236;
+	b=CajSMmZPR6lSH+rCTo79+7ygXHzP5w25gbXBJf4jyJxdve9gnmIHTkKGEs0KaGLHnosR
+	 WSJQo9rprKBoF1c0CerVO9XV4Rw4S2+5EDZ9lN4zTPh8DKeR4TSXhst2x8NSLCQtDZwtP
+	 TgzEN8NMEyrVse5bZacKioaG3bJ2lmLX1WSwljjMxeH5HqNHYcNvryeZmn36MQSnCS/Nk
+	 /UHUsaIyV2bDWmVJmAY4LrHfxAWBb2mamRwQ++wGQwliYeTwGrzMvcl64CwPuShCkOI5+
+	 Wj62lQbMWGvaXjZ6Z0KbennSvoxlsYt2v/n5FCZlXWlxaZ0TY32Tl9SWDT0QMqVKu2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743236;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ce3o1/SoqsNYVPP/8ynWpkcFrEvrIZAsermekGaKs4c=;
-	b=tmSEeuaQFIcyoPYIB1b3PzzcdfxULwhsAKT2xA5KXLE+brjBUaaX4ydhB3VPi8tMcK1X
-	 XNQbC9hLYyrFDVHYYET0mNFp3bBewVkLRMP+qPNPRwcES2GTbe+ANt8zmIKbDwgWJUaRk
-	 3w5406IA4uZxVSN7DLr3HllOmCfoFJfIlcIxPQ7KPw1P86q8ZFy36+RcP9CGmXS8/KZIM
-	 j+3o1SDj16rLy9m26k4Ajuo4FoFBt1gaXxfOzhdaDb+niej9P7MbQuMdUzXdlNiCqidty
-	 kH8i64c96JS5nmlcPMF22nFdDhGwih+6Rjfz2zJ19l1hWcdN5dIV2hwmvgRhtCdLaYQ==
+	bh=wcYwwR+hn3uCtAqOIU/Bd4WoxZi3TSKpQz6CEGGD3Xc=;
+	b=3hHRHcgWDUb4kepGQh7XSsuimYjWhBcfSPLrZBTkqhN3kL1nUvTg9l7qvGbaPxv0OpN4
+	 lhJolijUyTA64ftjEzbOGdbRSVAbUjPhH9CIpU2m9s9xEocuEaEJapaIEdbxraQx9kI6b
+	 iZpxPNoXHGmtDV/h0/Ps9vIjAGPt4By8263jlXDaF4MCidQtA+S8akQMuaeFgxUXChMgN
+	 EzGZCi3+pKTXPBP1QCUoHg7fPAGfOfhUaJDVKMU91MW6ACSFTM/koC9PKphUFIqAKDNjS
+	 PwkjOb/nq+bIjy7lMZyYkzVvzcX3XJXAYX9r3mbcCUQoPJtkQO6k8k/x7AeJswopv6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD8kYWy+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhPtmpN5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CB4606A31F;
-	Thu, 31 Dec 2026 18:53:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A285A606A31F;
+	Thu, 31 Dec 2026 18:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BD8kYWy+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D2B1F000D0;
-	Thu, 31 Dec 2026 18:53:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhPtmpN5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1D1C1F000C4;
+	Thu, 31 Dec 2026 18:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743235;
-	bh=ce3o1/SoqsNYVPP/8ynWpkcFrEvrIZAsermekGaKs4c=;
+	s=k20260515; t=1798743236;
+	bh=wcYwwR+hn3uCtAqOIU/Bd4WoxZi3TSKpQz6CEGGD3Xc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BD8kYWy+eZxumkjK9pjXZkmmeHz28woS/WWQDOrbKJzedFCKvA+OUtQOETv57rBRp
-	 o2XToWCB1VYiaCzMWd0HFd2BIHe6yaV9m8Nd3c3lAPPV/aXukl30rue2xLDoyTUWCu
-	 DhIvTxYXXIYcVePP8eOdVaXeQ8v4DZuBYLcp8VwhHVv4JSJ2fHmmJTKeViKmsOOITG
-	 s6dKF3iX8SGUvoDpi56KYOaqQtIyOImlHnkydPMfkhbZp/w95ZElBbs/9ER4C2wi8U
-	 4Au1NdVI9nZpQoBhsuKGeY0CIkZFnHSKviRheUADdhwulig50gpxcNa97Ab3AVYGHH
-	 e/VMCj2d7q8Sg==
-Message-ID: <sashiko-outbox-294159@kernel.org>
+	b=hhPtmpN5/pongwT7VjMnvFHHNzo9pbgxKDYw95q1743xQZtG8veZSTHQsJvnk1s08
+	 4pDcwNrf3nzKFFXJtj/ehdbHOfP85QyVgtpJvDZYNdibFU1TQPfRzgdefiuGsWy+MR
+	 J8xB/jOpJL0Tb/aWF5aSH+cd8wj5CYcfg/veB+VNV/Cl3hJEGuf7VqQrU5J2Q/kTbH
+	 vYTSqrKwKmsKkdzK6AnVRvibW8P4jotQ54YGsjFg+546sm/9ypULDgKYxG+LtRV9j/
+	 S+/BncWMEQBETqPvWcojqF7LGUgQjnxGpCh1kN43Oi4qXq6zrK0578/I3jlSqLvAqm
+	 91Ixfv/YB79OQ==
+Message-ID: <sashiko-outbox-294160@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] kho: read 64-bit subtree properties with
- get_unaligned()
+Subject: Re: [PATCH v2 2/3] mm/memblock: use get_unaligned() for kho memory
+ reservations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pasha Tatashin" <tatashin@kernel.org>, akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org, saravanak@kernel.org
 Cc: devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, liveupdate@lists.linux.dev, conor+dt@kernel.org
-In-Reply-To: <20261230185325.3308678-2-tatashin@kernel.org>
+In-Reply-To: <20261230185325.3308678-3-tatashin@kernel.org>
 References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-2-tatashin@kernel.org>
+ <20261230185325.3308678-3-tatashin@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: liveupdate@lists.linux.dev
@@ -61,43 +61,42 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 18:53:54 +0000
+Date: Thu, 31 Dec 2026 18:53:55 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] kho: missing Fixes trailers for misaligned FDT load fixes
+- [Low] mm/memblock: missing Fixes trailer for reserve_mem_kho_revive()
+  bug fix
 --
 
-commit 586efd3057c44737fa66daa159b54d896596b1e8
+commit 2389556a648115cac4e76891d5fcada9810d9855
 Author: Pasha Tatashin <tatashin@kernel.org>
 
-> kho: read 64-bit subtree properties with get_unaligned()
+> mm/memblock: use get_unaligned() for kho memory reservations
 >
-> The FDT guarantees only four-byte alignment for property values. The
-> preserved-data and blob-size properties each have a 12-byte header
-> and an eight-byte value. Their values are 20 bytes apart, so one is
-> always misaligned for a u64 load.
+> reserve_mem_kho_revive() reads the start and size of a reservation
+> through phys_addr_t pointers. The two FDT properties are only
+> four-byte aligned, even when the reserved memory is page aligned.
 >
-> A regular kexec with CONFIG_UBSAN_ALIGNMENT=3Dy reports a misaligned
-> load in kho_retrieve_subtree(). The same access can fault on machines
-> that require naturally aligned loads.
+> With CONFIG_UBSAN_ALIGNMENT=3Dy, a kexec with reserve_mem=3D12M:4096:oops
+> reports a misaligned load of start. With reserve_mem=3D4M:4096:log the
+> shorter node name changes the layout and the load of size is
+> misaligned instead.
 >
-> Use get_unaligned() to read both properties and to compare the saved
-> address in kho_remove_subtree().
+> Read both values with get_unaligned() after checking the property
+> lengths. Use the local copies for validation, diagnostics and
+> reservation.
 >
 > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 > Reviewed-by: Chris Down <chris@chrisdown.name>
 > Tested-by: Chris Down <chris@chrisdown.name>
 
 [Severity: Low]
-This fixes misaligned 64-bit loads in kho_retrieve_subtree() and
-kho_remove_subtree().  Should this include the corresponding Fixes tags?
+This fixes a misaligned-load bug in reserve_mem_kho_revive().  Should
+this include:
 
-  Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
-  Fixes: 8e068a286aef ("kho: update FDT dynamically for subtree addition/re=
-moval")
-  Fixes: 85e41392820f ("kho: persist blob size in KHO FDT")
+  Fixes: f99230780211 ("memblock: add KHO support for reserve_mem")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230185325.3308=
-678-1-tatashin@kernel.org?part=3D1
+678-1-tatashin@kernel.org?part=3D2
