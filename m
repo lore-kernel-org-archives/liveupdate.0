@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738696;
-	b=U33+B2BS7JJzmHocbxJeNrpN2iDPnFMyGRHLGee3ZM9z7+ZEqSUpdHYoYCEfNhNMTd+A
-	 6QQyk8iCGZSBtYI8eraM0D6Tb2EpauNd8RGDNZkPLH2dz282y4JiL03oJCok9a8tZ/o2l
-	 X+iflSV0dEai/tcsStygW+pyBK8BEsaXfhArmJfwOz76Die5H5tWuoGGj5ItqiEXaykCS
-	 /r1Q7WYIyQZ5B+t0PZOxer9O5DIknBgQFfuDOKAkLGikZsYXzlrxsDqeXm7J+y6o1XbC9
-	 Z7V+rW0fC36aFSjUNQRf73xbkcnTjxyyEpM/tS+OaZKLUTj5PPWybIvmtyuxyU92F3A==
+	t=1798738697;
+	b=tQ2FAf3rcftcgmBXuWAlYMjlsVQBeQNK+ERTSrki4RCIWECKyW4Ztf54flC85NQLCYQX
+	 MzQXpN4e4nlUR8U9Qi0zgZZEBIpB/FH4ma1F0XcL/6X+mX+B4D4GEtt41MJBZKuOQRRKE
+	 8hIFk3S/qyOqawXNvvsRkwZWVc2FEF/KvZ/CChy4LGbfOfe+/S4xX1sITFcj3m0JUJH4G
+	 QStXcD/FLcLyITj2r2aymm8eSbNiftE/+yGX4jNQ1d015Dnt7SVdhEoP6j0QJLyKvAxDu
+	 fb/l+LcFLNT/IjNWoF6Kk4CKTPLGSpuo9RL7rbdckW6RJLDZ5C5L2totvV3UA3zcdNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738697;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ys0mUj87eKgkkZxo/11sP+em0icu4jXQJ+YicOwHedQ=;
-	b=imMWabPSpGSvncyiL8fIyZCnlhMZoAv8OjgK3DfncepdbMbOqNT2JGJ4dnU2wmIvYsvh
-	 dodZu+ACNDZb4uaFFAdSgRwMtLkz7vN0csCRPg/kzbD+ILfbSX+nZlZhOgomGeyD24SqX
-	 XTB0pNa2KCORibOhyKc0d391vgnDljvErRwbSaWOmJpwZdKEWT59h8/Mwt6xLzkbTusEy
-	 gc8yAch9IYfQAldTbP2G5QtFZ+/IcrJHnC5MyuaL/H6z4pGGVENCdc3tlkx9DD/7U43JW
-	 Q8GeUTrM7hIDMZrmgcUjXYCG97N8mutN/r2DnLsR1USguy3+G08w2tgscSOQOt5uo6g==
+	bh=n1I3pfJuAYo74gi6tpdzlkGx6PjoVUQf3/ibFoH1xFk=;
+	b=QdZ6aNpVd5EvgrK9T56IjlLOM56vD3TpGFurAkNppp0vt8Uy9XxPzzWiyb37AupfuDxh
+	 ypw28iXZ40W72KvfgNYFkx/bBGDYknQ0zAUBgmpb1SuDc2GQyZYYvjM+EfoKZGfboponG
+	 zVbRMpT4+aCSW3r7sYgogHKH25St7iHWsMAiyvhYHXhU0Bx/BlLMoWtjTRewBbBrBcXNN
+	 TtH6QiKxEGra77uGbEenBPb9DCL2OtWSVAtkdXebFXeNGJepOoYhoqv5UORnbthI74SMj
+	 1MnjMTWjRYsIVbW5iRHrxJAQNz4ZJePe+7aO6YkoRy1GBw/zkADs60dSYT3dyfH1juQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJuroaQZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/cgvu9O";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED330606A31F
-	for <liveupdate@lists.linux.dev>; Thu, 31 Dec 2026 17:38:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F59606A31F
+	for <liveupdate@lists.linux.dev>; Thu, 31 Dec 2026 17:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJuroaQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91BA1F000CA;
-	Thu, 31 Dec 2026 17:38:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/cgvu9O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFC51F000C4;
+	Thu, 31 Dec 2026 17:38:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798738695;
-	bh=Ys0mUj87eKgkkZxo/11sP+em0icu4jXQJ+YicOwHedQ=;
+	s=k20260515; t=1798738696;
+	bh=n1I3pfJuAYo74gi6tpdzlkGx6PjoVUQf3/ibFoH1xFk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iJuroaQZWwbOKkO5Hh4cy4itX5XSgBJDMKhDQZksImDEIogKQvCNYzhDMe55Zrm3X
-	 hdUhGwIqddPc9rmKrTSbTP8bncq3sANicdXCHhm4iFCj84ymBLxJ3vp8RIFjCBhRQ/
-	 KzN/0oBL/J+VxKhpKXI6kcz7f5jnQSUPZFKeZEyRn8bUEavdt1o5LMyCF6wr22STS5
-	 8e8Pe1nqX9upQ/zJnQoNtfPB+2hCbJ6U5vLiucBel4k+6/EAyhuo1uG29lH4DFpu8g
-	 Vh3F2tqrSzDjsyk8Il3dEEhO9nRzxy3P/0TNYmetSZQRkp5CHqGOAb0MTTt/Azlk9u
-	 gpEtYx0mUk4Ww==
-Message-ID: <sashiko-outbox-294138@kernel.org>
+	b=Y/cgvu9Od9xq58RUGddhJ3rovti8HCLjRc7esLYh/Css0adYZHCOFqAbFnU8ocKa7
+	 wLNndZkgXPzdWiFDYJG8P+HZGxJeJjL2oiVwvMLi68RqwiRKAGZvwjAkN8xPwj02ik
+	 zU0BhYPlz5b+C3VojB43i8pIPOBGQTLwZSf5Y634oo8os+l7GdoZ1xGBidoRfWP97o
+	 HmbSDUnIyTZklnNbuiSKo3eSwRawJN66CUh6nayR5DvEDx43s4cEPEQEYwqW8lCmQq
+	 +up3c6XtmM6qAwm1CiAz/c22QESXbFKA8ya5ntc/sO39xQ16IRGN44oBgiiSiWREaA
+	 l+9V0LMBo+bvQ==
+Message-ID: <sashiko-outbox-294139@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] x86/boot: validate kho bootmem before choosing a
- KASLR slot
+Subject: Re: [PATCH v2 0/4] kho: fix vmalloc restore and harden early boot
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pasha Tatashin" <tatashin@kernel.org>, arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, mingo@redhat.com, pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, x86@kernel.org
-Cc: akpm@linux-foundation.org, graf@amazon.com, hpa@zytor.com, linux-mm@kvack.org, liveupdate@lists.linux.dev
-In-Reply-To: <20261230173756.3150552-5-tatashin@kernel.org>
+To: "Pasha Tatashin" <tatashin@kernel.org>, arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, mingo@redhat.com, pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org
+Cc: akpm@linux-foundation.org, graf@amazon.com, hpa@zytor.com, liveupdate@lists.linux.dev
+In-Reply-To: <20261230173756.3150552-1-tatashin@kernel.org>
 References: <20261230173756.3150552-1-tatashin@kernel.org>
- <20261230173756.3150552-5-tatashin@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: liveupdate@lists.linux.dev
@@ -61,46 +59,16 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 17:38:14 +0000
+Date: Thu, 31 Dec 2026 17:38:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] x86/boot: missing Fixes trailer for process_kho_entries() fix
---
+Sashiko has finished reviewing this 4-patch series:
 
-commit 947868ef55242fc2d833733933d1f153c4b1ecd4
-Author: Pasha Tatashin <tatashin@kernel.org>
+- Patches 1-3: no issues found.
+- Patch 4 ("x86/boot: validate kho bootmem before choosing a KAS..."): 1
+  potential issue (1 Low)
 
-> x86/boot: validate kho bootmem before choosing a KASLR slot
->
-> If a kho setup record is present but its bootmem length yields no
-> entries, process_kho_entries() treats the handover as absent. Physical
-> KASLR then falls back to the EFI or E820 memory map.
->
-> Neither map distinguishes kho-preserved pages from ordinary RAM. The
-> decompressor could therefore overwrite preserved pages with the kernel
-> image before the receiving kernel validates the handover.
->
-> This is defensive hardening against silent memory corruption. The
-> in-tree kho loader needs usable bootmem to load the kernel, so a
-> successful load should never produce an empty bootmem array.
->
-> The decompressor reads the array directly from SETUP_KEXEC_KHO,
-> before the kernel checks the kho FDT version. Check the setup record
-> size and the bootmem array address and length before reading any
-> entries. Keep the loaded address if either check fails.
->
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
-
-[Severity: Low]
-This fixes missing validation and an unsafe EFI/E820 fallback in
-process_kho_entries().  Should this include:
-
-  Fixes: a8ebb70447f8 ("x86/boot: make sure KASLR does not step over KHO pr=
-eserved memory")
+A detailed review has been sent as a separate reply to patch 4.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230173756.3150=
-552-1-tatashin@kernel.org?part=3D4
+552-1-tatashin@kernel.org
