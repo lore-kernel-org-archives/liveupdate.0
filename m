@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743236;
-	b=CajSMmZPR6lSH+rCTo79+7ygXHzP5w25gbXBJf4jyJxdve9gnmIHTkKGEs0KaGLHnosR
-	 WSJQo9rprKBoF1c0CerVO9XV4Rw4S2+5EDZ9lN4zTPh8DKeR4TSXhst2x8NSLCQtDZwtP
-	 TgzEN8NMEyrVse5bZacKioaG3bJ2lmLX1WSwljjMxeH5HqNHYcNvryeZmn36MQSnCS/Nk
-	 /UHUsaIyV2bDWmVJmAY4LrHfxAWBb2mamRwQ++wGQwliYeTwGrzMvcl64CwPuShCkOI5+
-	 Wj62lQbMWGvaXjZ6Z0KbennSvoxlsYt2v/n5FCZlXWlxaZ0TY32Tl9SWDT0QMqVKu2g==
+	t=1798743237;
+	b=2AxQ+jQRYN2CEcUDXXjLgiVWN6B+HU8q9Vi2FLZ3VzlBo3zWiMnB4i6kAPZ8RRrUevH2
+	 gUFwmkNh2zex+scuJLtnNirCGJzj/5rgd7DLW4ExWTpD8wauKF+k8vaiFYGORVtZdhdo9
+	 lk4gCCKrMe6u4C57rwFgrBRRO74hTkmH+Nfd7QUxBIu6/rcKpM32xJvuvtbr0gp4APVxE
+	 +hO1VbSxbCdF6uIz6p5CodKE/5lkJqpamzMK8rUurFdpj5A8wU33pWfxYkJ49kgsRkfQY
+	 MPgR2edbNxsp3ETGJMmJJ+Gp0H11V3wVBXT9VqW4a9iax7pmPt15A/yeGVUjiwASyrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743237;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wcYwwR+hn3uCtAqOIU/Bd4WoxZi3TSKpQz6CEGGD3Xc=;
-	b=3hHRHcgWDUb4kepGQh7XSsuimYjWhBcfSPLrZBTkqhN3kL1nUvTg9l7qvGbaPxv0OpN4
-	 lhJolijUyTA64ftjEzbOGdbRSVAbUjPhH9CIpU2m9s9xEocuEaEJapaIEdbxraQx9kI6b
-	 iZpxPNoXHGmtDV/h0/Ps9vIjAGPt4By8263jlXDaF4MCidQtA+S8akQMuaeFgxUXChMgN
-	 EzGZCi3+pKTXPBP1QCUoHg7fPAGfOfhUaJDVKMU91MW6ACSFTM/koC9PKphUFIqAKDNjS
-	 PwkjOb/nq+bIjy7lMZyYkzVvzcX3XJXAYX9r3mbcCUQoPJtkQO6k8k/x7AeJswopv6w==
+	bh=tZVEWSjyD1JMiJcl4ZOXmuo/dTdK2K5Ot7mFj9C8TRU=;
+	b=xb+CHMhg1IbAtwou3DqbmoyQ3OxrMFU23E1DS87TyNj3qc04AaIKIkFNKoq4NM+cy3/2
+	 lG7etBxTv7d/eevfz5fLIAKuZdgz2QMxPQs3yChH27yIcN5U+P1fXdf2cNz+so9oFygzS
+	 MAxApx2m9YvrgWb6UZVC0mYbfjZ56KMJcm9RCZpgCl+LyBeTKk5T+hPOzf9ftBkk9z5eg
+	 AY8s8cdyN/FpwebP+SDux8lO+3tLtkEc8KV3omiIIYa8AwcRx3iuV9igtB9GJ6tCVsLRh
+	 9rLNFqLAS03Q0dTeCuMPHHzkx8hWUIGjghX15lFvpqTwGDmM3nf8A9CkjWPaoxi7vDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhPtmpN5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuO0E6nz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A285A606A31F;
-	Thu, 31 Dec 2026 18:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8684A606A31F;
+	Thu, 31 Dec 2026 18:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhPtmpN5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1D1C1F000C4;
-	Thu, 31 Dec 2026 18:53:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuO0E6nz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2B1F000CA;
+	Thu, 31 Dec 2026 18:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743236;
-	bh=wcYwwR+hn3uCtAqOIU/Bd4WoxZi3TSKpQz6CEGGD3Xc=;
+	s=k20260515; t=1798743237;
+	bh=tZVEWSjyD1JMiJcl4ZOXmuo/dTdK2K5Ot7mFj9C8TRU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hhPtmpN5/pongwT7VjMnvFHHNzo9pbgxKDYw95q1743xQZtG8veZSTHQsJvnk1s08
-	 4pDcwNrf3nzKFFXJtj/ehdbHOfP85QyVgtpJvDZYNdibFU1TQPfRzgdefiuGsWy+MR
-	 J8xB/jOpJL0Tb/aWF5aSH+cd8wj5CYcfg/veB+VNV/Cl3hJEGuf7VqQrU5J2Q/kTbH
-	 vYTSqrKwKmsKkdzK6AnVRvibW8P4jotQ54YGsjFg+546sm/9ypULDgKYxG+LtRV9j/
-	 S+/BncWMEQBETqPvWcojqF7LGUgQjnxGpCh1kN43Oi4qXq6zrK0578/I3jlSqLvAqm
-	 91Ixfv/YB79OQ==
-Message-ID: <sashiko-outbox-294160@kernel.org>
+	b=TuO0E6nzZ5PcKANdrmg/c0zDefyPtp/OHeY1B0BCN1TK+KGL8TDFBEz1neA6gt3+J
+	 1GzJMnPMubb+5MDcl4SVGdenIATPqIV2iUBgflSJL04sc/1xufHmxXtmYXD8VfWCM6
+	 7AF/qgjf0gynUEbPDa7A6gTj9UibJBThf5hgZbW+3MO+mb60ws76GZB9T6Ofd0PNVo
+	 ppc6BUEje5gHuzWbFKUTcur4vETHpmlYCQCNyyGqTC5lb99SnDH+51yXP287sZ0g0n
+	 U10gxI6u2OcfJKX5Vuv/Wz8KkQHX7S3nu9wMIXdzV+jIeVyYjrZQd4/JuDNOlkv4q9
+	 ku13H1NOOEYXg==
+Message-ID: <sashiko-outbox-294161@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] mm/memblock: use get_unaligned() for kho memory
- reservations
+Subject: Re: [PATCH v2 3/3] of: kexec: remove stale kho properties even
+ without kho support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pasha Tatashin" <tatashin@kernel.org>, akpm@linux-foundation.org, baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org, saravanak@kernel.org
 Cc: devicetree@vger.kernel.org, graf@amazon.com, kexec@lists.infradead.org, linux-mm@kvack.org, liveupdate@lists.linux.dev, conor+dt@kernel.org
-In-Reply-To: <20261230185325.3308678-3-tatashin@kernel.org>
+In-Reply-To: <20261230185325.3308678-4-tatashin@kernel.org>
 References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-3-tatashin@kernel.org>
+ <20261230185325.3308678-4-tatashin@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: liveupdate@lists.linux.dev
@@ -61,42 +61,39 @@ List-Unsubscribe: <mailto:liveupdate+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:liveupdate+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 18:53:55 +0000
+Date: Thu, 31 Dec 2026 18:53:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm/memblock: missing Fixes trailer for reserve_mem_kho_revive()
-  bug fix
+- [Low] of: kexec: missing Fixes trailer for commit 274cdcb1c004 in
+  kho_add_chosen()
 --
 
-commit 2389556a648115cac4e76891d5fcada9810d9855
+commit 0fdd47877b669da6baf8a87443b007132fbd77d5
 Author: Pasha Tatashin <tatashin@kernel.org>
 
-> mm/memblock: use get_unaligned() for kho memory reservations
+> of: kexec: remove stale kho properties even without kho support
 >
-> reserve_mem_kho_revive() reads the start and size of a reservation
-> through phys_addr_t pointers. The two FDT properties are only
-> four-byte aligned, even when the reserved memory is page aligned.
+> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+> properties in /chosen and can reuse the memory they describe. On the
+> next kexec it copies its boot FDT, but the code that removes those
+> properties is compiled out. A third kernel with kho enabled can then
+> try to revive state at addresses that no longer belong to the handover.
 >
-> With CONFIG_UBSAN_ALIGNMENT=3Dy, a kexec with reserve_mem=3D12M:4096:oops
-> reports a misaligned load of start. With reserve_mem=3D4M:4096:log the
-> shorter node name changes the layout and the load of size is
-> misaligned instead.
->
-> Read both values with get_unaligned() after checking the property
-> lengths. Use the local copies for validation, diagnostics and
-> reservation.
+> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+> new properties only when the current kernel supplies a handover.
 >
 > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 > Reviewed-by: Chris Down <chris@chrisdown.name>
 > Tested-by: Chris Down <chris@chrisdown.name>
 
 [Severity: Low]
-This fixes a misaligned-load bug in reserve_mem_kho_revive().  Should
-this include:
+This looks like a bug fix for kho_add_chosen(), which was introduced with
+the #ifdef CONFIG_KEXEC_HANDOVER guard around the fdt_delprop() calls.
+Should this include:
 
-  Fixes: f99230780211 ("memblock: add KHO support for reserve_mem")
+  Fixes: 274cdcb1c004 ("arm64: add KHO support")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230185325.3308=
-678-1-tatashin@kernel.org?part=3D2
+678-1-tatashin@kernel.org?part=3D3
